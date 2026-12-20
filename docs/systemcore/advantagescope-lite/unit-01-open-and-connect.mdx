@@ -1,0 +1,64 @@
+---
+title: Unit 1 — Open Lite and Establish a Data Source
+description: Complete the beta acknowledgment and prove that displayed data is live.
+---
+
+<Callout type="warn" title="Pending full lab verification">
+  The first-launch interface is verified on Beta 15 with AdvantageScope Lite 27.0.0-alpha-6. Live NetworkTables analysis remains pending robot-code setup.
+</Callout>
+
+## Objectives
+
+The learner can launch AdvantageScope Lite, recognize its browser-specific limits, select an appropriate data source, and verify that data is live rather than stale.
+
+## Prerequisites
+
+- Complete SystemCore Foundations Units 1 and 2.
+- Keep robot outputs disconnected or disabled during the connection exercise.
+- Use a mentor-approved NetworkTables publisher or simulator.
+- Do not enable tuning mode or publish log data back to NetworkTables.
+
+## Guided activity
+
+1. Launch AdvantageScope Lite from the SystemCore home page.
+2. Read and accept the three beta-release acknowledgments.
+3. Locate the documentation control and data-source selection.
+4. Connect to the SystemCore NetworkTables source.
+5. Add one timestamp or changing numeric topic to a graph.
+6. Stop or change the publisher and observe how the display proves whether the connection is live.
+
+![AdvantageScope Lite 27 alpha 6 showing the required beta acknowledgment](/systemcore-media/screenshots/advantagescope-lite/advantagescope-lite-home-27-alpha6.png)
+
+The verified first launch requires all three acknowledgments before Continue becomes available. This is part of the real learner path and must not be omitted.
+
+## Lab
+
+Create a tab named `Connection Proof` containing one numeric plot and one boolean or status signal. Annotate what each signal proves.
+
+## Checkpoint
+
+Show a time range containing a deliberate state change and explain the evidence that the plot came from the current session.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| The beta Continue control is unavailable | One or more acknowledgments is unchecked | Read and select all three statements before continuing. |
+| The sidebar says to open a log or connect | No data source is active | Use **File → Connect Live** only with the approved publisher or simulator available. |
+| The title remains in a searching state | The configured address or source type does not match the publisher | Confirm the address and whether the source is standard NetworkTables 4 or the AdvantageKit mode. |
+| A field appears only after it is selected | Low-bandwidth live mode subscribes on demand | Treat earlier missing history as expected; do not invent samples. |
+| The graph stops following current time | The live view was unlocked while reviewing history | Return to the latest time or use the live-lock control. |
+
+## Evidence of completion
+
+Submit the package version, SystemCore image version, data-source type, one screenshot showing a deliberate state change, and a short explanation of how the timestamp proves the data is current. If no approved publisher was available, submit the interface-orientation evidence and label the live connection checkpoint **pending**.
+
+## Lite boundary
+
+Lite is browser-based and omits some desktop features, including pop-out windows, the video tab, and some local-log workflows. Consult the official Lite page before promising desktop parity.
+
+## Primary references
+
+- [AdvantageScope Lite](https://docs.advantagescope.org/more-features/advantagescope-lite/)
+- [AdvantageScope live sources](https://docs.advantagescope.org/overview/live-sources/)
+- [AdvantageScope documentation](https://docs.advantagescope.org/)

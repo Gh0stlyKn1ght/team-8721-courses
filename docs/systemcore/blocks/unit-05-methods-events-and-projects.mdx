@@ -1,0 +1,100 @@
+---
+title: Unit 5 — Methods, Events, and Projects
+description: Refactor repeated logic, separate robot modes, understand custom events, and preserve portable project backups.
+---
+
+## Outcomes
+
+The learner can replace duplication with methods, explain the role of OpModes and periodic execution, describe how Robot or Mechanism events are handled, and recover a project from a downloaded backup.
+
+<Callout type="info" title="Need to know">
+  Blocks deliberately allows only one class per workspace and learner-created class instance methods. These limits keep the visual model understandable and make each workspace map cleanly to one generated Python module.
+</Callout>
+
+## Tips
+
+- If a block stack needs a comment to explain its name, rename the method first.
+- Keep methods short enough that their complete job fits in one screen region.
+- Pass changing information as a parameter instead of secretly depending on distant variables.
+- Fire an event on a meaningful transition, not continuously on every periodic cycle.
+- Prove backups by restoring one under a temporary project name; an untested backup is only a hope.
+
+## Refactor repeated behavior
+
+Open the project from Unit 4 and look for repeated groups of blocks. A good method has one clear purpose, a meaningful name, and only the parameters it needs.
+
+1. Create a method named `apply_deadband(value, threshold)`.
+2. Return `0` when the absolute value is below `threshold`; otherwise return `value`.
+3. Replace both copies of any hand-built deadband logic with method calls.
+4. Create `publish_controls(raw_value, filtered_value)` for the display work.
+5. Compare the generated Python before and after refactoring.
+
+If a method changes hardware, its name should say what it commands—`stop_intake` is clearer than `do_thing`.
+
+## OpModes and periodic behavior
+
+Blocks 0.6.0 can describe Teleop, Autonomous, and Utility OpModes. The OpMode details block controls whether the mode is enabled and what name, group, and description the Driver Station shows.
+
+| Location | Use it for | Avoid |
+| --- | --- | --- |
+| initialization | Creating one-time state | Repeated control decisions |
+| periodic | Reading inputs and updating commands | Long or unbounded loops |
+| mechanism method | Reusable device behavior | Driver-specific policy |
+| Robot method | Shared robot-level behavior | Hidden side effects with vague names |
+
+Create a second OpMode named `InputDiagnostic`. Mark it as a Utility OpMode if that choice is available in the installed package, give it a clear display name, and keep it output-free. Its periodic method should publish controller inputs and connection clues only.
+
+## Custom events
+
+Robot and Mechanism tabs include an **Events** category. An event is defined at the owning layer and handled by an OpMode. Use this model when the producer should announce that something happened without hard-coding every consumer.
+
+For a software-only exercise:
+
+1. Define an event named `practice_limit_reached` on the appropriate Robot or Mechanism tab.
+2. Fire it only when a counter first reaches its threshold.
+3. Open the OpMode and locate the corresponding event-handler block under Hardware.
+4. In the handler, publish a harmless status message.
+
+Avoid firing the same event every periodic cycle unless repeated notifications are intentional.
+
+## Project lifecycle and backups
+
+Blocks saves edits automatically after a short delay, but an on-device save is not an off-device backup.
+
+1. Open **Manage**.
+2. Download the current project.
+3. Rename the downloaded file with the project name, course Unit, and date.
+4. Store it in the course evidence folder.
+5. Create a temporary project with a distinct name.
+6. Upload the backup and verify the restored Robot, Mechanism, and OpMode tabs.
+
+When an uploaded project conflicts with an existing project, read the choices carefully. Replacing can destroy the current copy; merging requires deciding which version of each changed module to keep.
+
+![Project Management showing the current project, upload, download, and new-project controls](/systemcore-media/screenshots/blocks/ui/03-project-management.png)
+
+## Review with the generated Python
+
+For one method and one event, identify:
+
+- the Python function definition;
+- its parameters;
+- each call site;
+- the event declaration or firing point;
+- the event handler;
+- the periodic code that can reach it.
+
+## Checkpoint
+
+Submit the original and restored project screenshots, the downloaded backup, and a short explanation of why autosave does not protect against device loss or a mistaken replace operation.
+
+## Knowledge check
+
+1. When should behavior belong in a Mechanism instead of an OpMode?
+2. What problem does a parameter solve?
+3. How is an event different from calling a method directly?
+4. What evidence proves that a backup can actually be restored?
+
+## Primary references
+
+- [Blocks v0.6.0 project storage source](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0/frontend/storage)
+- [Blocks v0.6.0 event implementation](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0/frontend/blocks)

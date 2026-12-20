@@ -1,0 +1,106 @@
+---
+title: Unit 3 — Gamepad and Telemetry
+description: Configure a gamepad, read buttons and axes, and turn inputs into visible evidence without moving hardware.
+---
+
+<Callout type="info" title="Safe input lab">
+  A USB gamepad may be connected, but no actuator is required. Keep the Driver Station disabled and route all results to display or print output only.
+</Callout>
+
+## Outcomes
+
+The learner can configure a supported gamepad, distinguish digital and analog input, apply a deadband, and publish useful telemetry that proves the input path works.
+
+<Callout type="info" title="Need to know">
+  The controller model and port are project configuration. A physically connected gamepad can still appear wrong if the Driver Station uses another port or Blocks applies a different device layout.
+</Callout>
+
+## Tips
+
+- Move only one axis at a time while mapping an unfamiliar controller.
+- Publish the raw value before adding math; otherwise input and filtering faults look identical.
+- Keep axis names such as `left_x` in variable names so the mapping remains obvious.
+- Test button **is down**, **pressed**, and **released** behavior separately; they describe different moments.
+- Record the exact controller model with the project backup.
+
+## Input path
+
+`hand → gamepad → Driver Station → OpMode block → condition/math → display`
+
+If the final value is wrong, inspect the path from left to right instead of changing several things at once.
+
+## Configure the controller
+
+1. Open the **Teleop** tab.
+2. Expand **Driver Station → Gamepads**.
+3. Select **Configure Gamepads**.
+4. Assign the actual controller type to port `0`.
+5. Record the controller model and port in the lab sheet.
+
+Blocks 0.6.0 includes named configurations for common Xbox, PlayStation, Logitech F310, and generic gamepads. Choose the exact physical controller when possible; labels and axis mappings can differ.
+
+## Guided build: input inspector
+
+Inside the Teleop periodic method:
+
+1. Read gamepad `0` **left stick X** into `raw_x`.
+2. Set `filtered_x` to `0` when the absolute value of `raw_x` is less than `0.10`.
+3. Otherwise, set `filtered_x` to `raw_x` constrained between `-1` and `1`.
+4. Display a line with the caption `raw_x` and its current value.
+5. Display a second line with the caption `filtered_x` and its current value.
+6. Read one face button using an **is down** selection and display `button_pressed` as true or false.
+
+<Callout type="info" title="Why a deadband matters">
+  A centered analog stick rarely reports exactly zero. The deadband intentionally ignores small values so drift does not become a motion command later.
+</Callout>
+
+## Predict before observing
+
+Fill in the expected filtered value before moving the controller.
+
+| Raw X | Expected filtered X | Reason |
+| ---: | ---: | --- |
+| 0.03 | 0 | Inside deadband |
+| -0.08 | 0 | Inside deadband |
+| 0.45 | 0.45 | Outside deadband and within bounds |
+| 1.20 | 1.00 | Constrained to maximum |
+
+## Run without actuators
+
+Only after the blocks and generated Python have been reviewed:
+
+1. Save the project and download a backup through **Manage**.
+2. With the robot disabled, select **Deploy**.
+3. Confirm the interface reports a successful deployment.
+4. Select the Teleop OpMode in the Driver Station, but do not enable until the test lead confirms there are no outputs in the project.
+5. Observe raw and filtered values while moving one control at a time.
+6. Return to disabled immediately after collecting evidence.
+
+<Callout type="warn" title="Deployment is a state change">
+  Deploy replaces the Blocks-generated robot program on the SystemCore. Back up any project you need, announce the deploy to the team, and never interpret a successful deploy as permission to enable hardware.
+</Callout>
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Axis never changes | Driver Station connection, controller port, controller type, and chosen axis |
+| Wrong control changes | Physical controller layout versus configured model |
+| Value flickers near zero | Increase the deadband slightly and document the reason |
+| No telemetry | Confirm the display block is inside periodic execution and the correct OpMode is selected |
+| Deploy fails | Preserve the error text; verify SystemCore connectivity and package health before retrying |
+
+## Checkpoint
+
+Demonstrate one analog axis, one button, and the deadband. Submit screenshots of the Blocks workspace and live telemetry plus the downloaded project backup.
+
+## Knowledge check
+
+1. Why are button inputs considered digital while joystick axes are analog?
+2. What evidence separates a controller mapping error from a display error?
+3. Why should the raw value remain visible while tuning a deadband?
+
+## Primary references
+
+- [Blocks v0.6.0 gamepad and Driver Station toolbox source](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0/frontend/toolbox)
+- [SystemCore alpha and beta testing guide](https://github.com/wpilibsuite/SystemcoreTesting)

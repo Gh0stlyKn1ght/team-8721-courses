@@ -1,0 +1,28 @@
+---
+title: Simulated SystemCore Operations
+description: Practice health inspection, package diagnosis, network loss, and recovery decisions without changing a device.
+full: true
+---
+
+import {SimulationLab} from '@/components/systemcore/simulation-lab';
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+## Learning objective
+
+Use visible evidence to distinguish a healthy baseline, network failure, stopped package service, and thermal warning. Explain what should be recorded before any restart or configuration change.
+
+## Terminal task: Read a service failure
+
+Enter `ls`, `cat status.txt`, and `cat service.log`. Find the line that shows the dashboard stayed reachable after Blocks stopped. Then enter `python`, run `from pathlib import Path`, and run `Path('service.log').read_text().splitlines()[1]` to pull one line out of the file.
+
+<PracticeTerminal profile="systemcore" />
+
+## Visual practice
+
+Use the model below to compare with your terminal exercise. Its controls do not change the sample files.
+
+<SimulationLab initialLab="systemcore" />
+
+## Checkpoint
+
+For every scenario, record the symptom, the strongest visible evidence, one unsafe assumption, and the next read-only check you would perform on real hardware.

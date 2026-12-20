@@ -1,0 +1,108 @@
+---
+title: Unit 5 — Harden for Competition
+description: Preserve, lock, recover, and test the dashboard against disconnects and operator mistakes.
+---
+
+<Callout type="success" title="Disconnect and receipt recovery verified">
+  Elastic 2027.0.0-alpha9 visibly reported a stopped software-only publisher as disconnected, retained the last graph on screen, and automatically resumed changing samples after the publisher restarted. Persistence actions remain untested: Open, Save, Save As, Download From Robot, Clear Layout, and Lock Layout were visible but not selected.
+</Callout>
+
+## Objectives
+
+The learner can preserve a known-good layout, distinguish save/open/download behaviors, lock the competition view, test degraded states, and write a recovery procedure that avoids accidental replacement.
+
+## Prerequisites
+
+- Complete Units 1–4.
+- Use a training copy of the layout and an approved simulator.
+- Record current tabs and widgets before any persistence test.
+- Obtain instructor approval before opening, clearing, or downloading a layout over existing work.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Internal save | Layout stored by Elastic through its Save workflow. |
+| Layout file | JSON representation used for backup or transfer. |
+| Remote layout | Layout served from robot deploy files for Elastic to download. |
+| Merge | Add remote content without replacing all local content, subject to placement conflicts. |
+| Full reload | Replace the current layout with the selected remote file. |
+| Recovery drill | Timed procedure that restores a known-good operator view after failure. |
+
+## Browser practice
+
+Practice telling a flat reading apart from a missing sample. [Open the terminal exercise](/docs/systemcore/simulation-center/telemetry-dashboards).
+
+## Guided activity
+
+1. Open **File** and inventory Open Layout, Save, Save As, and Download From Robot without selecting them.
+2. Open **Edit** and identify Clear Layout and Lock Layout without selecting them.
+3. Write the backup filename, storage location, version, and checksum before an approved save/export exercise.
+4. On a disposable training copy, verify save and reopen behavior.
+5. Lock the verified layout and confirm that widgets and tabs cannot be accidentally rearranged.
+6. Using an approved simulator, test connection loss, server restart, delayed topics, missing camera, and stale values.
+7. Record what remains visible, what is disabled, and how the operator recognizes each failure.
+8. Restore the known-good layout from the documented backup and time the recovery.
+
+![Elastic File menu showing Open Layout, Save, Save As, and Download From Robot](/systemcore-media/screenshots/elastic/unit-05/file-menu-2027-alpha9.png)
+
+![Elastic Edit menu showing Clear Layout and Lock Layout](/systemcore-media/screenshots/elastic/unit-05/edit-menu-2027-alpha9.png)
+
+![Elastic footer reporting NetworkTables disconnected while the last arm-angle plot remains visible](/systemcore-media/screenshots/elastic/unit-05/software-telemetry-disconnected-2027-alpha9.png)
+
+The retained plot is deliberately important: pixels already drawn on a graph can remain visible after the source disappears. Operators must read the explicit red **Network Tables: Disconnected** footer instead of treating the last value or line as current data.
+
+![Elastic footer reconnected to the restarted publisher with changing graph samples resumed](/systemcore-media/screenshots/elastic/unit-05/software-telemetry-reconnected-2027-alpha9.png)
+
+The recovery workflow restarts the same seven-topic display-only publisher and requires multiple distinct graph-region hashes after reconnection. This proves that receipt resumed; it does not prove layout persistence, writable-control safety, or robot recovery.
+
+<Callout type="warn" title="Remote replacement boundary">
+  Remote download modes can overwrite named tabs or replace the full layout. Never test overwrite or full reload on the only copy of a dashboard. Preserve a known-good file and use a disposable training layout first.
+</Callout>
+
+## Competition test matrix
+
+| Test | Expected operator signal | Recovery evidence |
+| --- | --- | --- |
+| NetworkTables disconnect | Footer reports disconnected; widgets disable or stop | Reconnect time and stale-state behavior |
+| Publisher restart | Temporary topic loss is visible | Widgets recover without unsafe old commands |
+| Missing topic | Widget communicates unavailable state | Operator can name the missing source |
+| Layout locked | Editing and accidental movement are blocked | Lock indicator and attempted benign edit |
+| Dashboard restart | Known-good layout returns | Startup time and version identity |
+| Wrong display size | Critical state remains readable | Screenshot and scan-test result |
+
+## Lab: two-minute recovery drill
+
+Starting from a stopped dashboard and disconnected simulator, restore the correct layout, verify its identity, connect to the approved source, confirm three critical values, lock the layout, and announce ready. Record elapsed time and any ambiguous step.
+
+## Checkpoint
+
+Explain the difference between Save, Save As, Open Layout, remote merge, remote overwrite, and full reload. Identify which actions require a backup first.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Layout opens with missing widgets | File is stale, malformed, or refers to unavailable topics | Compare file version and source contract; preserve the failed artifact. |
+| Widgets cannot be moved | Layout is locked | Verify the lock state before assuming a UI failure. |
+| Remote layout is not listed | File is not served from the required robot deploy location or naming format | Verify deployment and filename in a supervised environment. |
+| Merge omits widgets | Target grid locations are occupied | Use a disposable copy and resolve placement conflicts. |
+| Full reload removed local work | Replacement behavior was used without a backup | Stop and restore the known-good file; do not repeat on the primary layout. |
+
+## Evidence of completion
+
+Submit the backup manifest, file checksum, test matrix, recovery time, restart/disconnect screenshots, lock evidence, package/SystemCore versions, and a list of persistence actions actually tested. Record whether stale pixels remained visible and which explicit connection signal prevented misinterpretation. Mark unperformed remote modes **pending**.
+
+## Extend
+
+Place the approved layout file under version control with a change note and repeat the recovery drill on the expected competition display.
+
+## Competency check
+
+Given a local dashboard and a remote layout with overlapping tab names, predict the effect of each download mode and choose the lowest-risk recovery action.
+
+## Primary references
+
+- [Elastic app navigation and layout persistence](https://frc-elastic.gitbook.io/docs/getting-started/app-navigation)
+- [Elastic remote layout downloading](https://frc-elastic.gitbook.io/docs/additional-features-and-references/remote-layout-downloading)
+- [Connecting Elastic to a robot or simulator](https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot)

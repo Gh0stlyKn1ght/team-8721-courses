@@ -1,0 +1,89 @@
+---
+title: Unit 4 — Record Configuration Safely
+description: Inventory the Configure & Update page and prepare a change plan without submitting one.
+---
+
+<Callout type="warn" title="Read-only scope verified">
+  The Configure & Update page was inspected on SystemCore Beta 15 on 2026-10-03. No team-number, Wi-Fi, interface, vision, or other setting was submitted. Configuration-changing procedures remain pending supervised verification.
+</Callout>
+
+## Objectives
+
+The learner can create a before-change record, classify configuration controls by consequence, and recognize which values are sensitive or hardware-specific.
+
+## Prerequisites
+
+- Complete Units 1–3.
+- Maintain a second known access path before proposing network changes.
+- Keep the device on stable power and the robot disabled.
+- Do not expose team identifiers, Wi-Fi credentials, private addresses, or support artifacts in course evidence.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Before-state | Dated configuration evidence captured before a proposed change. |
+| DHCP | Automatic network assignment from a router or network service. |
+| Static address | Manually assigned address that requires a valid address, mask, gateway, and DNS plan. |
+| Access point | Wi-Fi network hosted by SystemCore. |
+| Retention option | Choice controlling what data is preserved during an OS update. |
+| Rollback path | Tested way to restore access or recover the device if a change fails. |
+
+## Guided activity
+
+1. Open **Configure & Update** and do not select any red action button.
+2. Identify the ID/team-number area. Record that the control exists, but keep the actual value out of public evidence.
+3. Map the Wi-Fi fields: SSID, password, country, band, channel width, channel, and advanced options.
+4. Map network-interface controls for Ethernet and the Wi-Fi access point. Record which modes are displayed without changing a radio button or checkbox.
+5. Identify the action boundaries: **Change Team Number**, **Update Wi-Fi Settings**, and **Update Network Configuration**.
+6. Record image identity from the page. The verified lab showed hardware type `systemcorebeta`, release `limelightosr-2027.0.0-beta15`, hash `46b8ed5244b350cceb573a44896c763b69541407`, and active slot `A`.
+7. Identify vision reset/enable controls as state-changing and leave them untouched.
+
+![Configure & Update overview with sensitive fields redacted before capture](/systemcore-media/screenshots/foundations/unit-04/configure-overview-beta15-redacted.png)
+
+The redaction occurred only in the browser DOM used for the screenshot. No value was submitted back to SystemCore.
+
+## Lab
+
+Prepare a change proposal without making the change. Include:
+
+1. current state and access path;
+2. exact proposed field and new value;
+3. reason for the change;
+4. expected effect and affected users;
+5. alternate access and rollback plan;
+6. validation checks; and
+7. required approval.
+
+Use a harmless hypothetical, such as planning a future SSID naming convention. Do not include a real password.
+
+## Checkpoint
+
+Explain why changing the address used to manage the device can break the same session needed to repair it. Show the alternate access and rollback sections of the proposal.
+
+## Troubleshooting
+
+| Symptom | Risk | Recovery |
+| --- | --- | --- |
+| Current values are blank or unclear | Building a plan from incomplete evidence | Stop and recapture the current state from the device and network owner. |
+| Proposed static address overlaps another device | Duplicate-address outage | Validate the address plan before submission. |
+| Wi-Fi change could remove the only access path | Lockout | Establish wired or USB access before the change. |
+| Screenshot exposes credentials | Sensitive-data leak | Redact before storing; replace the compromised credential if it was published. |
+| CM5 page lacks a production interface | Hardware mismatch | Mark the gap and verify on production SystemCore hardware. |
+
+## Evidence of completion
+
+Submit the redacted before-state, change proposal, rollback path, validation checklist, image identity, and a statement confirming that no setting was submitted.
+
+## Extend
+
+Review a partner's proposal and identify one hidden dependency, one missing validation check, and one piece of information that should be redacted.
+
+## Competency check
+
+Given a proposed network change, decide whether it is ready, incomplete, or unsafe. Defend the decision using access continuity, privacy, rollback, and hardware evidence.
+
+## Primary references
+
+- [SystemcoreTesting quick start and configuration guidance](https://github.com/wpilibsuite/SystemcoreTesting)
+- [WPILib Systemcore network troubleshooting](https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html)

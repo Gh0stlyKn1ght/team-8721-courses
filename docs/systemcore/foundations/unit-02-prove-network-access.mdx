@@ -1,0 +1,80 @@
+---
+title: Unit 2 — Prove Network Access
+description: Separate hostname resolution, IP reachability, and dashboard delivery.
+---
+
+<Callout type="success" title="CM5 verified">
+  Completed on 2026-10-03 with SystemCore Beta 15 on the Raspberry Pi CM5 Development Kit. This is a read-only network lesson.
+</Callout>
+
+## Objectives
+
+The learner can explain hostname versus IPv4 access, test three network layers separately, and recover access without treating a router-assigned address as permanent.
+
+## Prerequisites
+
+- Complete Unit 1.
+- Keep J2 `nRPI_BOOT` removed for normal boot.
+- Connect the CM5 and workstation to the same router.
+- Leave motors, actuators, CAN devices, and robot outputs disconnected or disabled.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Hostname | A readable network name, such as `robot.local`. |
+| mDNS | Local name resolution commonly used for `.local` names. |
+| IPv4 address | The numeric address currently assigned to a device. |
+| DHCP | The router service that assigns network settings; an address can change. |
+| HTTP | The protocol used to request the SystemCore web dashboard. |
+
+## Guided activity
+
+1. Run `ping robot.local` from PowerShell.
+2. Record the address shown on the first line.
+3. Open `http://robot.local` and confirm the Limelight dashboard loads.
+4. Open `http://<current-ipv4>` in a second tab.
+5. Confirm both paths lead to the same package launcher.
+6. If the name fails, obtain the current address from the router instead of copying an old address from course notes.
+
+![SystemCore Beta 15 dashboard reached over the wired lab network](/systemcore-media/screenshots/foundations/dashboard-home-beta15.png)
+
+On 2026-10-03, `robot.local` resolved to the lab router’s assigned address; hostname access, direct-IP access, and the package API all returned HTTP 200. The result describes that lab network only. Your router will assign its own address.
+
+## Browser practice
+
+Practice reading prompts and errors first. The browser exercise does not make a live network request. [Open the terminal exercise](/docs/systemcore/simulation-center/terminal-basics).
+
+## Lab
+
+Create a two-path access record. For hostname and direct-IP access, record whether resolution, ping, and dashboard delivery succeed. Ask a partner to diagnose one deliberately hidden result using only the remaining evidence.
+
+## Checkpoint
+
+Show a successful hostname resolution, the current direct address, and both browser paths. Explain which check would still work during an mDNS-only failure.
+
+## Troubleshooting
+
+| Symptom | Likely layer | Recovery |
+| --- | --- | --- |
+| Direct IP works but `robot.local` does not | mDNS/name resolution | Use the router-reported address for the session and inspect competing network adapters. |
+| Ping works but the dashboard does not load | Browser, proxy, firewall, or dashboard service | Confirm `http://`, try a private window, and compare another browser before changing the device. |
+| Neither path answers | Power, boot, cabling, router, or stale address | Check link lights and refresh the router client list. |
+| Address differs from the lesson | Normal DHCP reassignment | Update the evidence record and use the current address. |
+
+## Evidence of completion
+
+Submit the date, image version, connection path, resolved address, both dashboard results, and a cropped screenshot that excludes private router information.
+
+## Extend
+
+Reconnect the workstation Ethernet cable and repeat the checks in order: resolve, ping, then HTTP. Explain what each layer proves.
+
+## Competency check
+
+Diagnose the statement “SystemCore is offline because `robot.local` will not open.” Identify the failed layer and the least disruptive recovery using captured evidence.
+
+## Primary references
+
+- [WPILib Systemcore network troubleshooting](https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html)
+- [SystemcoreTesting quick start](https://github.com/wpilibsuite/SystemcoreTesting)

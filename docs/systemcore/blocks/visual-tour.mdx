@@ -1,0 +1,115 @@
+---
+title: Visual Tour — Blocks 0.6.0
+description: Walk through the live Blocks interface with screenshots captured directly from the SystemCore CM5.
+---
+
+<Callout type="info" title="Verified live evidence">
+  Every image on this page was captured from Blocks 0.6.0 running on the SystemCore Beta 15 CM5 on port `9001`. The capture session opened read-only interface views; it did not deploy code or enable hardware.
+</Callout>
+
+## 1. Main workspace
+
+![Blocks main workspace with project name, Robot and Teleop tabs, toolbox, canvas, generated Python, and Deploy](/systemcore-media/screenshots/blocks/ui/01-main-workspace.png)
+
+Read the screen from left to right:
+
+1. the menu controls projects and app settings;
+2. the toolbox supplies blocks valid for the selected module;
+3. the center canvas holds the visual program;
+4. the right panel shows generated Python;
+5. Deploy is isolated in the upper-right because it changes the installed robot program.
+
+<Callout type="info" title="Tip">
+  Before editing, say the project name and selected tab aloud. Many classroom mistakes begin with a learner working in the right project but the wrong module.
+</Callout>
+
+## 2. Manage menu
+
+![Expanded Manage menu with Projects, Mechanisms, OpModes, and Libraries](/systemcore-media/screenshots/blocks/ui/02-manage-menu.png)
+
+The Manage menu separates four kinds of ownership:
+
+- **Projects** contain the entire Blocks program;
+- **Mechanisms** organize subsystem behavior;
+- **OpModes** describe Driver Station-selectable behavior;
+- **Libraries** add compatible external components, blocks, and requirements.
+
+## 3. Project Management
+
+![Project Management dialog with project actions, upload, download, and create controls](/systemcore-media/screenshots/blocks/ui/03-project-management.png)
+
+The current `MyRobot` project appears in the table. Its action icons provide project operations. Beneath them are the portable **Upload Project** and **Download Current Project** controls, followed by new-project creation.
+
+<Callout type="warn" title="Need to know">
+  Download is the backup action. Autosave protects routine edits on the current storage system; it does not protect against a reflash, storage loss, or an accidental replacement.
+</Callout>
+
+## 4. Settings menu
+
+![Expanded Settings menu with toolbox, class-name, theme, block-style, and language controls](/systemcore-media/screenshots/blocks/ui/04-settings-menu.png)
+
+Settings can change what categories appear, shorten class names displayed on blocks, choose a color theme, change the block renderer, and change interface language. These presentation choices do not change the intended robot behavior.
+
+## 5. Theme selection
+
+![Theme Selection dialog showing light, dark, tritanopia, and deuteranopia choices](/systemcore-media/screenshots/blocks/ui/05-theme-selection.png)
+
+Blocks includes light and dark themes plus choices intended to improve distinction for tritanopia and deuteranopia. Choose for readability, not decoration.
+
+<Callout type="info" title="Tip">
+  Ask students to select the theme in which category labels, warnings, connections, and generated code are easiest for them to distinguish. There is no grade for using the default theme.
+</Callout>
+
+## 6. Block style selection
+
+![Block Style Selection dialog showing the available renderers and preview](/systemcore-media/screenshots/blocks/ui/06-block-style-selection.png)
+
+The block renderer changes shapes and visual presentation. The workspace data and generated program meaning remain the same. This is useful for learners who recognize Scratch-like blocks more easily or prefer a classic Blockly layout.
+
+## 7. Sample browser
+
+![Sample browser showing search, tag filtering, and the built-in mecanum sample](/systemcore-media/screenshots/blocks/ui/07-samples-browser.png)
+
+The verified installation includes `MecanumRobotExpansionHub`, tagged for drivetrain, expansion hub, mecanum, mechanism, and omni drive. Search and tag filters help locate examples as libraries add more samples.
+
+## 8. Read-only sample preview
+
+![Sample preview with Robot, Mechanism, Teleop, and Test Motors module tabs](/systemcore-media/screenshots/blocks/ui/08-sample-preview.png)
+
+Preview a sample before creating a project from it. The upper module row represents the Robot and Mechanisms; the OpMode row contains selectable behaviors. Use the preview to learn structure and trace calls.
+
+<Callout type="warn" title="Sample does not mean safe for your hardware">
+  This sample describes four expansion-hub motors. Its port assignments, direction, controller mapping, and physical assumptions have not been verified for your robot.
+</Callout>
+
+## 9. About and version
+
+![About dialog showing SystemCore Blocks version 0.6.0 and attribution information](/systemcore-media/screenshots/blocks/ui/09-about-blocks.png)
+
+The About dialog is the first place to check when instructions and the interface disagree. Record the name and version in every bug report. The attribution and dependency tabs also show that Blocks is assembled from multiple open-source projects.
+
+## 10. Teleop workspace
+
+![Teleop workspace with Driver Station categories, OpMode details, init and periodic blocks, and generated Python](/systemcore-media/screenshots/blocks/ui/10-teleop-workspace.png)
+
+The Teleop tab adds Driver Station tools, including Display and Gamepads. The fixed purple blocks describe OpMode details, initialization, and periodic behavior. The generated Python panel shows the corresponding Teleop class and methods.
+
+<Callout type="info" title="Need to know">
+  Periodic is the repeated control loop. Do not place a long, blocking, or unbounded operation there; it can prevent timely input reading, telemetry updates, and stop commands.
+</Callout>
+
+## 11. Built-in guided tour
+
+![Welcome step of the built-in guided Blocks tour](/systemcore-media/screenshots/blocks/ui/11-guided-tour.png)
+
+The first-run tour explains the project name, Deploy control, menus, tabs, workspace, code panel, and resize handle. It can be reopened from **Help → Tour**.
+
+## Screenshot checkpoint
+
+Choose any three screenshots and explain:
+
+1. what state the app is in;
+2. what action is safe to perform next;
+3. what action would change stored data;
+4. what action could affect deployed robot code;
+5. what evidence is still missing before hardware could be enabled.

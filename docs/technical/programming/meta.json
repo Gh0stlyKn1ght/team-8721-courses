@@ -1,0 +1,20 @@
+{
+  "title": "Programming",
+  "pages": [
+    "index",
+    "curriculum",
+    "systemcore-transition",
+    "module-1-environment",
+    "module-2-command-based",
+    "module-3-controls",
+    "module-4-autonomy",
+    "module-5-vision",
+    "module-6-simulation",
+    "driver-station-diagnostics",
+    "unit-testing",
+    "wpilib-foundations",
+    "ros2-foundations",
+    "photonvision-orange-pi-setup",
+    "resources"
+  ]
+}

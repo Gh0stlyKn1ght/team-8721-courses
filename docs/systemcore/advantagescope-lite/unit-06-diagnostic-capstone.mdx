@@ -1,0 +1,146 @@
+---
+title: Unit 6 — Diagnostic Capstone
+description: Produce a bounded, reproducible diagnosis from synchronized telemetry evidence.
+---
+
+<Callout type="warn" title="Evidence-first capstone">
+  Use a mentor-approved simulator, prepared log, or read-only telemetry source. Do not seed the problem by moving hardware, enabling an actuator, changing a tunable value, publishing data back to NetworkTables, or inducing a physical fault.
+</Callout>
+
+<Callout type="success" title="Software-only capstone source available">
+  The repository fixture now supplies every dashboard evidence channel required below: changing numeric and state fields, exact-change rows, typed pose and mechanism context, Console messages, Statistics, and `/Metadata` identity strings. The automated capture proves that AdvantageScope Lite received and rendered those channels. A learner's analysis and peer reproduction still require review.
+</Callout>
+
+## Objectives
+
+The learner can plan an investigation, assemble synchronized evidence, distinguish observation from inference, propose a safe next test, and hand off a reproducible diagnostic report.
+
+## Prerequisites
+
+- Complete Units 1–5.
+- Obtain an approved dataset or software-only seeded scenario.
+- Confirm source identity, package version, SystemCore image, and evidence-storage location.
+- Establish the physical safety checkpoint: robot disabled, output power removed where applicable, and no mechanism motion required.
+
+## Scenario
+
+The approved software-only fixture begins near a 20 ms loop-time baseline. During `SIMULATED_LOAD`, loop time rises to 34.2 ms, the synthetic fault becomes `SIMULATED_PACKET_DELAY`, and the Console emits a training-only warning. The fixture then enters `RECOVERY` and returns to `BASELINE`. Pose and arm-angle data provide synchronized context but do not represent physical movement. The learner must explain what the timing supports without claiming a proven cause.
+
+## Verified tab recipe
+
+| Tab | Add | Use |
+| --- | --- | --- |
+| Line Graph | `/Training/System/LoopTimeMs`, `/Training/System/State`, `/Training/System/Fault` | Bound the rise, peak, and recovery window. |
+| Table | `/Training/Sim/ArmAngleDeg` and relevant state fields | Read exact changes at selected times. |
+| 2D Field | `/Training/Structured/Pose2d` | Inspect synchronized simulated spatial context. |
+| Mechanism | `/Training/Structured/Mechanism2d` | Inspect the simulated arm segment; never treat it as hardware proof. |
+| Console | `/Training/Events/Console` | Locate the training-only warning and recovery messages. |
+| Statistics | `/Training/System/LoopTimeMs` | Compare baseline and incident ranges; set the data range to include 19.8–34.2 ms. |
+| Metadata | `/Metadata/*` (automatic display) | Record fixture, publisher, safety, package, and SystemCore evidence context. |
+
+## Guided activity
+
+1. Write the diagnostic question and success criteria before opening fields.
+2. Verify the source identity and whether the view is live or logged.
+3. Create the Unit 5 tab recipe: Line Graph, Table, one spatial or mechanism view when relevant, Console, Statistics, and Metadata.
+4. Find the first reproducible symptom and select its timestamp.
+5. Build a ±5-second event window unless the dataset justifies a different range.
+6. Record the command, response, state, message, and relevant pose or mechanism evidence.
+7. Compare at least two candidate explanations.
+8. State the best-supported explanation, confidence level, contradictory evidence, and a safe next test.
+9. Recreate the analysis from a fresh Lite session using only the written recipe.
+10. Produce the final operator card and evidence manifest.
+
+## Required evidence matrix
+
+| Channel | Required artifact | Question answered |
+| --- | --- | --- |
+| Identity | Metadata or external run record | Which software, robot/simulator, and configuration produced the data? |
+| Time | Line Graph screenshot | When did command, response, and symptom diverge? |
+| State | Table rows | What exact values changed at the selected time? |
+| Context | Console excerpt or explicit absence | What did the software report near the event? |
+| Behavior | 2D/3D Field or Mechanism when applicable | What structured state was visualized? |
+| Distribution | Statistics screenshot | Was the event isolated or part of a wider pattern? |
+| Reproduction | Tab recipe and second run | Can another learner reach the same evidence? |
+
+## Checkpoint
+
+Present a five-minute diagnostic review containing:
+
+- the question and bounded event window;
+- three direct observations;
+- two candidate explanations;
+- one rejected overclaim;
+- confidence and uncertainty; and
+- one safe next test that would discriminate between the candidates.
+
+## Troubleshooting
+
+| Symptom | Recovery |
+| --- | --- |
+| Dataset lacks a required evidence channel | Mark it missing and lower confidence; do not invent a substitute. |
+| First event differs from later events | Split the incidents and compare them rather than averaging unlike cases. |
+| A field name is ambiguous | Trace its full path, type, unit, and publisher definition. |
+| Spatial view conflicts with numeric data | Verify coordinate convention and selected timestamp before choosing a conclusion. |
+| Reproduction fails | Treat the failure as evidence; compare source mode, field paths, ranges, and metadata. |
+| Next test would require hardware motion | Stop and redesign it as a simulator or software-only test, or obtain a separate supervised safety authorization. |
+
+## Evidence of completion
+
+Submit the completed evidence matrix, screenshots, source and version record, event window, field dictionary, tab recipe, diagnosis, confidence statement, alternative explanation, reproduction result, and safe next-test proposal.
+
+## Learner evidence sheet
+
+Copy this structure into the submitted report. Replace every bracketed prompt; do not delete a row merely because evidence is missing.
+
+| Record | Learner entry |
+| --- | --- |
+| Diagnostic question | `[What exact behavior are you explaining?]` |
+| Source identity | `Fixture version, publisher, connection mode, SystemCore evidence, and AdvantageScope version` |
+| Event window | `[Start time]` to `[end time]`; selected timestamp `[time]` |
+| Direct observation 1 | `[Value, field path, time, and Unit]` |
+| Direct observation 2 | `[Value, field path, time, and Unit]` |
+| Direct observation 3 | `[Value, field path, time, and Unit]` |
+| Best-supported interpretation | `[What the observations suggest]` |
+| Alternative explanation | `[What else could produce the same timing?]` |
+| Contradictory or missing evidence | `[What weakens the interpretation?]` |
+| Confidence | `High, medium, or low, followed by a reason` |
+| Safe next test | `[Software-only test that distinguishes the candidates]` |
+| Reproduction result | `Reproduced, reproduced with corrections, or not reproduced` |
+
+## Peer-review protocol
+
+The reviewer starts from a fresh Lite session and receives only the learner's tab recipe and source record. The learner must not guide clicks during the first attempt.
+
+1. Record whether the reviewer connected to the intended source.
+2. Record every ambiguous instruction rather than silently correcting it.
+3. Confirm that the reviewer finds the same first warning, 34.2 ms peak, and return to baseline.
+4. Compare the selected timestamp, Statistics range, and metadata values.
+5. Mark each required evidence channel as **matched**, **different**, or **missing**.
+6. Revise the recipe, repeat only the failed steps, and retain both results.
+
+<Callout type="info" title="A defensible conclusion">
+  The fixture proves that loop time, state, the synthetic fault label, and the Console warning changed in the same bounded interval. It does not prove that packet delay caused the loop-time increase. A safe next test would replay controlled software-only variants with the delay marker present and absent while holding the sample schedule constant.
+</Callout>
+
+## Capstone rubric
+
+| Dimension | High evidence | Needs revision |
+| --- | --- | --- |
+| Source integrity | Exact source, versions, and run identity recorded | Source is described only as “live” or “a log” |
+| Time reasoning | Selected time and range are explicit and synchronized | Screenshots use unrelated or unstated times |
+| Technical interpretation | Units, types, coordinates, and missing data are handled correctly | Display appearance is treated as proof without data checks |
+| Diagnostic restraint | Observation, inference, confidence, and alternatives are separated | Correlation is presented as proven cause |
+| Reproducibility | Peer can recreate the analysis from the recipe | Result depends on undocumented clicks or memory |
+| Safety | No outputs, tuning, publishing, or physical fault induction | Investigation requires an unauthorized state change |
+
+## Competency check
+
+The learner passes when a reviewer can reproduce the evidence and agrees that the stated conclusion is no stronger than the data supports. The approved software-only dataset and dashboard receipt evidence are available; each learner's analysis, fresh-session reproduction, and reviewer sign-off remain assessment work rather than an automated project claim.
+
+## Primary references
+
+- [AdvantageScope documentation](https://docs.advantagescope.org/)
+- [AdvantageScope live sources](https://docs.advantagescope.org/overview/live-sources/)
+- [AdvantageScope tab reference](https://docs.advantagescope.org/category/tab-reference/)
+- [AdvantageScope Lite](https://docs.advantagescope.org/more-features/advantagescope-lite/)

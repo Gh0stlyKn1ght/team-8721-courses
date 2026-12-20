@@ -1,0 +1,132 @@
+---
+title: Unit 2 — Read Signals Over Time
+description: Organize fields, compare continuous and discrete data, and make defensible time-based observations.
+---
+
+<Callout type="success" title="Interface and software-only graph verified">
+  The line-graph shell, File menu, and available tab list were captured from AdvantageScope Lite 27.0.0-alpha-6 on SystemCore Beta 15 using the Raspberry Pi CM5 Development Kit. A separate disposable session received the repository's display-only NT4 fixture through a workstation-local proxy and visibly graphed changing arm-angle samples. No SystemCore setting, robot code, dashboard value, or hardware output was changed.
+</Callout>
+
+## Objectives
+
+The learner can distinguish continuous from discrete fields, place fields on appropriate axes, navigate time without confusing historical and live views, and state only conclusions supported by the displayed samples.
+
+## Prerequisites
+
+- Complete AdvantageScope Lite Unit 1.
+- Use an approved simulator or robot program that publishes harmless telemetry only.
+- The repository's [software-only telemetry fixture](/docs/systemcore/reference/software-only-telemetry) may be used after its isolated publisher is running and the instructor approves the connection.
+- Keep motors, actuators, CAN outputs, PWM outputs, and robot mechanisms disabled or disconnected.
+- Do not enable tuning mode, publish NetworkTables data, or change robot values.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Continuous field | A numeric value that can be plotted against time, such as voltage or loop duration. |
+| Discrete field | A state value best read as categories or transitions, such as enabled/disabled. |
+| Sample | One value recorded at a particular timestamp. |
+| Selected time | The timestamp used across synchronized tabs for exact-value inspection. |
+| Live lock | The state in which the visualization follows the newest incoming samples. |
+| Axis | The scale used to display one or more compatible numeric fields. |
+
+## Browser practice
+
+Use Python to measure a gap in a small sample of telemetry. [Open the terminal exercise](/docs/systemcore/simulation-center/telemetry-dashboards).
+
+## Guided activity
+
+1. Open AdvantageScope Lite and complete the beta acknowledgment.
+2. Identify the search sidebar, **Line Graph** tab, left axis, discrete-fields area, right axis, and time scale.
+3. Open **Tabs → New Tab**. Inventory the available Lite views, then close the menu without creating a tab.
+4. With the approved publisher running, connect using the source selected in Unit 1.
+5. Search for one slowly changing numeric field and drag it to the left axis.
+6. Add a numeric field with a different scale to the right axis rather than flattening the first trace.
+7. Add one boolean or state field to **Discrete Fields**.
+8. Cause a harmless software-only state change in the approved publisher. Do not command hardware.
+9. Select the transition time and record the values shown in the graph legend.
+10. Move left to inspect history, note that the view is no longer following the newest samples, then return to live lock.
+
+![AdvantageScope Lite line-graph shell before a data source is connected](/systemcore-media/screenshots/advantagescope-lite/unit-02/line-graph-empty-27-alpha6.png)
+
+The empty shell is evidence of the interface, not evidence that telemetry was received. A valid lab submission must separately show the connected source and plotted samples.
+
+![AdvantageScope Lite graphing changing software-only arm-angle samples](/systemcore-media/screenshots/advantagescope-lite/unit-02/software-telemetry-line-graph-27-alpha6.png)
+
+This populated view verifies receipt and rendering of `/Training/Sim/ArmAngleDeg` from the repository fixture. The capture workflow also compared repeated graph-region screenshots and required visible pixel changes before saving this evidence.
+
+The included fixture supplies numeric, boolean, string, fault, and event topics. Its opt-in AdvantageScope mode adds a typed WPILib `Pose2d` and an alpha-6-compatible `Mechanism2d` topic tree. The loopback test proves NT4 transport only; the populated screenshots separately prove Lite receipt and rendering.
+
+![AdvantageScope Lite 27 alpha 6 New Tab menu showing the views available in Lite](/systemcore-media/screenshots/advantagescope-lite/unit-02/new-tab-menu-27-alpha6.png)
+
+![AdvantageScope Lite File menu showing log, live-connection, live-mode, and asset controls](/systemcore-media/screenshots/advantagescope-lite/unit-02/file-menu-27-alpha6.png)
+
+The File menu was inspected only. **Connect Live**, **Set Live Mode**, and **Upload Asset** were not selected during capture.
+
+## Reading a graph defensibly
+
+Use this sequence before making a diagnosis:
+
+1. Name the exact field and its source path.
+2. Confirm the unit or state meaning.
+3. Identify the selected timestamp and visible time range.
+4. Separate correlation from causation: two changes at the same time do not prove that one caused the other.
+5. Check whether the view is live-locked or showing history.
+6. Record missing or late samples instead of drawing a line through uncertainty.
+
+<Callout type="warn" title="Do not use tuning mode in this Unit">
+  AdvantageScope is read-only by default, but supported live sources can expose editable values when tuning mode is enabled. This Unit is observation-only. Do not activate the slider control or edit a published value.
+</Callout>
+
+## Lab: transition evidence card
+
+Create a graph with:
+
+- one continuous field on the left axis;
+- a second continuous field on the right axis;
+- one discrete field;
+- a selected timestamp at a deliberate software-only transition; and
+- a one-sentence claim supported by the visible samples.
+
+Complete this evidence card:
+
+| Field | Type and unit | Expected behavior | Observed behavior | Evidence boundary |
+| --- | --- | --- | --- | --- |
+| Numeric A |  |  |  |  |
+| Numeric B |  |  |  |  |
+| State |  |  |  |  |
+
+## Checkpoint
+
+Explain why the two numeric fields were assigned to their axes, identify the exact transition timestamp, and demonstrate the difference between historical review and live lock.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Search returns no fields | No source is connected or the publisher has not created topics | Confirm the source state and publisher before changing filters. |
+| A trace looks flat | Its scale is dominated by another field | Move the field to the other axis or set an appropriate range. |
+| Earlier data is missing | Low-bandwidth mode began subscribing after field selection | Repeat the harmless transition after selecting the field. |
+| Values have unclear units | Unit metadata or a recognizable suffix is absent | Record the ambiguity; verify the publisher definition before converting units. |
+| The graph no longer advances | The view is unlocked from current time | Return to the newest time and restore live lock. |
+| A control allows field editing | Tuning mode is active | Stop the lab and disable tuning mode before continuing. |
+
+## Evidence of completion
+
+Submit the graph screenshot, completed evidence card, package and SystemCore versions, source type, field paths, selected timestamp, and a statement confirming that tuning and hardware outputs remained disabled. If live data was unavailable, submit the interface inventory only and mark the plotting, checkpoint, and diagnosis evidence **pending**.
+
+## Extend
+
+Open a **Table** tab and add the same fields. Compare exact transition rows with the graph shape, remembering that the selected time is synchronized across tabs.
+
+## Competency check
+
+Given a graph with two scales and a boolean transition, identify the selected time, decide which observations are directly supported, and reject one causal claim that the graph alone cannot prove.
+
+## Primary references
+
+- [AdvantageScope line graph](https://docs.advantagescope.org/tab-reference/line-graph/)
+- [AdvantageScope unit support](https://docs.advantagescope.org/tab-reference/line-graph/units/)
+- [AdvantageScope table view](https://docs.advantagescope.org/tab-reference/table/)
+- [AdvantageScope live sources](https://docs.advantagescope.org/overview/live-sources/)
+- [AdvantageScope tuning mode](https://docs.advantagescope.org/overview/live-sources/tuning-mode/)

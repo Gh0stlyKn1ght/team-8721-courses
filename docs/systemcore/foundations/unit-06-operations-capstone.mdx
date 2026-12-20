@@ -1,0 +1,87 @@
+---
+title: Unit 6 — Operations Capstone
+description: Produce and defend a one-page SystemCore operator and recovery card.
+---
+
+<Callout type="info" title="Verified inputs; learner artifact required">
+  The capstone uses CM5-verified evidence from Foundations Units 1–5. Completion is proven by the learner's current operator card and live read-only defense, not by copying the example values in this course.
+</Callout>
+
+## Objectives
+
+The learner can consolidate device identity, access, health, installed software, safety boundaries, maintenance choices, and escalation evidence into a usable handoff artifact.
+
+## Prerequisites
+
+- Complete Foundations Units 1–5.
+- Use current live-device evidence rather than old screenshots alone.
+- Keep every procedure read-only during the capstone demonstration.
+- Redact credentials, private network details, and team identifiers from shared artifacts.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Operator card | Concise current reference for identifying, accessing, checking, and escalating the device. |
+| Recovery trigger | Observable condition that justifies moving to a defined recovery path. |
+| Evidence boundary | Explicit line between what was observed and what remains untested. |
+| Handoff | Transfer of current state, risks, evidence, and next safe action to another operator. |
+
+## Guided activity
+
+Build a one-page card with these sections:
+
+1. **Device identity** — hardware, storage, SystemCore release, hash, active slot, capture date.
+2. **Access** — hostname, how to obtain the current IPv4 address, and dashboard URL pattern.
+3. **Three-layer network check** — resolve, ping, HTTP/render.
+4. **Health snapshot** — CPU, RAM, storage, temperature, warnings, workload context, and CM5 voltage caveat.
+5. **Dashboard map** — Home, System, Motioncore, Cameras, Configure & Update, Support Bundle.
+6. **Installed packages** — package name, version, endpoint, and last verified date.
+7. **Safety boundaries** — no deploy/enable/output action without the physical checkpoint.
+8. **Maintenance decision** — evidence first, web OTA conditions, full-image recovery trigger, and stop conditions.
+9. **Escalation record** — exact symptoms, timestamp, screenshots/logs, actions already attempted, and current access state.
+
+## Lab
+
+Exchange cards with a partner. Without coaching, each partner must use the other's card to:
+
+- identify the device and image;
+- reach the dashboard by two paths;
+- locate current network and package evidence;
+- state which hardware features are unavailable on CM5IO;
+- choose the next safe check for a provided symptom; and
+- explain when to stop instead of changing configuration.
+
+Revise the card based on every point of hesitation or ambiguity.
+
+## Checkpoint
+
+The instructor selects one access failure, one dashboard warning, and one maintenance scenario. The learner must diagnose or plan using the card while distinguishing observation, inference, and unverified action.
+
+## Troubleshooting
+
+| Weak artifact | Why it fails | Revision |
+| --- | --- | --- |
+| Hard-codes one router address as permanent | DHCP can change it | Explain how to resolve or rediscover the current address. |
+| Lists values without timestamp/workload | Health data lacks context | Add date, image, hardware, and active workload. |
+| Says “SystemCore tested” broadly | Hides CM5 versus production limits | Label each hardware boundary and evidence status. |
+| Treats restart/update as generic recovery | Can destroy incident context or access | Add evidence-first and go/no-go checks. |
+| Includes passwords or private router details | Creates a security/privacy issue | Redact and document where authorized operators obtain secrets. |
+
+## Evidence of completion
+
+Submit the final one-page card, peer-review notes, live read-only demonstration record, three scenario responses, and a statement of what remains pending production-hardware verification.
+
+## Extend
+
+Create a version-diff section for the next SystemCore image. It should prompt an operator to recheck navigation, package inventory, network interfaces, update controls, and every screenshot-dependent claim.
+
+## Competency check
+
+The card passes only if another learner can use it to reach and identify the device, collect a current baseline, avoid unsafe controls, and choose a defensible next action without relying on undocumented knowledge.
+
+## Primary references
+
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)
+- [WPILib Systemcore documentation](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/index.html)
+- [SystemCore OS public repository](https://github.com/LimelightVision/systemcore-os-public)

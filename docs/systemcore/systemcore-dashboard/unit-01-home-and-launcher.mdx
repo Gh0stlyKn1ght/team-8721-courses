@@ -1,0 +1,72 @@
+---
+title: Unit 1 — Home and Package Launcher
+description: Read the dashboard home screen and open installed applications without changing robot state.
+---
+
+<Callout type="success" title="CM5 verified">
+  Completed on SystemCore Beta 15 with Blocks 0.6.0, AdvantageScope Lite 27.0.0-alpha-6, and Elastic 2027.0.0-alpha9 installed. Estimated time: 25 minutes.
+</Callout>
+
+## Objectives
+
+The learner can identify persistent status indicators, distinguish installed packages from application health, and launch each package without enabling or commanding robot hardware.
+
+## Prerequisites
+
+- Complete Foundations Units 1 and 2.
+- Keep the robot disabled and all outputs physically safe.
+- Use the current `robot.local` or router-reported address.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Launcher card | A dashboard tile that opens an installed web application. |
+| Package | Software installed into SystemCore and registered with package management. |
+| Endpoint | The address and port serving an application. |
+| Global status | Header information that remains visible across dashboard pages. |
+
+## Guided activity
+
+1. Open the SystemCore home page and verify the title identifies Limelight SystemCore.
+2. Read the battery, CPU, RAM, storage, temperature, and warning indicators without changing anything.
+3. List every launcher card in the order displayed.
+4. Open one installed application in a new tab.
+5. Confirm that its endpoint and page identity match the intended application.
+6. Return to the home page. Do not select Add Package during this Unit.
+
+![Verified SystemCore Beta 15 package launcher](/systemcore-media/screenshots/systemcore-dashboard/unit-01/dashboard-home-beta15.png)
+
+## Lab
+
+Create a launcher inventory with columns for display name, package name, installed version, endpoint, page loaded, and connection state. Use the package API or existing baseline for versions; do not infer a version from artwork.
+
+## Checkpoint
+
+Explain why “the card exists,” “the page opens,” and “the app is connected” are three different claims. Demonstrate the evidence for the first two without enabling hardware.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Home page loads but a package tab does not | Package service, port, browser, or cached endpoint issue | Recheck the current package endpoint and record the HTTP result before considering restart controls. |
+| A package opens but reports disconnected | Its data source or NetworkTables session is unavailable | Treat launch and data connectivity as separate checks. |
+| Battery shows `0.0V` | CM5 Development Kit lacks production carrier monitoring | Record the hardware boundary; do not diagnose a robot battery from this value. |
+| A card expected from old notes is absent | Package inventory or image changed | Query the current package inventory and update the dated baseline. |
+
+## Evidence of completion
+
+Submit the launcher inventory, one dashboard screenshot, and one opened-package screenshot with SystemCore image and package versions recorded.
+
+## Extend
+
+Compare the displayed launcher order with the package API. Explain what each source contributes that the other does not.
+
+## Competency check
+
+Given a home page with three cards and one application reporting disconnected, state exactly which installation, launch, and connectivity claims are supported.
+
+## Primary references
+
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)
+- [SystemCore OS public repository](https://github.com/LimelightVision/systemcore-os-public)

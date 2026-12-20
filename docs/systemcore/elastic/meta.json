@@ -1,0 +1,13 @@
+{
+  "title": "Elastic Dashboard",
+  "icon": "Gauge",
+  "pages": [
+    "index",
+    "unit-01-launch-and-connect",
+    "unit-02-choose-widgets-and-data",
+    "unit-03-design-layout-hierarchy",
+    "unit-04-controls-alerts-and-feedback",
+    "unit-05-harden-for-competition",
+    "unit-06-match-ready-capstone"
+  ]
+}

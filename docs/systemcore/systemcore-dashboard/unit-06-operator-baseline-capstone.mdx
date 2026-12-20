@@ -1,0 +1,97 @@
+---
+title: Unit 6 — Operator Baseline Capstone
+description: Produce a repeatable evidence packet and concise handoff without changing device state.
+---
+
+<Callout type="info" title="Capstone boundary">
+  This capstone combines the read-only evidence verified in Units 1–5. A complete submission does not change network settings, services, packages, the OS image, vision state, or robot outputs.
+</Callout>
+
+## Objectives
+
+The learner can collect a repeatable baseline, separate facts from interpretations, protect sensitive data, identify hardware boundaries, and deliver an operations handoff another person can follow.
+
+## Prerequisites
+
+- Complete Dashboard Units 1–5.
+- Use SystemCore Beta 15 on the Raspberry Pi CM5 Development Kit or clearly identify a different image/hardware combination.
+- Keep the robot disabled and all physical outputs de-energized.
+- Agree on an evidence folder, filename convention, and redaction rule.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Baseline packet | Dated collection of identity, health, runtime, network, package, and recovery evidence. |
+| Fact | Directly observed value with source and time. |
+| Interpretation | Explanation supported by one or more facts but still open to testing. |
+| Handoff | Concise record of state, risk, completed checks, pending work, and next safe action. |
+| Evidence gap | Required proof that could not be collected or was intentionally deferred. |
+
+## Guided activity
+
+1. Create a timestamped folder and start an evidence index.
+2. Record hardware, SystemCore release/hash/slot, dashboard URL method, and the CM5-versus-production boundary.
+3. Capture three header-health samples with workload context.
+4. Record installed package names/versions and launcher availability.
+5. Record process, service, and current-boot log inventory without invoking action controls.
+6. Create a redacted interface/network summary and the known fallback access path.
+7. Inventory maintenance and support options while marking install, update, removal, service changes, configuration submission, and bundle generation **not tested**.
+8. Write three facts, two interpretations, one evidence gap, one risk, and the next least disruptive check.
+9. Deliver the handoff to a second person and ask them to locate every cited artifact without verbal coaching.
+
+## Capstone: operator baseline packet
+
+Your packet must contain:
+
+- identity card: hardware, release, hash, slot, URL method, capture time;
+- health table: three samples and workload context;
+- application inventory: package names, versions, and launcher result;
+- runtime summary: one process, one service, service totals, Boot ID, and log timestamp;
+- redacted network/configuration summary and fallback route;
+- maintenance readiness: artifact/checksum rule, safety checkpoint, interruption expectation, success test, rollback trigger;
+- evidence index: relative file path, source view, time, version, redaction status, and claim supported;
+- handoff note: current state, risks, actions not performed, evidence gaps, and next safe action.
+
+## Checkpoint
+
+A reviewer chooses two claims at random. Locate the supporting artifact, timestamp, and version within two minutes. Then explain whether each claim is a fact, interpretation, or unverified expectation.
+
+## Troubleshooting
+
+| Problem | Why it matters | Recovery |
+| --- | --- | --- |
+| Screenshot has no version context | It may describe a different interface | Add image/package identity to its manifest and evidence index. |
+| Values disagree between captures | Workload or time changed | Preserve both captures and annotate context; do not silently replace evidence. |
+| Shared artifact exposes credentials | The packet creates a security risk | Stop sharing, redact or replace it, and follow credential-rotation policy. |
+| Handoff says “healthy” without criteria | The conclusion cannot be reproduced | Replace it with measured facts and explicit thresholds or open questions. |
+| Reviewer cannot find an artifact | The evidence index is incomplete | Repair filenames, relative paths, and claim mappings. |
+
+## Evidence of completion
+
+Submit the complete packet, reviewer timing/result, a signed no-state-change statement, and a short reflection naming the strongest evidence and the most important remaining gap.
+
+## Extend
+
+Repeat the baseline after an approved software-only workload or maintenance event. Diff the two evidence indexes and explain each material change without implying causation from timing alone.
+
+## Competency check
+
+Pass when the packet is complete, redacted, versioned, reproducible, and honest about untested behavior. The learner must distinguish the CM5 Development Kit from production SystemCore hardware and identify the next safe action without changing device state.
+
+## Rubric
+
+| Category | Meets standard |
+| --- | --- |
+| Identity and context | Hardware, image/hash/slot, time, workload, and access method are explicit. |
+| Evidence quality | Claims map to readable, versioned, correctly scoped artifacts. |
+| Safety | Robot/output boundary and no-state-change record are unambiguous. |
+| Privacy | Shared artifacts are redacted and handling rules are stated. |
+| Reasoning | Facts, interpretations, risks, and gaps are separated. |
+| Handoff usability | Another operator can locate evidence and execute the next read-only check. |
+
+## Primary references
+
+- [WPILib Systemcore documentation](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/index.html)
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)
+- [SystemCore OS releases and change log](https://github.com/LimelightVision/systemcore-os-public)

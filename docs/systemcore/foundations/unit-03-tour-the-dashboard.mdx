@@ -1,0 +1,82 @@
+---
+title: Unit 3 — Tour the Dashboard
+description: Map the six Beta 15 dashboard areas and separate observation from state-changing controls.
+---
+
+<Callout type="success" title="CM5 verified">
+  Home, System, Motioncore, Cameras, Configure & Update, and Support Bundle were opened read-only on 2026-10-03 using SystemCore Beta 15 on the Raspberry Pi CM5 Development Kit. No control that changes device state was used.
+</Callout>
+
+## Objectives
+
+The learner can map each dashboard area to its purpose, recognize development-kit gaps, and explain why seeing a control is not evidence that its action was tested.
+
+## Prerequisites
+
+- Complete Foundations Units 1 and 2.
+- Keep robot outputs disconnected or disabled.
+- Do not select Edit I/O Types, Clear Faults, Clear Stats, update, reset, or configuration controls.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| System Snapshot | Read-only view of CAN, IMU, I/O, attached devices, connectivity, time, and program output. |
+| Motioncore | Separate motion-control hardware view; the CM5 Development Kit does not reproduce a connected production Motioncore. |
+| Vision instance | Software instance associated with a camera or vision workflow. |
+| Support bundle | Diagnostic archive generated for analysis or support; generation is a separate action from viewing the page. |
+| State-changing control | A control whose verb changes configuration or runtime state, such as Edit, Clear, Update, Reset, Disable, or Flash. |
+
+## Guided activity
+
+1. Open **Home** and identify the global health header and package launcher.
+2. Open **System**. Read the CAN, IMU, I/O, USB, PCIe, I2C/QWIIC, connectivity, device-time, and robot-program-log areas.
+3. Record the development-kit observations: CAN S0–S4 reported Not Available, I/O channels 0–5 appeared as analog inputs at zero, no USB devices were detected, and no I2C buses were found.
+4. Read Connectivity. The verified device reported `robot.local`, Ethernet, Wi-Fi access-point, USB, and Docker interface addresses plus synchronized device time.
+5. Open **Motioncore** only to identify the view. On this CM5 setup its counters were zero and firmware read `0.0.0`; do not treat that as production Motioncore evidence.
+6. Open **Cameras**. The page reported all SystemCore vision instances alive while also reporting that no camera-equipped vision instances were detected.
+7. Open **Configure & Update** and **Support Bundle** to identify their purpose, but do not select, submit, generate, reset, disable, or flash anything.
+
+![Beta 15 System Snapshot showing connectivity, device inventory, unavailable CAN buses, and the robot program log](/systemcore-media/screenshots/foundations/unit-03/system-snapshot-beta15.png)
+
+![Beta 15 Cameras page reporting healthy vision services with no cameras attached](/systemcore-media/screenshots/foundations/unit-03/cameras-empty-beta15.png)
+
+## Lab
+
+Build a six-row dashboard map. For each page record:
+
+- the operator question it answers;
+- one read-only observation;
+- one state-changing control to avoid during the tour; and
+- the hardware or service needed before that page can prove more.
+
+## Checkpoint
+
+Without using the sidebar, match these observations to their pages: installed packages, `robot.local`, unavailable CAN buses, no attached cameras, active OS slot, and support-bundle generation.
+
+## Troubleshooting
+
+| Symptom | Likely interpretation | Recovery |
+| --- | --- | --- |
+| CAN S0–S4 show Not Available | CM5IO does not reproduce production SystemCore CAN interfaces | Record the hardware boundary; do not edit bus settings to force availability. |
+| Motioncore shows zeros and firmware `0.0.0` | No verified production Motioncore is connected | Treat the page as orientation-only. |
+| Camera service is alive but no cameras appear | Services can be healthy while no camera hardware is detected | Check the physical inventory before changing vision settings. |
+| Robot Program Log waits for output | No current program output is available | Record the state; do not deploy code merely to fill a screenshot. |
+| A red or green action control is visible | The page exposes a possible action | Read the label and consequence; visibility is not authorization. |
+
+## Evidence of completion
+
+Submit the dashboard map, System and Cameras screenshots, SystemCore image version, source hardware, and a list of controls deliberately not used.
+
+## Extend
+
+Compare the Foundations dashboard tour with the [SystemCore Dashboard field guide](/docs/systemcore/systemcore-dashboard/app-field-guide). Identify which questions belong in a quick operator check and which require the deeper course.
+
+## Competency check
+
+Given a dashboard screenshot, identify the page, supported observations, hardware-boundary clues, and any conclusion that would require additional evidence.
+
+## Primary references
+
+- [WPILib Systemcore web dashboard](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-web-dashboard.html)
+- [SystemCore OS public change log](https://github.com/LimelightVision/systemcore-os-public)

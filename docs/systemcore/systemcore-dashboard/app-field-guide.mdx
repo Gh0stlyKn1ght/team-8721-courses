@@ -1,0 +1,58 @@
+---
+title: Dashboard App Field Guide
+description: Map the persistent header, navigation rail, package launcher, and evidence boundaries in SystemCore Beta 15.
+---
+
+<Callout type="success" title="CM5 verified scope">
+  The home screen, header values, launcher cards, and visible navigation rail were observed on SystemCore Beta 15 on 2026-10-03. Pages beyond the home screen must be verified individually before their controls are taught as working procedures.
+</Callout>
+
+## Persistent header
+
+| Indicator | What it helps answer | Interpretation rule |
+| --- | --- | --- |
+| Battery | Is production input-voltage monitoring reporting a plausible value? | `0.0V` is expected on this CM5 Development Kit and is not proof of a dead battery. |
+| CPU | How busy is the processor at this moment? | Treat one sample as a snapshot; look for sustained behavior before diagnosing load. |
+| RAM | How much memory is in use? | Compare the used value with total memory and the workload active during capture. |
+| Storage | Is persistent storage approaching capacity? | Record both used and total space; do not remove files without identifying ownership and recovery. |
+| Temperature | Is the device reporting an elevated thermal state? | Record ambient conditions and workload before drawing a conclusion. |
+| Warning indicator | Does the interface have a fault or warning to inspect? | Open and record details before attempting recovery. |
+
+## Navigation rail
+
+The left rail is the map of dashboard areas. Icons can be less obvious than labels, so confirm the page title after navigation. Beta images can add or reorganize pages; do not rely on memorized icon position alone.
+
+Observed or upstream-documented areas include:
+
+- home/package launcher;
+- system and process information;
+- hardware and interface views;
+- cameras and full-screen camera streams;
+- configuration and OTA update controls;
+- system logs and support information; and
+- warnings or faults.
+
+<Callout type="info" title="Read controls by consequence">
+  A status row is observational. **Launch** opens an app. **Restart**, **Stop**, **Install**, **Change**, **Upload**, and **Update** alter state. Pause whenever the verb changes from reading to acting.
+</Callout>
+
+## Home and package launcher
+
+![SystemCore Beta 15 home page with three installed packages and Add Package](/systemcore-media/screenshots/systemcore-dashboard/unit-01/dashboard-home-beta15.png)
+
+The verified launcher contains Blocks, AdvantageScope Lite, Elastic, and Add Package. A package card proves that the dashboard knows about a package; it does not prove the package is healthy, connected to NetworkTables, or safe to use with hardware.
+
+## Evidence vocabulary
+
+| Claim | Minimum evidence |
+| --- | --- |
+| Dashboard reachable | HTTP response plus a rendered page from the current device |
+| Package installed | Current package inventory or launcher card with version evidence |
+| Application launched | Rendered application page from its current endpoint |
+| Service healthy | Current status plus an application-specific functional check |
+| Hardware behavior verified | Live-device observation with the correct carrier, wiring, safety controls, and recorded versions |
+
+## Primary references
+
+- [SystemcoreTesting quick start](https://github.com/wpilibsuite/SystemcoreTesting)
+- [SystemCore OS public change log](https://github.com/LimelightVision/systemcore-os-public)

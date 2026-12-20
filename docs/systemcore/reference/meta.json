@@ -1,0 +1,5 @@
+{
+  "title": "Reference",
+  "icon": "BookOpen",
+  "pages": ["project-status", "software-only-telemetry", "manual-accessibility-check", "source-audit", "live-device-baseline", "course-standard"]
+}

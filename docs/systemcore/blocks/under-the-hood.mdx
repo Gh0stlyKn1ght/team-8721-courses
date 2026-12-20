@@ -1,0 +1,161 @@
+---
+title: Under the Hood — How Blocks Is Built
+description: Follow Blocks from its TypeScript user interface through storage, Python generation, and RobotPy deployment.
+---
+
+Blocks is a full-stack web application installed on SystemCore. Students program visually in a browser, but several languages and services cooperate behind that screen.
+
+<Callout type="info" title="Short answer">
+  The Blocks 0.6.0 frontend is primarily **TypeScript** using **React**, **Blockly**, and **Ant Design**. It is built with **Vite** into browser JavaScript. Its backend is **Python** using **Flask**, **Flask-SQLAlchemy**, **SQLite**, and **Gunicorn**. The learner's blocks generate **Python robot code**, which is deployed through **RobotPy**.
+</Callout>
+
+![The live About dialog identifies SystemCore Blocks version 0.6.0 and exposes dependency and attribution tabs](/systemcore-media/screenshots/blocks/ui/09-about-blocks.png)
+
+## Complete architecture
+
+```text
+Student in browser
+       │
+       ▼
+React + TypeScript user interface
+       │
+       ├── Blockly workspaces and custom Blocks
+       ├── Ant Design menus, dialogs, tabs, and tour
+       ├── i18next translations
+       └── TypeScript Python generator
+       │
+       ▼
+HTTP storage/deploy API
+       │
+       ▼
+Python Flask backend served by Gunicorn
+       │
+       ├── SQLite project and preference storage
+       ├── installed Blocks libraries
+       └── deployment endpoint
+       │
+       ▼
+Generated Python files + RobotPy local deploy
+       │
+       ▼
+SystemCore robot runtime
+```
+
+## Language versus framework
+
+| Layer | Language | Important technology | Job |
+| --- | --- | --- | --- |
+| Browser source | TypeScript and TSX | React 19 | Application state and components |
+| Visual programming | TypeScript plus Blockly data | Blockly 13 | Blocks, connections, toolbox, serialization |
+| Interface components | TypeScript/TSX and CSS | Ant Design 6 | Menus, tabs, dialogs, tour, notifications |
+| Translation | JSON and TypeScript | i18next | English, Spanish, French, Hebrew, and interface strings |
+| Build | JavaScript/TypeScript configuration | Vite 8 | Converts source into browser assets under `/blocks/` |
+| Server | Python | Flask 3 | Storage, library, health, and deploy HTTP endpoints |
+| Persistent data | SQL managed from Python | SQLite + Flask-SQLAlchemy | Projects, files, and settings |
+| Production server | Configuration/process | Gunicorn | Runs the Flask application on SystemCore |
+| Generated robot program | Python | RobotPy/WPILib Blocks runtime | Executes learner-created robot behavior |
+| System package | Shell/package metadata | IPK packaging | Installs Blocks as a SystemCore package |
+
+<Callout type="warn" title="TypeScript does not run directly in the browser">
+  Vite transforms the TypeScript/TSX source into JavaScript and static assets. TypeScript adds development-time type checking; the browser ultimately executes JavaScript.
+</Callout>
+
+## Frontend responsibilities
+
+The `frontend/` source contains most of the application:
+
+- `reactComponents/` builds menus, tabs, dialogs, generated-code display, tour, and autosave behavior;
+- `blocks/` defines custom Blocks and Python generation behavior;
+- `toolbox/` decides which categories and blocks appear for each module type;
+- `editor/` coordinates workspaces and generates Python;
+- `storage/` defines projects, modules, file naming, server/client storage, and upgrades;
+- `types/hid_devices/` defines supported gamepad layouts;
+- `i18n/` stores translations;
+- `samples/` contains built-in example projects.
+
+## Project data
+
+A Blocks project is not stored as a screenshot. Its modules serialize Blockly workspace structures as JSON, along with project metadata such as the project ID and gamepad configuration. One workspace becomes one Python file containing one class.
+
+The design intentionally simplifies Python:
+
+- one class per workspace;
+- learner-created methods are instance methods;
+- duplicate method names are not allowed;
+- learner-created variables become instance variables;
+- a Robot contains components and Mechanisms;
+- Mechanisms contain components but not nested Mechanisms;
+- OpModes access the shared Robot.
+
+These restrictions help the visual structure remain predictable even though Python itself permits more patterns.
+
+## Storage path
+
+On SystemCore, the browser normally detects the server-side storage API and uses it. The Python backend exposes key-value and file endpoints and stores their contents through SQLite. During local frontend development, the application can fall back to client-side browser storage when the backend is unavailable.
+
+<Callout type="info" title="Why this matters">
+  Clearing one browser's local data can affect a development-only project, while erasing or reflashing SystemCore can remove server-side project data. A downloaded project file is the portable backup for both cases.
+</Callout>
+
+## Code-generation path
+
+When blocks change, the editor serializes the workspace and the extended Python generator produces a matching module. The generator also gathers OpMode details so the Robot code can register enabled OpModes.
+
+The code panel teaches several transferable ideas:
+
+- colored blocks become expressions, statements, methods, and classes;
+- connected sockets become nested Python expressions;
+- statement order becomes indentation and sequence;
+- Robot, Mechanism, and OpMode tabs become separate Python modules;
+- project-wide relationships become imports, objects, and method calls.
+
+## Deployment path
+
+When Deploy is selected, Blocks generates Python for all project modules and sends a ZIP archive to the backend's `/deploy` endpoint. The backend:
+
+1. replaces the previous Blocks deployment staging directory;
+2. extracts the generated Python files;
+3. constructs a `pyproject.toml` with the Blocks runtime and installed library requirements;
+4. invokes RobotPy's local deployment command;
+5. reports success or the captured failure to the interface.
+
+This explains why deployment can fail even when the workspace looks valid: storage, code generation, compatible libraries, Python dependencies, connectivity, or RobotPy deployment can each be a separate failure layer.
+
+## Libraries and component blocks
+
+FIRST and vendor libraries can contribute component classes, toolbox categories, Python metadata, runtime requirements, and samples. Blocks checks compatibility ranges and can hide an incompatible library. Removing a library does not magically rewrite existing project blocks; those blocks can remain with missing-class warnings.
+
+## Read the source exercise
+
+Open the official `v0.6.0` source and locate:
+
+1. `frontend/App.tsx` — React application composition;
+2. `frontend/toolbox/toolbox.ts` — toolbox differences by module type;
+3. `frontend/editor/extended_python_generator.ts` — Python generation;
+4. `frontend/storage/create_python_files.ts` — whole-project file generation;
+5. `backend/main.py` — Flask routes and static frontend serving;
+6. `backend/storage.py` — SQLite-backed storage operations;
+7. `backend/deploy.py` — RobotPy deployment;
+8. `package.json` — frontend frameworks, versions, tests, and build scripts.
+
+For each file, write one sentence describing input, transformation, and output.
+
+## From Blocks to text programming
+
+Blocks was designed to raise the programming floor without lowering the competitive ceiling. Generated Python helps a learner recognize variables, conditions, classes, methods, imports, and control flow. Exported Python can become a starting point for text-based work, but once manually edited it should be treated as a separate source project—not something expected to round-trip cleanly back into visual blocks.
+
+## Knowledge check
+
+1. What language is the Blocks frontend source written in, and what language does the browser execute?
+2. What jobs belong to Flask rather than React?
+3. Why does the application use SQLite?
+4. What converts the visual workspace into robot code?
+5. Why can valid-looking blocks still fail during deployment?
+6. What is the difference between Blocks source code and the robot code Blocks generates?
+
+## Primary references
+
+- [Blocks v0.6.0 package definition](https://github.com/wpilibsuite/systemcore-blocks-interface/blob/v0.6.0/package.json)
+- [Blocks v0.6.0 architecture guide](https://github.com/wpilibsuite/systemcore-blocks-interface/blob/v0.6.0/agents.md)
+- [Blocks design goals and intentional limits](https://github.com/wpilibsuite/systemcore-blocks-interface/blob/v0.6.0/docs/design.md)
+- [Blocks backend source](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0/backend)

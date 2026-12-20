@@ -1,0 +1,108 @@
+---
+title: Unit 2 — Choose Widgets and Data
+description: Match NetworkTables types to readable widgets while separating display-only and writable controls.
+---
+
+<Callout type="success" title="Live topics and safe display widgets verified">
+  Elastic 2027.0.0-alpha9 on SystemCore Beta 15 connected to the isolated software-only publisher and exposed all seven expected `/Training` topics with their types. A Boolean Box and non-editable Number Bar visibly changed across fixture samples. No dashboard value was published and no hardware output was available.
+</Callout>
+
+## Objectives
+
+The learner can locate a topic, identify its type and direction, choose a suitable display widget, group related values, and reject a writable widget when observation is the only requirement.
+
+## Prerequisites
+
+- Complete Elastic Unit 1.
+- Use a mentor-approved simulator or harmless telemetry publisher.
+- The repository's [software-only telemetry fixture](/docs/systemcore/reference/software-only-telemetry) is an approved starting contract after its isolated publisher is running and the connection is supervised.
+- Keep motors, actuators, CAN outputs, PWM outputs, and mechanisms disabled or disconnected.
+- Classify each proposed topic as robot-to-dashboard, dashboard-to-robot, or unknown before placing it.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Topic | Named NetworkTables value with a type and publisher/subscriber relationship. |
+| Widget | Visual card that displays or, for some types, can edit a topic. |
+| Sendable | Structured object publishing multiple related properties. |
+| Display-only | Widget intended to communicate state without publishing a new value. |
+| Writable | Widget capable of changing NetworkTables data. |
+| Update period | Time between widget subscription updates. |
+
+## Guided activity
+
+1. Open **Add Widget** and identify **Network Tables**, **Cameras**, and **Layouts**.
+2. Observe the disconnected empty topic browser. Explain why this is connection evidence rather than proof that no topics exist.
+3. With an approved source connected, expand the relevant table and record the complete path and type of three harmless topics.
+4. Choose a boolean indicator, numeric display, and text display that communicate the values without editing them.
+5. Search for each topic by a distinctive path segment.
+6. Place the widgets on a training tab and confirm live updates from software-only source changes.
+7. Open **Layouts** and identify **List Layout**. Do not place it until the group and order are planned.
+
+![Elastic Add Widget browser with NetworkTables disconnected and no topics listed](/systemcore-media/screenshots/elastic/unit-02/add-widget-no-source-2027-alpha9.png)
+
+![Elastic Layouts source showing the built-in List Layout option](/systemcore-media/screenshots/elastic/unit-02/layout-library-2027-alpha9.png)
+
+![Elastic NetworkTables browser showing the populated software-only Training topic tree](/systemcore-media/screenshots/elastic/unit-02/software-telemetry-topics-2027-alpha9.png)
+
+The included fixture provides display-only numeric, boolean, string, and numeric-array topics suitable for this Unit. It intentionally contains no command topic. The populated browser proves that Elastic received the topic names and types; it is not evidence that a widget rendered their changing values.
+
+![Elastic showing a changing Heartbeat Boolean Box and Loop Time Number Bar from the software-only fixture](/systemcore-media/screenshots/elastic/unit-02/software-telemetry-display-widgets-2027-alpha9.png)
+
+The verified widget capture uses the Boolean Box for `/Training/System/Heartbeat` and the Number Bar for `/Training/System/LoopTimeMs`. The Number Bar is documented as non-editable, and the publisher exposes no dashboard-to-robot command topic. The capture workflow also compares multiple widget-region screenshots and fails if their rendered pixels do not change across samples.
+
+![Elastic Graph showing the changing software-only arm-angle trend over an explicit range](/systemcore-media/screenshots/elastic/unit-02/software-telemetry-graph-2027-alpha9.png)
+
+The verified Graph uses `/Training/Sim/ArmAngleDeg`, an 8-second time window, and a fixed 0–50 degree Y range. The capture workflow requires at least three distinct graph-region hashes before it records the image. A fixed range makes the changing shape meaningful and avoids an autoscale that can exaggerate small changes.
+
+## Widget selection guide
+
+| Information need | Prefer | Avoid unless explicitly required |
+| --- | --- | --- |
+| Binary health state | Boolean indicator or clear text | Toggle-style control |
+| Bounded numeric state | Number bar or gauge with declared range | Slider |
+| Exact numeric value | Number or large-text display with unit in title | Unlabeled dial |
+| Recent trend | Graph with intentional time and Y ranges | Autoscaled graph with no context |
+| Related compact values | List Layout | Dense pile of independent cards |
+| Operator command | Purpose-built approved control with interlocks | Editable text or slider connected directly to an actuator command |
+
+<Callout type="warn" title="Some widgets publish">
+  Text inputs, number sliders, chooser-like controls, and other interactive widgets can change NetworkTables values. A widget that looks like a display is not automatically read-only. Verify its behavior and the robot-side consumer before using it.
+</Callout>
+
+## Lab: compact system-health panel
+
+Using approved software-only topics, create a panel containing connection/heartbeat state, one bounded numeric health value, and one text state. Include units and normal/warning meaning in titles or nearby documentation.
+
+## Checkpoint
+
+For every widget, state the topic path, data type, update period, whether it can publish, and why its visual form matches the operator question.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Drag produces no widget | The selected table has no compatible data type | Select a typed topic or supported Sendable child. |
+| Wrong default widget appears | Elastic selected a type-compatible default | Open properties and choose a safer display-only representation. |
+| Value has no unit | Publisher and title do not communicate it | Add the unit to the topic contract and visible label. |
+| Graph is unreadable | Time or Y range does not match the signal | Set an intentional range based on documented limits. |
+| A control changes a value unexpectedly | The chosen widget is writable | Stop, disable outputs, remove the control, and review the topic direction. |
+
+## Evidence of completion
+
+Submit the panel screenshot, field dictionary, widget rationale, package/SystemCore versions, connection source, and a statement identifying every writable widget—or confirming that none were used. Include the Graph time and Y ranges when trend evidence is part of the panel. If no source was available, submit the browser inventory and mark widget placement **pending**.
+
+## Extend
+
+Place the three displays inside a List Layout and compare scan time, label clarity, and space usage with the separate-card version.
+
+## Competency check
+
+Given five topics and five possible widgets, choose the safest readable mapping and identify every option that could publish back to NetworkTables.
+
+## Primary references
+
+- [Adding and customizing Elastic widgets](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets)
+- [Elastic widget reference](https://frc-elastic.gitbook.io/docs/additional-features-and-references/widgets-list-and-properties-reference)
+- [Adding and customizing layouts](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-layouts)

@@ -1,0 +1,18 @@
+{
+  "title": "Blocks Programming",
+  "icon": "Blocks",
+  "pages": [
+    "index",
+    "app-field-guide",
+    "visual-tour",
+    "tips-and-need-to-know",
+    "under-the-hood",
+    "glossary",
+    "unit-01-launch-and-map",
+    "unit-02-values-and-control-flow",
+    "unit-03-gamepad-and-telemetry",
+    "unit-04-mechanisms-and-safe-outputs",
+    "unit-05-methods-events-and-projects",
+    "unit-06-capstone"
+  ]
+}

@@ -1,0 +1,85 @@
+---
+title: Unit 3 — Design Layout Hierarchy
+description: Build driver and diagnostics views that remain readable under pressure.
+---
+
+<Callout type="success" title="Appearance controls verified">
+  Elastic 2027.0.0-alpha9 Appearance settings were opened read-only on SystemCore Beta 15. The verified view exposed team color, theme variant, grid visibility and size, corner radius, and layout lock. No setting was changed.
+</Callout>
+
+## Objectives
+
+The learner can prioritize information, separate driver and diagnostic tasks, use consistent grid alignment, and test whether critical state can be recognized quickly.
+
+## Prerequisites
+
+- Complete Units 1 and 2.
+- Have a field dictionary and display-only widget set.
+- Define the primary user and question for each tab.
+- Keep the layout unlocked only during supervised editing.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Visual hierarchy | Ordering created by position, size, contrast, grouping, and whitespace. |
+| Driver view | Minimal operational view for time-critical decisions. |
+| Diagnostic view | Denser engineering view used outside active operation. |
+| Grid | Placement framework used to align and size cards. |
+| Scan path | Order in which a user notices and reads dashboard information. |
+| Layout lock | State preventing accidental widget and tab changes. |
+
+## Guided activity
+
+1. Assign one question to **Teleoperated** and one to **Autonomous**.
+2. Sketch each tab before moving widgets. Reserve the highest-priority region for connection, mode, and critical readiness.
+3. Place no more than the minimum widgets needed for the driver question.
+4. Move supporting engineering detail to a separate diagnostics tab.
+5. Use List Layouts only for values that share a clear label and reading order.
+6. Open **Settings → Appearance** and identify grid, grid-size, theme, corner-radius, and lock controls without changing them.
+7. Test the layout at the expected screen size and viewing distance.
+8. Ask a peer to find connection loss, mode, and one warning within three seconds.
+
+![Elastic Appearance settings showing theme, grid, corner-radius, and lock controls](/systemcore-media/screenshots/elastic/unit-03/appearance-grid-settings-2027-alpha9.png)
+
+## Lab: two-audience redesign
+
+Build or sketch:
+
+- a driver tab containing only match-critical state;
+- a diagnostics tab containing detailed values and graphs; and
+- a written reason for every widget's tab, size, and position.
+
+Use software-only topics. Do not add interactive controls during this Unit.
+
+## Checkpoint
+
+Run a five-scenario scan test: disconnected, wrong mode, ready, warning, and stale value. Record recognition time and every mistaken interpretation.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Everything looks equally important | Size and contrast do not reflect priority | Enlarge and isolate only the highest-consequence state. |
+| Driver must read exact numbers | The view communicates raw data instead of decisions | Add clear state labels and documented thresholds. |
+| Widgets drift out of alignment | Grid size or placement is inconsistent | Choose a repeatable grid and align related cards. |
+| Warning relies only on color | Color vision, glare, or theme can hide meaning | Add shape, icon, or explicit text. |
+| Dashboard changes during use | Layout remained unlocked | Lock after verification and preserve an editable backup. |
+
+## Evidence of completion
+
+Submit both tab screenshots or wireframes, scan-test results, priority rationale, expected display size, theme, grid settings, package/SystemCore versions, and lock-state plan.
+
+## Extend
+
+Repeat the scan test using a lower-resolution display or increased viewing distance and document which labels or card sizes must change.
+
+## Competency check
+
+Given a crowded dashboard, remove or relocate enough content that a driver can identify connection, mode, readiness, and warning state within three seconds.
+
+## Primary references
+
+- [Elastic app navigation](https://frc-elastic.gitbook.io/docs/getting-started/app-navigation)
+- [Adding and customizing widgets](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets)
+- [Adding and customizing layouts](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-layouts)

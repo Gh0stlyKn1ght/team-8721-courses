@@ -1,0 +1,93 @@
+---
+title: Blocks Glossary
+description: The interface, programming, hardware, and deployment vocabulary students must be able to use precisely.
+---
+
+## Interface and project terms
+
+| Term | Meaning |
+| --- | --- |
+| Block | A visual programming element representing a value, statement, definition, or call |
+| Blockly | The open-source visual programming library underneath the workspace |
+| Toolbox | Categorized source of blocks available to the active workspace |
+| Workspace | Canvas containing the blocks for one module/class |
+| Project | Robot module, Mechanisms, OpModes, gamepad configuration, and metadata saved together |
+| Module | One Robot, Mechanism, or OpMode workspace that generates one Python file |
+| Generated code | Python derived from blocks; it is output, not the primary visual source |
+| Autosave | Delayed preservation of current edits; not an off-device backup |
+| Sample | Read-only example that can be copied from or used to create a new project |
+| Library | Installable extension contributing components, blocks, requirements, or samples |
+
+## Program structure
+
+| Term | Meaning |
+| --- | --- |
+| Robot | Single shared class that owns robot-wide components and Mechanisms |
+| Mechanism | Reusable subsystem class containing related components and behavior |
+| Component | FIRST- or vendor-provided representation of an actuator or sensor |
+| OpMode | Driver Station-selectable Autonomous, Teleop, or Utility behavior |
+| Method | Named reusable behavior belonging to a class instance |
+| Parameter | Input value supplied when a method or event handler runs |
+| Return value | Value produced by a method or expression for another block to use |
+| Variable | Named instance state whose value can change |
+| Event | Named notification fired by a Robot or Mechanism and handled by an OpMode |
+| Periodic | Method called repeatedly while the relevant mode is active |
+
+## Control and data
+
+| Term | Meaning |
+| --- | --- |
+| Literal | Fixed number, text, or Boolean written directly in the program |
+| Boolean | `true` or `false` value used by conditions |
+| Condition | Expression that selects whether a branch executes |
+| Branch | One possible path through conditional logic |
+| Loop | Structure that repeats behavior |
+| Bound / constraint | Minimum and maximum allowed value |
+| Deadband | Range near zero intentionally treated as zero |
+| Digital input | Discrete state such as pressed/not pressed |
+| Analog input | Continuously varying value such as a joystick axis |
+| Telemetry | Data published so operators and developers can observe program state |
+
+## Deployment and safety
+
+| Term | Meaning |
+| --- | --- |
+| Save | Preserve editable Blocks project data |
+| Backup | Portable downloaded copy stored away from SystemCore |
+| Generate | Convert workspaces into Python modules |
+| Deploy | Install generated robot code and dependencies on SystemCore |
+| Select | Choose an OpMode in the Driver Station |
+| Enable | Allow selected robot code to execute hardware commands |
+| Disable | Place the control system in a state intended to stop commanded outputs |
+| Port conflict | Two components assigned to the same exclusive hardware address |
+| Stop path | Explicit program path that sends the documented neutral command |
+| Safety gate | Required review conditions before a riskier action such as hardware enablement |
+
+## Software stack
+
+| Term | Meaning |
+| --- | --- |
+| TypeScript | Typed source language used for most Blocks frontend code |
+| JavaScript | Language executed by the browser after the frontend is built |
+| TSX | TypeScript syntax that describes React user-interface components |
+| React | UI library that assembles the Blocks browser application |
+| Ant Design | Component library used for dialogs, menus, tabs, notifications, and the tour |
+| Vite | Tool that builds and serves the frontend during development |
+| Python | Language used by the Blocks backend and generated robot programs |
+| Flask | Python web framework exposing storage, library, and deploy APIs |
+| Gunicorn | Production server process that runs the Flask app on SystemCore |
+| SQLite | Embedded database used for saved entries and project files |
+| RobotPy | Python robotics toolchain used to install and run generated robot code |
+| IPK | Package format used to install Blocks on SystemCore |
+
+## Precision challenge
+
+Replace each vague statement with a precise one:
+
+- “I ran the blocks.”
+- “The controller is broken.”
+- “It saved to the robot.”
+- “The motor block does not work.”
+- “Python is the app.”
+
+A strong explanation names the project, module, version, input, expected state, observed state, deployment state, and safety state.

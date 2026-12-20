@@ -1,0 +1,21 @@
+# Licensing
+
+Copyright © 2026 Juan Carlos Nevarez / Gh0stlyKn1ght.
+
+This repository uses a split license.
+
+## Code and tooling
+
+Original source code, automation, configuration, fixtures, and tooling are licensed under the [MIT License](LICENSE-CODE).
+
+## Curriculum and media
+
+Original written lessons, course structure, instructional diagrams, and original screenshots are licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0).
+
+Attribution should identify **SystemCore Learning Lab**, **Juan Carlos Nevarez / Gh0stlyKn1ght**, and link to the canonical repository when reasonably possible.
+
+## Third-party material and trademarks
+
+This license does not grant rights to third-party software, documentation, trademarks, logos, product interfaces, or other material owned by their respective rights holders. Screenshots may contain third-party interfaces and marks for identification and educational commentary. Those elements remain the property of their respective owners.
+
+SystemCore Learning Lab is independent and is not affiliated with, sponsored by, or endorsed by Limelight Vision, FIRST, WPILib, Mechanical Advantage, or the Elastic project.

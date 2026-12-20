@@ -1,0 +1,139 @@
+---
+title: Unit 6 — Capstone
+description: Design, build, review, and demonstrate a safe teleoperated mechanism workflow with complete evidence.
+---
+
+## Challenge
+
+Build a project called `SafeTeleopMechanism` that accepts a gamepad command, filters and constrains it, sends it through a reusable Mechanism method, publishes diagnostic values, and always reaches an explicit stop command when the run condition is false.
+
+The capstone may remain software-only. Physical motion is an optional extension that requires the full Unit 4 safety gate and mentor approval.
+
+<Callout type="info" title="Need to know">
+  The capstone is assessed on traceable behavior, safe architecture, recovery evidence, and explanation—not on how much hardware moves. A smaller program that can be defended line by line is stronger than a complicated unverified one.
+</Callout>
+
+## Capstone tips
+
+- Build and verify one vertical slice: input → processing → telemetry → stop.
+- Make a backup at the end of every phase, not only at submission time.
+- Ask a peer to trace the false path first; stop behavior is easiest to overlook.
+- Keep a defect log. Record what changed, why it changed, and what evidence proved the fix.
+- Rehearse the oral defense using the generated Python, not only the colorful workspace.
+
+## Required architecture
+
+Your project must include:
+
+- one Robot module that owns the mechanism;
+- one Mechanism module that owns zero or one approved component;
+- one Teleop OpMode for control;
+- one output-free diagnostic OpMode;
+- a reusable deadband or scaling method;
+- raw input, processed command, and state telemetry;
+- a conservative bound on every value that could become an actuator command;
+- an explicit stop branch;
+- at least one comment explaining a non-obvious safety decision.
+
+## Phase 1: design review
+
+Before opening Blocks, complete this contract:
+
+| Item | Your decision |
+| --- | --- |
+| Operator input | Controller, port, axis/button |
+| Deadband | Threshold and reason |
+| Command range | Minimum and maximum |
+| Run condition | Exact true condition |
+| Stop condition | Every false/disabled path |
+| Telemetry | Raw, processed, and state values |
+| Hardware | None, simulated, or exact approved device |
+| Failure response | How the operator makes the system safe |
+
+Have another learner or mentor challenge the design: “What happens if the input disconnects, the button is released, the value is outside range, or the project is opened on different hardware?”
+
+## Phase 2: build
+
+1. Create the project and modules with descriptive PascalCase names.
+2. Configure gamepad port `0` with the correct controller model.
+3. Read the chosen analog input as `raw_command`.
+4. Apply the reusable deadband/scaling method to create `safe_command`.
+5. Constrain `safe_command` to the approved range.
+6. Use a button or other clear condition to decide whether the Mechanism receives `safe_command` or `stop`.
+7. Publish `raw_command`, `safe_command`, and a text state such as `STOPPED` or `RUNNING`.
+8. Build the diagnostic OpMode to show the same inputs without calling the output method.
+9. Add a comment near the stop logic describing why it runs every periodic cycle when inactive.
+
+## Phase 3: static verification
+
+Do not deploy yet. Inspect the generated Python and trace four scenarios:
+
+| Scenario | Expected result |
+| --- | --- |
+| Stick centered, run released | command `0`; state `STOPPED`; stop called |
+| Stick inside deadband, run held | command `0`; no unintended motion request |
+| Stick halfway, run held | bounded proportional command; state `RUNNING` |
+| Input beyond expected range | command clipped to approved range |
+
+Circle or annotate the generated lines that implement each result.
+
+## Phase 4: software demonstration
+
+1. Download a project backup.
+2. Announce the deploy and confirm the SystemCore and Driver Station are on the intended test network.
+3. Keep physical outputs absent or isolated.
+4. Deploy the project.
+5. Run the diagnostic OpMode first and capture telemetry evidence.
+6. If the Teleop OpMode has no live actuator, demonstrate all four scenarios.
+7. Disable and record the outcome.
+
+## Optional physical demonstration
+
+Only after mentor approval:
+
+1. complete every item in the Unit 4 hardware test gate;
+2. start with the lowest practical bound and an unloaded mechanism;
+3. test stop behavior before variable motion;
+4. enable for the minimum time needed;
+5. disable immediately on any unexpected sound, direction, latency, or command;
+6. record the observed direction and safe maximum used—never increase it merely to make the demo look dramatic.
+
+## Assessment rubric
+
+| Criterion | Beginning | Proficient | Strong evidence |
+| --- | --- | --- | --- |
+| Architecture | Logic mixed without clear ownership | Robot, Mechanism, and OpModes are separated | Learner justifies each boundary |
+| Input processing | Raw input used directly | Deadband and bounds applied | Test cases prove edge behavior |
+| Stop behavior | Stop path missing or unclear | Explicit stop on inactive branch | Learner traces every stop condition |
+| Telemetry | Little diagnostic evidence | Raw, processed, and state values shown | Values make faults easy to isolate |
+| Python literacy | Cannot connect blocks to code | Explains key generated sections | Predicts generated structure before viewing |
+| Safety | Relies on caution alone | Uses documented gate and conservative test | Identifies failure modes and mitigations |
+| Recovery | Project exists only on device | Downloaded backup exists | Restore test proves the backup works |
+
+A proficient submission has no unresolved safety-critical item. Visual polish cannot compensate for a missing stop path, unknown port, or unbounded command.
+
+## Required submission
+
+- design contract;
+- Blocks workspace screenshots for Robot, Mechanism, Teleop, and Diagnostic tabs;
+- generated Python excerpt with annotations;
+- telemetry screenshot for the four scenarios;
+- downloaded project backup;
+- test record with expected versus observed results;
+- safety-gate approval if hardware moved;
+- a one-paragraph reflection naming one design improvement.
+
+## Final oral defense
+
+In under three minutes, answer:
+
+1. Where does the operator input enter the program?
+2. Where is it transformed and bounded?
+3. Which block guarantees the mechanism stops?
+4. What generated Python proves those claims?
+5. How would you recover this project if the SystemCore storage were erased?
+
+## Primary references
+
+- [Blocks v0.6.0 source release](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0)
+- [SystemCore testing and compatibility repository](https://github.com/wpilibsuite/SystemcoreTesting)

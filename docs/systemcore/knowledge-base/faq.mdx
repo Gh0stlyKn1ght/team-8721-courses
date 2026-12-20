@@ -1,0 +1,104 @@
+---
+title: Frequently Asked Questions
+description: Searchable answers about access, dashboard readings, packages, evidence, and safe course work.
+---
+
+## Access and identity
+
+### Why does `robot.local` sometimes fail while the IP address works?
+
+The device may still be reachable while mDNS name resolution fails. Obtain the current address from the router, test it directly, and treat name resolution and HTTP delivery as separate layers. See [Foundations Unit 2](/docs/systemcore/foundations/unit-02-prove-network-access).
+
+### Does SystemCore always use the same IP address?
+
+No. It is the address observed on the lab router on 2026-10-03. DHCP can assign a different address later.
+
+### Does a successful ping prove the dashboard works?
+
+No. Ping proves basic IP reachability. The dashboard still needs an HTTP response and a correctly rendered page.
+
+### Why do the course notes distinguish the CM5 Development Kit from SystemCore hardware?
+
+The CM5IO board is a learning stand-in. Production SystemCore adds carrier-board monitoring and interfaces that are absent or different on the development kit.
+
+## Dashboard and packages
+
+### Why does battery voltage show `0.0V`?
+
+The verified CM5 Development Kit setup does not reproduce production SystemCore voltage monitoring. On this hardware, `0.0V` is a boundary observation, not proof of a dead robot battery.
+
+### Does a package card prove the application is working?
+
+It proves the dashboard recognizes an installed package. Verify page launch, service behavior, and data connectivity separately.
+
+### What packages were installed on the Beta 15 lab image?
+
+The 2026-10-02 inventory contained Blocks 0.6.0, AdvantageScope Lite 27.0.0-alpha-6, and Elastic 2027.0.0-alpha9. Re-query the device before relying on this dated list.
+
+### Why is Elastic or AdvantageScope open but disconnected?
+
+The web application can load even when no current NetworkTables data source is available. Application delivery and telemetry connectivity are separate checks.
+
+### Why is the AdvantageScope Statistics histogram empty when summary values are visible?
+
+Check **Data Range** before assuming the samples are missing. In the verified training capture, loop-time samples span 19.8–34.2 ms while the histogram range remains 0–10, so the summary is populated but every sample falls outside the plotted bins. See [AdvantageScope Unit 4](/docs/systemcore/advantagescope-lite/unit-04-correlate-events-and-faults).
+
+### Why does the AdvantageScope Metadata tab show no values?
+
+Metadata is supplied by the data source; opening the tab does not create it. Confirm that the approved publisher provides string topics under `/Metadata`, verify the source connection, and never invent identity values. See [AdvantageScope Unit 5](/docs/systemcore/advantagescope-lite/unit-05-build-a-repeatable-workspace).
+
+### Does a Console warning prove what caused an event?
+
+No. A warning near a graph change establishes timing and correlation. A causal claim requires a controlled comparison that changes the suspected factor while holding alternatives stable. The course's `training-only` warning is deliberately worded to preserve that distinction.
+
+### Can the AdvantageScope capstone be completed without robot hardware?
+
+Yes. The repository provides a display-only fixture with graph, Table, pose, mechanism, Console, Statistics, and Metadata evidence. It contains no command or output topics. Learner interpretation and peer reproduction are still reviewed separately in [AdvantageScope Unit 6](/docs/systemcore/advantagescope-lite/unit-06-diagnostic-capstone).
+
+### Is Add Package a harmless navigation control?
+
+Opening the card begins a state-changing workflow. Package installation should use a verified package, stable power/networking, and an explicit recovery plan.
+
+### Should I restart a service when a page looks wrong?
+
+Not as the first step. Capture the symptom, URL, HTTP result, connection state, warning text, and relevant logs before choosing a restart.
+
+## Course evidence and safety
+
+### What does CM5 VERIFIED mean?
+
+The described procedure was completed on the Raspberry Pi CM5 Development Kit with the listed image/package version and captured evidence.
+
+### Does PENDING VERIFICATION mean the instructions are unsafe?
+
+It means the procedure has not yet been demonstrated in the stated environment. Treat it as authored guidance that still requires supervised validation.
+
+### Can I deploy Blocks code during a screenshot lesson?
+
+No. Interface capture is not authorization to deploy, select an OpMode, or enable hardware.
+
+### When may a lesson command motors, actuators, or CAN devices?
+
+Only after a physical safety checkpoint establishes the port map, conservative limits, repeated stop path, restraint or isolation, emergency-stop operator, and mentor approval.
+
+### Why keep written lessons if YouTube tutorials are added later?
+
+Written steps remain searchable, versionable, accessible, and usable without the video. Videos will be external companions rather than Git repository assets.
+
+### Does a passing automated accessibility audit prove the site works with NVDA?
+
+No. Automated checks can find markup, contrast, naming, and focus problems, but they do not prove that a human understands the spoken experience or completes a task. Use the [Manual NVDA Verification Protocol](/docs/systemcore/reference/manual-accessibility-check) and retain the actual announcements and task outcomes.
+
+## Search and knowledge base
+
+### What should I search for first?
+
+Use the exact visible symptom or label: `robot.local`, `0.0V`, `Network Tables: Disconnected`, `Data Range`, `/Metadata`, `warning`, `Add Package`, or the application name.
+
+### Why did search return an older package version?
+
+Course pages preserve the version they tested. Confirm the installed version before following version-sensitive controls.
+
+### What if no FAQ matches the problem?
+
+Use [Troubleshooting](/docs/systemcore/knowledge-base/troubleshooting), capture the current evidence, and search official upstream documentation using the exact version and symptom.

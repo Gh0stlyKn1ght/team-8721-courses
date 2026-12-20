@@ -1,0 +1,80 @@
+---
+title: Unit 4 — Record Network and Configuration
+description: Build a redacted configuration baseline before proposing any connectivity change.
+---
+
+<Callout type="success" title="Configuration view verified; submission not tested">
+  Configure & Update was observed on SystemCore Beta 15 running on the Raspberry Pi CM5 Development Kit. Editable text and password values were replaced with `REDACTED` in the screenshot browser. No setting was changed or submitted.
+</Callout>
+
+## Objectives
+
+The learner can inventory team, Wi-Fi, Ethernet, OS, and vision configuration categories; protect credentials; predict the access risk of a network change; and prepare a rollback plan.
+
+## Prerequisites
+
+- Complete Dashboard Units 1–3.
+- Use a maintenance window with the robot disabled and physical outputs de-energized.
+- Know the current wired and wireless access paths before opening the page.
+- Have instructor or system-owner approval before changing any value.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| DHCP | Automatic address assignment from a network service. |
+| Static address | Manually assigned address that must match the network plan. |
+| Access point | Wireless network hosted by the device. |
+| Fallback path | A known way to reconnect if the primary network setting becomes unusable. |
+| Redaction | Removal or replacement of credentials and sensitive addressing before sharing evidence. |
+
+## Physical safety checkpoint
+
+Confirm the robot is disabled, wheels or mechanisms cannot move, actuators are de-energized, and the system owner has approved the observation window. This Unit never enables motors, CAN devices, or robot outputs.
+
+## Guided activity
+
+1. Open **Configure & Update** without clicking an update button.
+2. Inventory the categories: ID/team number, Wi-Fi access point, country/band/channel options, Ethernet, wireless address mode, OTA retention options, active OS identity, and vision reset/enable controls.
+3. Record whether Ethernet uses DHCP or static addressing and whether the wireless access point is enabled. Redact SSIDs, passwords, IP addresses, gateways, and DNS values in shared evidence.
+4. Record Hardware Type, Active OS Release, Active OS Hash, and Active OS Slot exactly as displayed.
+5. For a proposed network change, write the old value, new value, expected benefit, affected users, fallback connection, verification test, and rollback trigger.
+6. Stop before selecting **Change Team Number**, **Update Wi-Fi Settings**, **Update Network Configuration**, **Flash Update**, vision reset, or vision enable/disable controls.
+
+![Redacted Configure and Update page showing network, OS, and vision control groups](/systemcore-media/screenshots/systemcore-dashboard/unit-04/configure-overview-beta15-redacted.png)
+
+## Lab: configuration change plan
+
+Prepare—but do not execute—a change ticket for moving one interface from DHCP to an approved static address. Include collision checks, subnet/gateway/DNS validation, a wired fallback path, a maintenance owner, and exact success and rollback criteria.
+
+## Checkpoint
+
+Point to the current address mode, active OS slot, and retention controls. Explain how a correct-looking address change could still disconnect the learner and why a screenshot must be redacted.
+
+## Troubleshooting
+
+| Symptom | Likely risk | Safe recovery |
+| --- | --- | --- |
+| Device stops answering at the old address | Address changed or lease changed | Use the documented fallback path and network inventory; do not repeatedly submit guesses. |
+| Hostname works on one computer only | Name resolution differs by network | Record direct IP and hostname tests from the same segment. |
+| Static address conflicts | Another host owns the address | Disconnect the conflicting plan, return to the approved baseline, and involve the network owner. |
+| Screenshot exposes a password or address | Evidence was shared without redaction | Stop distribution, replace the artifact, and rotate credentials if exposure occurred. |
+| CM5 readings differ from production hardware | Carrier capabilities were assumed equivalent | Label the Development Kit boundary and verify on production SystemCore separately. |
+
+## Evidence of completion
+
+Submit a redacted baseline, hardware/image/hash/slot identity, interface-mode table, fallback access path, proposed change ticket, and approval boundary. State that no configuration was submitted.
+
+## Extend
+
+Draw the lab network as a small topology showing workstation, router, wired SystemCore path, wireless access point, address source, and fallback route.
+
+## Competency check
+
+Given a device reachable only by its old address, identify the safest recovery sequence and the evidence needed before attempting another configuration change.
+
+## Primary references
+
+- [WPILib Systemcore documentation](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/index.html)
+- [SystemcoreTesting setup and dashboard notes](https://github.com/wpilibsuite/SystemcoreTesting)
+- [SystemCore OS release notes](https://github.com/LimelightVision/systemcore-os-public)

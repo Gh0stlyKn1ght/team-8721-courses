@@ -1,0 +1,261 @@
+{
+  "title": "Robotics, in motion",
+  "chapters": [
+    {
+      "id": "robot",
+      "label": "Meet the robot",
+      "title": "A robot is a team effort.",
+      "subtitle": "Parts become a system. People make it work.",
+      "pages": "3, 27, 29–31, 41",
+      "lab": "robot",
+      "paragraphs": [
+        "In robotics club, we turn an idea into something that moves. We sketch, build, wire, write code, test, and try again. You can start without knowing how to do all of those things.",
+        "Explore the official 2026 FIRST KitBot above. Its chassis carries the robot. Motors turn its wheels and mechanisms. An intake gathers a game piece, and a launcher sends it toward a target. This is a learning example, not a model of Team 8721’s competition robot.",
+        "A good test answers one small question. Can the intake collect the object three times in a row? Write down what happened, change one thing, and run the same test again."
+      ],
+      "terms": [
+        [
+          "Subsystem",
+          "A group of parts that does one job."
+        ],
+        [
+          "Iteration",
+          "A change made after learning from a test."
+        ]
+      ],
+      "try": "Run the collection cycle. Follow the object from the floor, through the intake, to the launcher.",
+      "question": "The intake misses two out of three objects. What should the team do next?",
+      "answers": [
+        "Change several parts and skip testing",
+        "Change one thing and repeat the same test",
+        "Assume the code is the only possible cause"
+      ],
+      "correct": 1,
+      "explanation": "A repeatable test helps you find which change improved the result. Mechanical, electrical, and code problems can all affect an intake."
+    },
+    {
+      "id": "structure",
+      "label": "Build a strong frame",
+      "title": "Give motion a solid foundation.",
+      "subtitle": "Structure, fasteners, and the power of a triangle.",
+      "pages": "4–11",
+      "lab": "structure",
+      "paragraphs": [
+        "The structure holds the robot’s parts in place. Tube, extrusion, plates, and brackets can form a light, stiff frame. Check the hole pattern and material before choosing a connection.",
+        "Inspect the real KitBot frame plates, crossmembers, screws, and nuts. The moving view separates the parts so you can see the connections. It does not measure strength. Open the bracing diagram to compare a four-sided frame with a frame divided into triangles. A diagonal brace helps resist changes in shape.",
+        "Bolts, nuts, and rivets join parts. Choose the correct length and matching threads. Washers spread load. A spacer inside a tube can keep the tube from crushing when a through-bolt is tightened. Use tools with mentor supervision."
+      ],
+      "terms": [
+        [
+          "Gusset",
+          "A plate that supports a joint."
+        ],
+        [
+          "Pitch",
+          "The repeated spacing between holes or teeth."
+        ]
+      ],
+      "try": "Apply a sideways load, then add the diagonal brace. Compare the shape of the frame.",
+      "question": "Why add a diagonal brace to the frame?",
+      "answers": [
+        "To help resist changes in shape",
+        "To make its motor spin faster",
+        "To replace every fastener"
+      ],
+      "correct": 0,
+      "explanation": "The diagonal forms triangles that resist the frame leaning sideways. Real stiffness also depends on the material and joints."
+    },
+    {
+      "id": "motion",
+      "label": "Trade speed for torque",
+      "title": "Small gear. Big difference.",
+      "subtitle": "Watch gears, belts, and chains carry motion.",
+      "pages": "12–19",
+      "lab": "motion",
+      "paragraphs": [
+        "A motor can turn a shaft. A hex, key, or spline connection lets the shaft pass torque to another part. Gears, sprockets and chain, or pulleys and belts can carry this motion to a new place.",
+        "Try a real REV 12-tooth pinion with a 36-tooth driven gear. The output turns once for every three input turns. At a fixed input speed, the output is slower. In an ideal system, the output torque is three times the input torque. Real friction reduces that gain.",
+        "Two touching external gears turn in opposite directions. The belt example uses actual KitBot 42-tooth pulleys, giving a one-to-one ratio. The chain example uses REV 16-tooth and 48-tooth sprockets, giving a three-to-one reduction. Belts and chains turn these open-path outputs in the same direction. Parts must have compatible teeth or pitch and correct spacing."
+      ],
+      "terms": [
+        [
+          "Torque",
+          "A turning effect produced by a force."
+        ],
+        [
+          "Reduction",
+          "A ratio that lowers output speed and increases ideal torque."
+        ]
+      ],
+      "try": "Change the driven REV gear from 12 to 36 teeth. Switch to the actual KitBot belt parts and REV sprockets. Compare the tooth counts, output direction, and displayed ratios.",
+      "question": "With a 12-tooth driver and a 36-tooth driven gear, the ideal output is…",
+      "answers": [
+        "Three times faster, with three times the torque",
+        "The same speed and torque",
+        "One-third the speed, with three times the torque"
+      ],
+      "correct": 2,
+      "explanation": "36 ÷ 12 = 3. The ideal 3:1 reduction gives one-third the output speed and three times the torque, before losses."
+    },
+    {
+      "id": "support",
+      "label": "Support and limit motion",
+      "title": "Let the right parts move.",
+      "subtitle": "Bearings, collars, spacers, and hard stops.",
+      "pages": "20–23",
+      "lab": "support",
+      "paragraphs": [
+        "A shaft needs support so it can spin without scraping the frame. Bearings support rotation. Bushings can also support motion, using sliding contact between surfaces.",
+        "The viewer uses the KitBot’s actual hex shaft, flanged bearings, collars, and spacers. A shaft collar helps stop the shaft sliding along its length. Remove the collars to see axial drift, then put them back while rotation continues. Spacers keep parts separated. Bearings and collars solve different problems.",
+        "A hard stop limits travel at a chosen point. A ratchet allows motion in one direction while resisting the other. Software limits can help too, but a real mechanism needs a careful mechanical and electrical review. Stop and remove stored energy before touching it."
+      ],
+      "terms": [
+        [
+          "Bearing",
+          "A part that supports motion with low friction."
+        ],
+        [
+          "Axial motion",
+          "Movement along the length of a shaft."
+        ]
+      ],
+      "try": "Remove the collar in the sketch. Notice the shaft drifting along its length. Put the collar back while the shaft continues to rotate.",
+      "question": "Which part helps keep a shaft from sliding along its length?",
+      "answers": [
+        "A shaft collar",
+        "A larger drive wheel",
+        "A faster motor command"
+      ],
+      "correct": 0,
+      "explanation": "A collar restricts axial movement. The bearing supports the rotating shaft; it does not automatically fix every part’s position."
+    },
+    {
+      "id": "drive",
+      "label": "Drive and steer",
+      "title": "One robot. More than one way to move.",
+      "subtitle": "Compare differential drive with swerve.",
+      "pages": "24–28",
+      "lab": "drive",
+      "paragraphs": [
+        "A drivetrain moves the whole robot. A differential drivetrain controls its left and right sides. Equal wheel speeds move it straight. Different speeds turn it. Its traction wheels do not directly drive it sideways.",
+        "Swerve adds steering at each wheel. One motor drives the wheel and another points it. Four modules can combine sideways motion, forward motion, and turning. The arrows in this sketch show each wheel’s requested velocity.",
+        "The viewer uses official REV MAXSwerve and SDS MK4i assemblies. Choose a module under Inspect and view. Change the commands and watch the real wheel and steering fork. The module shows the front-left wheel command. Open the vector diagram to compare all four wheel commands. Choose wheels for the job, then check the maintained build guide."
+      ],
+      "terms": [
+        [
+          "Strafe",
+          "Move sideways without first turning the robot."
+        ],
+        [
+          "Encoder",
+          "A sensor that measures position or rotation."
+        ]
+      ],
+      "try": "Set forward motion to zero and sideways motion above zero. Watch the real module steer. Compare swerve with the KitBot differential drivetrain. Add turning and open the four-wheel vector diagram.",
+      "question": "What lets a swerve wheel point in a new direction?",
+      "answers": [
+        "Only the drive motor spinning faster",
+        "A separate steering motion",
+        "A shaft collar being removed"
+      ],
+      "correct": 1,
+      "explanation": "Swerve controls wheel speed and wheel direction separately. Each module combines those two actions."
+    },
+    {
+      "id": "mechanisms",
+      "label": "Collect, lift, and place",
+      "title": "Make the robot do a job.",
+      "subtitle": "Follow a game piece through a mechanism.",
+      "pages": "29–38",
+      "lab": "mechanisms",
+      "paragraphs": [
+        "A mechanism performs a task. An intake collects an object. A conveyor moves it inside the robot. An arm, elevator, or launcher can put it where it needs to go. Start with the object’s size, shape, and surface.",
+        "Soft, compliant wheels can squeeze an object gently to grip it. Too little contact lets it slip. Too much compression can jam the mechanism or overload the motor. The right amount depends on the real object and wheel material.",
+        "Explore the KitBot’s real intake flaps, roller shafts, feeder, and launcher parts. Reverse the intake and watch the rotating hardware change direction. See-through side plates make the contact parts easier to inspect. The game-piece path is an illustration; it does not calculate real grip, contact forces, or ball flight."
+      ],
+      "terms": [
+        [
+          "Compliance",
+          "The ability of a part to flex under a load."
+        ],
+        [
+          "Carriage",
+          "The moving part of an elevator that carries a load."
+        ]
+      ],
+      "try": "Reverse the intake to change the roller direction. Pause, click a part to identify it, and inspect the shafts and contact surfaces from the side.",
+      "question": "What should guide the first intake prototype?",
+      "answers": [
+        "The game piece’s size, shape, and surface",
+        "Only the color of the wheels",
+        "The largest motor available"
+      ],
+      "correct": 0,
+      "explanation": "The intake must contact and move the real object reliably. Test with that object and measure what happens."
+    },
+    {
+      "id": "actuators",
+      "label": "Create motion",
+      "title": "Energy becomes movement.",
+      "subtitle": "Motors, servos, and pneumatic cylinders.",
+      "pages": "39–40",
+      "lab": "actuators",
+      "paragraphs": [
+        "An actuator turns energy into movement. An electric motor spins a shaft. A servo can move to a commanded position within its designed range. A pneumatic cylinder uses compressed air to push or pull.",
+        "The real cylinder model is an SMC cylinder supplied by AndyMark, with a two-inch stroke. Changing the valve position extends or retracts the rod through 50.8 millimeters of travel. Turn on the see-through housing to view the piston. Open the air-path diagram to follow supply air and exhaust through the valve.",
+        "Choosing an actuator means thinking about force, speed, travel, control, and weight. Compressed air and raised loads store energy. Learn the team’s shutdown procedure with a mentor before working on a real system. This animation uses no real pressure values."
+      ],
+      "terms": [
+        [
+          "Actuator",
+          "A device that creates physical movement."
+        ],
+        [
+          "Valve",
+          "A device that controls the path of a fluid, such as air."
+        ]
+      ],
+      "try": "Switch the valve from extend to retract and watch the real cylinder rod. Turn on the see-through housing, then open the air-path diagram to follow the highlighted supply path.",
+      "question": "What does the valve change in this cylinder example?",
+      "answers": [
+        "The number of gear teeth",
+        "Which side receives supply air",
+        "The robot’s battery chemistry"
+      ],
+      "correct": 1,
+      "explanation": "The valve routes supply air to one side of the piston and lets air leave the other side."
+    },
+    {
+      "id": "control",
+      "label": "Program, test, repeat",
+      "title": "Tell it what to do. Measure what it did.",
+      "subtitle": "Code closes the loop—and the whole club contributes.",
+      "pages": "41 (next steps)",
+      "lab": "control",
+      "paragraphs": [
+        "Programming connects a goal to a physical action. A controller reads a target, checks a sensor, and commands an output. In a feedback loop, it repeats that process to reduce the error between the goal and the measured result.",
+        "The viewer shows a real hex shaft passing through a REV Through Bore Encoder. A CIM motor is shown separately to explain the signal flow; this is not a mounting example. Change the normalized target and watch the shaft angle follow. A small proportional gain responds slowly. A large gain can overshoot. Open the feedback graph to compare the target and measured position.",
+        "Club work reaches beyond the robot: CAD students plan parts; electrical students build reliable connections; programmers test behavior; scouts gather evidence; business and media students explain our work and support the team. Pick one job, ask for a mentor, and build something you can demonstrate."
+      ],
+      "terms": [
+        [
+          "Feedback",
+          "Using a measurement to adjust what happens next."
+        ],
+        [
+          "Error",
+          "The difference between a target and a measured value."
+        ]
+      ],
+      "try": "Move the target and watch the shaft and blue measured-angle arrow follow. Compare a low gain with a high gain. Open the feedback graph and pause to inspect the response.",
+      "question": "What closes a feedback loop?",
+      "answers": [
+        "Sending a command without checking the result",
+        "Making the structure heavier",
+        "Measuring the result and adjusting the output"
+      ],
+      "correct": 2,
+      "explanation": "The sensor measurement returns to the controller so the next output can respond to the remaining error."
+    }
+  ]
+}

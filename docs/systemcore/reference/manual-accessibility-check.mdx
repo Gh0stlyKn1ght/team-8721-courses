@@ -1,0 +1,71 @@
+---
+title: Manual NVDA Verification Protocol
+description: Record human screen-reader evidence for navigation, search, lesson structure, tables, and image enlargement.
+---
+
+<Callout type="warn" title="Protocol ready; human result pending">
+  Automated WCAG and keyboard checks have passed, but they do not prove what a screen-reader user hears or whether a task is understandable. Complete this protocol with NVDA on Windows and record the actual announcements before marking manual accessibility verified.
+</Callout>
+
+## Objective
+
+Verify that a learner can orient to the documentation site, find a lesson through search, understand course structure, navigate evidence tables, and enlarge then dismiss a screenshot without relying on sight or mouse input.
+
+## Test record
+
+Record these values before starting:
+
+| Item | Test value |
+| --- | --- |
+| Site revision | `[Git commit or working-tree label]` |
+| Site URL | `[Local URL]` |
+| NVDA version | `[Exact version]` |
+| Browser and version | `[Edge, Firefox, or Chrome version]` |
+| Windows version | `[Version/build]` |
+| Speech synthesizer | `[Name]` |
+| Tester | `[Name or tester ID]` |
+| Date/time | `[Timestamp and timezone]` |
+
+Use NVDA's default **Talk** speech mode. The optional Speech Viewer can provide a visual transcript for a sighted recorder, but the spoken experience remains the test. NVDA's current documentation lists `H` for headings, `K` for links, `F` for form fields, `B` for buttons, `T` for tables, `G` for graphics, `D` for landmarks, `NVDA+F7` for the elements list, and `NVDA+Space` for switching between browse and focus modes.
+
+## Representative routes
+
+Test all five routes in one session:
+
+1. `/docs`
+2. `/docs/systemcore/advantagescope-lite/unit-06-diagnostic-capstone`
+3. `/docs/systemcore/knowledge-base/faq`
+4. `/docs/systemcore/knowledge-base/glossary`
+5. `/docs/systemcore/elastic/unit-02-choose-widgets-and-data`
+
+## Task script
+
+| Task | Procedure | Pass condition | Actual result |
+| --- | --- | --- | --- |
+| Establish page identity | Load `/docs`; use heading navigation or the elements list. | The site title and one clear level-one page heading establish context. | `[Pass/fail and words heard]` |
+| Navigate structure | Move through landmarks and headings without the mouse. | Navigation and main content are distinguishable; headings follow a meaningful order. | `[Pass/fail and notes]` |
+| Search | Reach search by keyboard, enter `Data Range`, review results, and open the AdvantageScope or FAQ result. | The field has an understandable name, results are announced, and the selected result opens. | `[Pass/fail and notes]` |
+| Read the capstone | On AdvantageScope Unit 6, move by headings and then to the verified tab-recipe table. | Objectives, Scenario, Guided activity, Evidence, and Competency check are discoverable in logical order. | `[Pass/fail and notes]` |
+| Read a data table | Navigate the tab-recipe or glossary table by keyboard. | Row/column context and cell values are understandable without visual position. | `[Pass/fail and notes]` |
+| Identify an image | On Elastic Unit 2, move to the first graphic. | NVDA announces useful alternative text rather than only a filename or generic “image.” | `[Pass/fail and words heard]` |
+| Open the full-size image | Reach the image's magnifier button and activate it. | The control has an understandable name and focus enters the modal dialog. | `[Pass/fail and words heard]` |
+| Close the image | Press `Escape`. | The dialog closes and focus returns to the originating image/control. | `[Pass/fail and focus location]` |
+| Recover from focus mode | Enter the search field, then return to browse navigation using `Escape` or `NVDA+Space` as appropriate. | The tester can resume heading/link navigation without reloading. | `[Pass/fail and notes]` |
+
+## Severity and acceptance
+
+- **Blocker:** a required task cannot be completed without sight or mouse input.
+- **Major:** the task can be completed only by guessing, announcements are misleading, or focus is lost.
+- **Minor:** wording is awkward or overly verbose but the task remains clear and complete.
+- **Pass:** all required tasks complete with no blocker or major finding.
+
+Do not convert a partial run into a pass. Preserve the exact route, control, announcement, keystrokes, and expected result for every finding. After a correction, rerun the failed task and at least one adjacent task to check for regression.
+
+## Evidence of completion
+
+Submit the completed tables, tester/reviewer sign-off, exact versions, and findings. A Speech Viewer transcript or short recording may supplement the record but must not include credentials or private browser content. Keep large recordings outside Git; store only a lightweight transcript, issue reference, or published link when appropriate.
+
+## Primary references
+
+- [NVDA User Guide](https://download.nvaccess.org/documentation/en/userGuide.html)
+- [NVDA Commands Quick Reference](https://download.nvaccess.org/documentation/en/keyCommands.html)

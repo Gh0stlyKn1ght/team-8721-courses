@@ -1,0 +1,33 @@
+---
+title: Live Device Baseline
+description: The verified hardware, network, image, package versions, and evidence boundary.
+---
+
+Observed on 2026-10-02 and rechecked on 2026-10-03.
+
+## Hardware and network
+
+| Item | Verified value |
+| --- | --- |
+| Board | Raspberry Pi CM5 Development Kit |
+| Storage | 32 GB CM5 eMMC |
+| M.2 status | SATA M.2 removed; CM5 M.2 connector requires PCIe/NVMe |
+| SystemCore image | Beta 15 CM5 image |
+| Connection | RJ45 to router |
+| Hostname | `robot.local` |
+| IPv4 | Assigned by the lab router |
+| Dashboard response | HTTP 200, page title `Limelight` |
+
+The IPv4 address is assigned by the router and can change. Prefer `http://robot.local` when mDNS works; otherwise check the router and use the current address. On 2026-10-03, both the hostname and observed IPv4 answered read-only network checks and returned HTTP 200 from the dashboard.
+
+## Installed packages
+
+| Name | Display name | Version | Port |
+| --- | --- | --- | ---: |
+| `Blocks` | Blocks Programming | 0.6.0 | 9001 |
+| `advantagescope-lite` | AdvantageScope Lite | 27.0.0-alpha-6 | 5808 |
+| `elastic_dashboard` | Elastic | 2027.0.0-alpha9 | 5803 |
+
+## Evidence boundary
+
+Connectivity, dashboard delivery, package inventory, SystemCore read-only views, and the documented package interface views are verified. Populated telemetry, writable controls, persistence, configuration submission, package maintenance, OTA update, support-bundle generation, service changes, and recovery workflows remain conditional or untested. Hardware-dependent I/O, CAN, display, and real-time controller behavior must not be described as working on this carrier until directly tested.

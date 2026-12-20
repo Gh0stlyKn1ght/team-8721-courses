@@ -1,0 +1,89 @@
+---
+title: Project Status
+description: Current course coverage, verified evidence, remaining gaps, and the next milestone.
+---
+
+**Status date:** 2026-10-06
+
+The SystemCore Learning Lab is now a working Fumadocs knowledge base with five six-Unit courses, five interactive preparatory simulation course lanes, searchable support material, versioned live-interface evidence, and repeatable read-only capture workflows.
+
+The canonical repository identifies Juan Carlos Nevarez / Gh0stlyKn1ght as creator and maintainer. Code and tooling use the MIT License; original curriculum and screenshots use CC BY-NC 4.0. The project is independent and not endorsed by the upstream organizations named in the README.
+
+<Callout type="info" title="Open access">
+  The courses, search, tools, and simulator are available without an account. Practice resets on reload. The site does not save student progress. The embedded account and forum features have been retired.
+</Callout>
+
+## Completed course coverage
+
+| Course | Units | Current state |
+| --- | ---: | --- |
+| SystemCore Foundations | 6 | Complete written pathway with live boot, network, dashboard, configuration, and recovery-planning evidence |
+| SystemCore Dashboard | 6 | Complete written pathway with launcher, health, runtime, configuration, maintenance-planning, and handoff evidence |
+| Blocks Programming | 6 | Complete pathway plus field guide, visual tour, glossary, tips, and architecture explanation |
+| AdvantageScope Lite | 6 | Complete pathway; graph, pose, mechanism, Table, Console, Statistics, Metadata, and a software-only capstone source verified |
+| Elastic Dashboard | 6 | Complete pathway and display-only capstone; connection, typed topics, changing widgets, bounded graphing, string state, notifications, disconnect, and receipt recovery verified |
+
+### Interactive preparatory course coverage
+
+| Course lane | Current state |
+| --- | --- |
+| Simulated SystemCore Operations | Health, network, service, and thermal scenarios with evidence-first decisions |
+| Simulated Blocks Studio | Safe logic composition, generated Python, and simulated-loop practice |
+| Simulated Telemetry Dashboards | AdvantageScope-style graphing plus Elastic-style widgets, alerts, disconnect, and recovery |
+| Simulated CAN Bus Lab | Node inventory, duplicate IDs, termination resistance, utilization, and offline-node diagnosis |
+| Simulated Swerve Configuration | Geometry, ratios, CAN inventory, offsets, inversion, kinematics vectors, and non-deployable JSON export |
+
+The rendered site contains 58 MDX pages, including four Knowledge Base pages for FAQs, glossary terms, and symptom-first troubleshooting plus a manual NVDA verification protocol.
+
+## Evidence and tooling
+
+- Hardware baseline: Raspberry Pi CM5 Development Kit with 32 GB eMMC.
+- System image: Limelight SystemCore Beta 15.
+- Packages: Blocks 0.6.0, AdvantageScope Lite 27.0.0-alpha-6, and Elastic 2027.0.0-alpha9.
+- Screenshot library: 59 original PNG captures plus 58 current public-site copies.
+- Capture commands: `capture:foundations`, `capture:dashboard`, `capture:blocks`, `capture:advantagescope`, self-contained `capture:advantagescope:telemetry`, `capture:elastic`, supervised `capture:elastic:telemetry`, and self-contained `capture:elastic:alerts` and `capture:elastic:recovery`.
+- Quality commands: `audit:site` crawls every content route and representative mobile views; `audit:accessibility` runs automated WCAG and keyboard-focus checks; `validate:telemetry` verifies the training dataset contract.
+- Software-only telemetry: seven display-only fixture topics and twelve deterministic samples, with verified local NT4 loopback; Elastic widget, alert, disconnect, and recovery evidence; and AdvantageScope graph, typed pose, simulated mechanism, Table, Console, Statistics, and Metadata evidence. AdvantageScope-only derived evidence topics do not change the base fixture contract.
+- Network access, dashboard delivery, package inventory, SystemCore read-only views, and selected package interface views have live-device evidence.
+- Every rendered lesson image supports click-to-enlarge viewing with a small magnifier affordance and keyboard-accessible full-size dialog.
+
+## Verification state
+
+The latest completed gate run passed:
+
+- working-tree diff checks;
+- ESLint;
+- generated Next.js route types and TypeScript;
+- a production build generating 180 pages/routes;
+- HTTP 200 checks for the Dashboard landing page and all six Dashboard Units;
+- Knowledge Base search checks for Dashboard terms; and
+- rendered Edge checks for navigation, overlays, and screenshot loading.
+
+This proves the local application builds and renders. It is not evidence of a hosted deployment.
+
+
+The reusable site audit covers all 58 content routes, eight representative 390px views, and 18 search checks spanning every course plus the FAQ, glossary, troubleshooting, and manual NVDA protocol. The accessibility audit passed automated WCAG scans on all 58 content routes and 16-step keyboard probes on 11 representative routes. A focused simulation check additionally verifies desktop and mobile rendering, the dedicated swerve route, duplicate CAN-ID validation, disabled invalid export, and the absence of framework overlays or browser errors.
+
+These automated checks do not replace testing with a real screen reader. A complete route/task/result template now exists in the manual NVDA protocol, but the human spot check remains open.
+
+## Explicitly not verified
+
+- Production Limelight SystemCore carrier-board behavior.
+- Motors, actuators, CAN-controlled devices, robot outputs, or physical mechanisms.
+- Package installation, removal, update, or recovery behavior.
+- OTA flashing, support-bundle generation/upload, service changes, or configuration submission.
+- Human AdvantageScope capstone review or peer reproduction, tuning, or NetworkTables publishing.
+- Elastic layout persistence, locking, or writable controls.
+- Complete competition recovery, including dashboard restart, saved-layout restoration, layout locking, and operator timing.
+
+## Next milestone
+
+The next milestone is evidence expansion plus manual assistive-technology verification:
+
+1. perform a manual NVDA spot check on representative course, Knowledge Base, search, and image-dialog flows;
+2. perform the Elastic display-only capstone with a second operator and record recognition/recovery times;
+3. perform the AdvantageScope capstone analysis with a learner and peer reviewer using the verified software-only recipe;
+4. add new FAQ and glossary links as learner questions emerge; and
+5. reconcile or archive the older checkout.
+
+Video tutorials remain a future YouTube companion. Raw recordings and rendered videos will stay outside Git; only lightweight scripts, captions, version records, and published links belong in this repository.

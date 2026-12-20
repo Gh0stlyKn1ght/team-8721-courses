@@ -1,0 +1,14 @@
+{
+  "title": "SystemCore Dashboard",
+  "icon": "LayoutDashboard",
+  "pages": [
+    "index",
+    "app-field-guide",
+    "unit-01-home-and-launcher",
+    "unit-02-read-system-health",
+    "unit-03-inspect-processes-and-logs",
+    "unit-04-record-network-and-configuration",
+    "unit-05-plan-packages-updates-and-recovery",
+    "unit-06-operator-baseline-capstone"
+  ]
+}

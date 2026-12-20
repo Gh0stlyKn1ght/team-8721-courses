@@ -1,0 +1,88 @@
+---
+title: Software-Only Telemetry Fixture
+description: A deterministic display-only NT4 dataset for AdvantageScope Lite and Elastic training.
+---
+
+The repository includes a deterministic telemetry fixture and a small NT4 publisher for the AdvantageScope Lite and Elastic labs. It is designed for dashboard observation, not robot control.
+
+<Callout type="success" title="Loopback, Elastic, and AdvantageScope display paths verified">
+  On 2026-10-03, the publisher passed a local NT4 server/client loopback test with seven topics and twelve ordered samples on `127.0.0.1:5810`. Elastic 2027.0.0-alpha9 verified typed-topic receipt, changing widgets, notifications, disconnect, and recovery. AdvantageScope Lite 27.0.0-alpha-6 separately verified a changing line graph, typed WPILib `Pose2d`, simulated one-segment `Mechanism2d`, exact-change Table, marker-driven Console, loop-time Statistics, and six `/Metadata` strings through a workstation-local proxy. Neither workflow changed the SystemCore device or enabled an output.
+</Callout>
+
+## Safety contract
+
+- Simulator/workstation use only.
+- Hardware outputs explicitly disabled.
+- No command, motor, actuator, CAN, PWM, relay, solenoid, or drivetrain-output topic.
+- All values flow from publisher to dashboard.
+- LAN exposure requires an additional explicit command-line flag.
+
+## Topic contract
+
+| Topic | Type | Unit or meaning |
+| --- | --- | --- |
+| `/Training/Sim/Pose2dMeters` | `double[]` | Simulated X, Y, and rotation |
+| `/Training/Sim/ArmAngleDeg` | `double` | Simulated mechanism angle in degrees |
+| `/Training/System/LoopTimeMs` | `double` | Software loop timing in milliseconds |
+| `/Training/System/Heartbeat` | `boolean` | Alternating liveness sample |
+| `/Training/System/State` | `string` | Baseline, simulated-load, or recovery phase |
+| `/Training/System/Fault` | `string` | Synthetic fault label, never a hardware fault |
+| `/Training/Events/Marker` | `string` | Timeline event markers |
+
+## Validate and self-test
+
+```powershell
+pnpm.cmd validate:telemetry
+py -3 -m venv .venv-telemetry
+.\.venv-telemetry\Scripts\python.exe -m pip install -r requirements-telemetry.txt
+.\.venv-telemetry\Scripts\python.exe tools\telemetry_publisher.py --self-test
+```
+
+The isolated environment is ignored by Git. The pinned RobotPy dependencies are `pyntcore==2026.2.2` and `robotpy-wpimath==2026.2.2`.
+
+For a supervised LAN capture, start the publisher with both explicit LAN gates, then run the isolated Elastic capture with the workstation address:
+
+```powershell
+.\.venv-telemetry\Scripts\python.exe tools\telemetry_publisher.py --listen 0.0.0.0 --allow-lan --loops 50
+$env:TELEMETRY_HOST = '<workstation-ip>'
+pnpm.cmd capture:elastic:telemetry
+```
+
+Stop the publisher when capture is complete. The browser workflow stores the custom address and temporary layout only in its disposable profile. It verifies the connected footer, all seven topic names and types, and visible changes in a Boolean Box and non-editable Number Bar before writing screenshots.
+
+For the self-contained AdvantageScope evidence workflow, leave port `5810` available and run:
+
+```powershell
+pnpm.cmd capture:advantagescope:telemetry
+```
+
+AdvantageScope Lite binds its live source to the hostname that served the web application. The workflow therefore proxies the unmodified Lite assets from the CM5 through `127.0.0.1:5809`, starts the approved workstation publisher with `--advantagescope-structures`, and connects one disposable Edge session to `127.0.0.1:5810`. This changes no SystemCore setting and installs nothing on the device. The optional mode derives `/Training/Structured/Pose2d`, `/Training/Structured/Mechanism2d`, `/Training/Events/Console`, and explicit `/Metadata` strings from the same fixture samples. It captures all AdvantageScope evidence in that one session and closes the browser, proxy, and publisher during cleanup.
+
+The recovery workflow manages the same publisher lifecycle automatically:
+
+```powershell
+$env:TELEMETRY_HOST = '<workstation-ip>'
+pnpm.cmd capture:elastic:recovery
+```
+
+It creates a disposable Graph with an 8-second time window and fixed 0–50 degree range, stops the publisher, captures the explicit disconnected footer, restarts the publisher, and requires changing graph pixels after reconnection. It always stops the publisher during cleanup.
+
+The alert workflow uses the notification format published by the official alpha-9 ElasticLib implementation:
+
+```powershell
+$env:TELEMETRY_HOST = '<workstation-ip>'
+pnpm.cmd capture:elastic:alerts
+```
+
+It displays `/Training/System/State` and `/Training/System/Fault` as Large Text, then restarts the publisher with the explicit `--elastic-notifications` flag. The warning and recovery messages include level, title, description, display time, width, and height. They are labeled as synthetic training evidence and travel only toward Elastic.
+
+## Evidence boundary
+
+The JSON contract, validator, publisher safety gate, loopback transport, Elastic evidence listed above, and AdvantageScope Lite connection plus graph, pose, mechanism, Table, Console, Statistics, and Metadata rendering are verified. The repository now provides a repeatable software-only capstone source and tab recipe. Human learner analysis, peer reproduction, tuning, publishing back to NetworkTables, and robot behavior remain unverified.
+
+The AdvantageScope proxy is local to the capture workstation and exists only for the session. It does not proxy NT4 through the SystemCore device, install a package, change a service, or configure the CM5.
+
+## Primary references
+
+- [RobotPy NTCore NetworkTableInstance API](https://robotpy.readthedocs.io/projects/pyntcore/en/latest/ntcore/NetworkTableInstance.html)
+- [RobotPy `pyntcore` package](https://pypi.org/project/pyntcore/)

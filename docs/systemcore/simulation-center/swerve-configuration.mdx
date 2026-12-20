@@ -1,0 +1,41 @@
+---
+title: Simulated Swerve Configuration
+description: Practice geometry, ratios, CAN inventory, encoder offsets, inversion, and module-vector reasoning.
+full: true
+---
+
+import {SimulationLab} from '@/components/systemcore/simulation-lab';
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+## Learning objective
+
+Create a coherent four-module configuration, detect duplicate CAN IDs, estimate free speed, and predict wheel vectors for combined translation and rotation.
+
+<Callout type="warn" title="Practice export only">
+  Downloaded JSON is deliberately labeled as simulated. It must not be deployed or pasted into a robot project without remeasuring the physical drive, validating vendor compatibility, and completing an instructor-approved bring-up procedure.
+</Callout>
+
+## Terminal task: Compare angle measurements
+
+Enter `cat measurements.csv` to read the sample module angles. Enter `python` and try `abs(-14 - 0)` and `max(3, 14, 1, 2)`. Name the module with the largest absolute error and explain what should be remeasured before a configuration change.
+
+<PracticeTerminal profile="swerve" />
+
+## Visual practice
+
+Use the model below to compare with your terminal exercise. Its controls do not change the sample files.
+
+<SimulationLab initialLab="swerve" />
+
+## Real-season workflow mapping
+
+| Practice concept | Later tool or source |
+| --- | --- |
+| Wheel radius, module spacing, ratios, device selection, inversion | CTRE Phoenix Tuner X Swerve Project Generator |
+| SPARK assignment, module orientation, absolute-encoder zeroing | REV Hardware Client MAXSwerve utilities |
+| Module JSON, physical properties, IDs, offsets, controller properties | YAGSL configuration |
+| Module translations, speeds, angles, coordinate signs | WPILib `SwerveDriveKinematics` |
+
+## Checkpoint
+
+Create a valid configuration, intentionally introduce one duplicate CAN ID, resolve it, and export the practice JSON. Submit the final inventory and explain which values must be measured again on the physical robot.

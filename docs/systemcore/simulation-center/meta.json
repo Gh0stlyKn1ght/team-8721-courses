@@ -1,0 +1,13 @@
+{
+  "title": "Simulation Center",
+  "icon": "Gamepad2",
+  "pages": [
+    "index",
+    "terminal-basics",
+    "systemcore-operations",
+    "blocks-studio",
+    "telemetry-dashboards",
+    "can-bus-lab",
+    "swerve-configuration"
+  ]
+}

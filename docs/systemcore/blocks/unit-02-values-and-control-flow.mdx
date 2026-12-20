@@ -1,0 +1,102 @@
+---
+title: Unit 2 — Values and Control Flow
+description: Use variables, comparisons, conditions, and bounded loops while reading the generated Python.
+---
+
+<Callout type="info" title="Software-only Unit">
+  Complete this Unit without adding a motor, controller, sensor, CAN device, PWM device, or GPIO output. Do not select Deploy yet.
+</Callout>
+
+## Outcomes
+
+The learner can distinguish a literal from a variable, trace an `if / else` decision, choose a bounded loop, and use the generated Python panel to explain what the blocks mean.
+
+<Callout type="info" title="Need to know">
+  In Blocks 0.6.0, learner-created variables become instance variables in the generated Python class. Their values belong to that Robot, Mechanism, or OpMode object rather than becoming unrestricted global variables.
+</Callout>
+
+## Tips
+
+- Name variables for meaning (`arm_target`) rather than type (`number1`).
+- Read nested value blocks from the inside outward; read statement stacks from top to bottom.
+- Use a temporary display or print block to expose one intermediate value at a time.
+- Prefer a known-count loop over `while` until you can prove the stop condition.
+- Collapse or move finished stacks so disconnected test blocks do not look like active logic.
+
+## Mental model
+
+Blocks is a visual editor that generates Python. A connected stack describes an execution order; a value-shaped block supplies data to another block; a condition evaluates to true or false. The Python panel is therefore not decoration—it is a second representation of the same program.
+
+| Concept | Blocks category | Question to ask |
+| --- | --- | --- |
+| Literal | Math, Text, Logic | What fixed value enters this socket? |
+| Variable | Variables | What name holds a value that can change? |
+| Comparison | Logic | What must be true to choose this branch? |
+| Repetition | Loops | How does the loop stop? |
+| Bound | Math → constrain | What is the allowed minimum and maximum? |
+
+## Guided build: a bounded score monitor
+
+Work in the **Teleop** OpMode tab so the exercise has a periodic execution area, but keep it disconnected from hardware.
+
+1. Open **Variables** and create a variable named `practice_score`.
+2. In the OpMode's periodic method, set `practice_score` to `0`.
+3. Add a repeat block configured for `5` iterations.
+4. Inside the loop, set `practice_score` to its current value plus `25`.
+5. After the loop, constrain `practice_score` between `0` and `100`.
+6. Add an `if / else` block. Compare `practice_score` with `75`.
+7. In the true branch, create the text `ready`; in the false branch, create the text `keep practicing`.
+8. Connect each result to a harmless display or print block available in your toolbox.
+
+<Callout type="warn" title="Periodic code repeats">
+  The periodic method runs repeatedly while its OpMode is active. Resetting the variable at the top makes this particular exercise predictable. In a later project, move one-time initialization out of periodic code when state must persist.
+</Callout>
+
+## Read the generated Python
+
+Resize the code panel and find these ideas, even if the exact formatting differs:
+
+- a variable assignment for `practice_score`;
+- a finite loop;
+- an addition that updates the variable;
+- a clamp or min/max expression;
+- an `if` and `else` branch.
+
+Point to each matching block while explaining the Python from top to bottom. If the code does not reflect the intended order, fix the blocks rather than editing the generated panel.
+
+## Lab: three-state battery label
+
+Create a variable named `battery_percent` and build logic that chooses:
+
+- `LOW` below 25;
+- `READY` from 25 through 80;
+- `FULL` above 80.
+
+Use test values `10`, `50`, and `95`, one at a time. Predict the label before inspecting the generated code. Keep the test software-only.
+
+## Debugging checklist
+
+- Does every value block snap into a compatible socket?
+- Is the comparison direction correct (`<`, `>`, or `=`)?
+- Can the loop terminate after a known number of repetitions?
+- Is the variable initialized before it is read?
+- Does the generated Python show the same branch nesting as the blocks?
+
+## Browser practice
+
+Predict which inputs cross the threshold, then check your prediction in Python. [Open the terminal exercise](/docs/systemcore/simulation-center/blocks-studio).
+
+## Checkpoint
+
+Submit the workspace screenshot, generated-code evidence, and a three-row prediction table for the battery values. Explain why an unbounded loop is dangerous inside robot control code.
+
+## Knowledge check
+
+1. Why is a variable different from a number block containing `50`?
+2. What changes when an `else if` branch is added?
+3. Why should a robot command be constrained even if the controller is expected to return a safe range?
+
+## Primary references
+
+- [Blocks source at the v0.6.0 release](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0)
+- [Blockly loop concepts](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks)

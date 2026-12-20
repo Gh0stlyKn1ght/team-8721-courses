@@ -1,0 +1,132 @@
+---
+title: Unit 6 — Match-Ready Capstone
+description: Deliver a readable, recoverable dashboard and prove it with an operator test script.
+---
+
+<Callout type="warn" title="Simulator-first assessment">
+  Complete the capstone with an approved simulator or software-only publisher. A later supervised robot session is a separate assessment with its own physical safety checkpoint. Dashboard controls must not command hardware during this course assessment.
+</Callout>
+
+<Callout type="success" title="Complete display-only pathway available">
+  The repository now provides verified software-only evidence for connection, typed topics, heartbeat, bounded numeric display, graphing, string state, labeled warning/recovery notifications, disconnect recognition, and resumed receipt. Learners can complete the core capstone without a writable control or physical robot. Layout save/restore, locking, writable controls, and hardware readiness remain separate supervised extensions.
+</Callout>
+
+## Objectives
+
+The learner can deliver a minimal operator view, a diagnostic view, a documented data contract, safe simulated interaction, and a repeatable recovery procedure.
+
+## Prerequisites
+
+- Complete Units 1–5.
+- Use the repository's validated seven-topic, twelve-sample fixture or another approved simulator.
+- Freeze the topic contract and identify the disposable layout used for the assessment.
+- Confirm that physical outputs are disconnected or unavailable.
+
+## Scenario
+
+The drive team needs a dashboard that answers four questions under time pressure: Are we connected? Which operating state is active? Is the system ready? What should the operator do when something is wrong? Engineering staff also need enough detail to investigate without crowding the driver view.
+
+## Guided activity
+
+1. Write the operator questions and acceptance criteria.
+2. Create a minimal Teleoperated view and a task-specific Autonomous view.
+3. Create a separate diagnostics tab with detailed values, trends, and source identity.
+4. Add the display-only fixture fields: Heartbeat, Loop Time, Arm Angle, State, and Fault.
+5. Use a Boolean Box, non-editable Number Bar, bounded Graph, and Large Text displays; record the topic and widget type for each.
+6. Run the labeled warning/recovery notification workflow and confirm that text—not color alone—communicates severity and resolution.
+7. Stop and restart the publisher; confirm the footer exposes stale data and changing samples resume after reconnection.
+8. Run the complete operator test script with a second person.
+9. Record recognition time, ambiguous steps, package/SystemCore versions, and the exact fixture revision.
+10. Correct every failed or ambiguous step and rerun the script.
+
+### Reproducible evidence commands
+
+```powershell
+pnpm.cmd validate:telemetry
+$env:TELEMETRY_HOST = '<workstation-ip>'
+pnpm.cmd capture:elastic:telemetry
+pnpm.cmd capture:elastic:alerts
+pnpm.cmd capture:elastic:recovery
+```
+
+The telemetry workflow requires a separately started supervised publisher. The alert and recovery workflows manage their own publisher lifecycle and stop it during cleanup.
+
+## Operator test script
+
+| Step | Seeded condition | Operator must identify or do | Pass evidence |
+| --- | --- | --- | --- |
+| 1 | NetworkTables disconnected | State that data is unavailable | Footer/widget evidence within 3 seconds |
+| 2 | Connection restored | Confirm source and heartbeat | Current changing value and latency |
+| 3 | Synthetic fault active | Identify `SIMULATED_PACKET_DELAY` | Explicit State/Fault text, not color alone |
+| 4 | Warning raised | State severity and training-only response | Visible title, icon, description, and matching state text |
+| 5 | Stale value | Refuse to treat it as current | Timestamp/heartbeat or disabled-state evidence |
+| 6 | Recovery notification | Confirm fault clears and state becomes recovery | `RECOVERY`, `NONE`, and informational message agree |
+| 7 | Publisher restarted | Confirm samples resume | Multiple distinct graph frames after reconnect |
+| 8 | Evidence reviewed | Tie every claim to the fixture and package version | Completed evidence matrix with no hardware claim |
+
+## Second-operator timing sheet
+
+The author prepares the seeded conditions but does not identify them, point to widgets, or coach the operator during the first run. Use a monotonic stopwatch and start timing when the condition is visible or the restart/disconnect action completes.
+
+| Trial | Seeded condition | Start cue | Stop cue | Target | First-run time | Result | Ambiguity or mistake |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| 1 | Disconnected | Footer changes to disconnected | Operator states data is unavailable | ≤3 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 2 | Connection restored | Connected footer and changing samples appear | Operator confirms source and heartbeat | ≤5 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 3 | Synthetic fault | Fault becomes `SIMULATED_PACKET_DELAY` | Operator names the fault from text | ≤3 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 4 | Warning notification | Warning becomes visible | Operator states severity and training-only meaning | ≤3 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 5 | Stale display | Publisher stops | Operator refuses to treat the last value as current | ≤3 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 6 | Recovery | State becomes `RECOVERY` and fault becomes `NONE` | Operator confirms both and the recovery message | ≤5 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+| 7 | Receipt resumed | Publisher restarts | Operator identifies multiple new graph samples | ≤8 s | `[s]` | `[Pass/fail]` | `[Notes]` |
+
+After the first run, revise only the dashboard or written instruction responsible for a failure. Record the change, then rerun the failed trial with the same start and stop cues. Keep both times; do not replace the first-run evidence.
+
+| Review field | Entry |
+| --- | --- |
+| Operator had no prior layout coaching | `[Yes/no]` |
+| Failed or ambiguous trials | `[Trial numbers]` |
+| Corrections made | `[Dashboard/instruction changes]` |
+| Rerun times and results | `[Trial, time, result]` |
+| Operator comments | `[What remained unclear?]` |
+| Reviewer sign-off | `[Name, date, decision]` |
+
+## Checkpoint
+
+Present the dashboard in five minutes: explain the hierarchy, demonstrate warning and stale-data recognition, trace every visible field to the fixture, and perform the publisher restart drill. A writable-control or saved-layout demonstration is optional and cannot be claimed without its own supervised evidence.
+
+## Troubleshooting
+
+| Symptom | Recovery |
+| --- | --- |
+| Operator cannot find a state in three seconds | Reduce clutter, strengthen hierarchy, and repeat the scan test. |
+| Data appears valid after disconnect | Add heartbeat, timestamp, or explicit connection-dependent state. |
+| Writable control appears in the core assessment | Remove it; the verified core pathway is display-only. |
+| Diagnostics crowd the driver view | Move engineering detail to a separate tab. |
+| Recovery depends on the original author | Rewrite the procedure and repeat it with a different operator. |
+| Layout version is uncertain | Stop readiness approval and compare the file checksum and manifest. |
+
+## Evidence of completion
+
+Submit screenshots of the operator and diagnostic views, the topic/widget dictionary, fixture identity, completed operator script, scan times, warning and disconnect evidence, reconnect time, package/SystemCore versions, and reviewer sign-off. If a layout file, lock state, or writable control is included as an extension, submit its checksum and separate supervised evidence; otherwise mark those extensions **not attempted**.
+
+## Capstone rubric
+
+| Dimension | High evidence | Needs revision |
+| --- | --- | --- |
+| Readability | Critical state is recognized within three seconds | Operator searches or decodes raw values |
+| Data integrity | Source, unit, freshness, and disconnect state are explicit | Stale or ambiguous values look current |
+| Interaction safety | Core view is display-only; any extension has interlocks, acknowledgment, timeout, and safe default | A writable widget appears without a complete contract |
+| Recovery | Another operator recognizes disconnect and confirms resumed samples after restart | Stale pixels are treated as current data |
+| Reproducibility | Fixture revision, package versions, topic dictionary, and test script are preserved | Evidence cannot be tied to a specific source contract |
+| Physical safety | Assessment uses simulator/software-only sources | Test requires unauthorized hardware output |
+
+## Competency check
+
+The learner passes the core capstone when a second operator can identify state, warning, stale data, disconnect, and resumed receipt from the written script without author assistance, and every conclusion is supported by the software-only fixture. Writable-control safety, layout persistence, and physical robot readiness remain **pending** until their separate supervised assessments are completed.
+
+## Primary references
+
+- [Elastic documentation](https://frc-elastic.gitbook.io/docs)
+- [Elastic app navigation](https://frc-elastic.gitbook.io/docs/getting-started/app-navigation)
+- [Elastic widget reference](https://frc-elastic.gitbook.io/docs/additional-features-and-references/widgets-list-and-properties-reference)
+- [ElasticLib notifications](https://frc-elastic.gitbook.io/docs/additional-features-and-references/robot-notifications-with-elasticlib)
+- [Elastic remote layout downloading](https://frc-elastic.gitbook.io/docs/additional-features-and-references/remote-layout-downloading)

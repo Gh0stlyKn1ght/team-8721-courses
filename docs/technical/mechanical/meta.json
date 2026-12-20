@@ -1,0 +1,13 @@
+{
+  "title": "Mechanical Systems",
+  "pages": [
+    "index",
+    "curriculum",
+    "module-1-drivetrain",
+    "module-2-prototyping",
+    "module-3-detailed-design",
+    "module-4-assembly-qa",
+    "module-5-test-iterate",
+    "resources"
+  ]
+}

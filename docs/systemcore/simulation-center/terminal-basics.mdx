@@ -1,0 +1,46 @@
+---
+title: Terminal Basics
+description: Learn to read prompts, commands, output, errors, and exit status in a browser practice terminal.
+---
+
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+Open the terminal. Type **pwd** and press Enter. You should see `/lab`, the folder where you are working.
+
+<PracticeTerminal profile="basics" />
+
+## 1. Read the shell response
+
+Try these commands one at a time. Use the terminal or the **Terminal input** field. Leave out the prompt.
+
+~~~text
+pwd
+ls
+cat readme.txt
+cat missing.txt
+echo $?
+~~~
+
+Look for three kinds of output: a working folder, file contents, and a file-not-found error. The last command prints the previous command’s exit status. In this practice shell, 0 means success and 1 means the file could not be read.
+
+## 2. Switch to Python
+
+Type `python` at the `lab$` prompt. When `>>>` appears, enter these lines one at a time.
+
+~~~python
+reading = 21
+reading * 2
+print("reading:", reading)
+1 / 0
+exit()
+~~~
+
+The assignment creates a value without printing it. The next line displays the result of an expression. The division gives a Python traceback and returns control to the prompt. `exit()` returns to the practice shell.
+
+## Checkpoint
+
+Show one shell command and its response, one Python expression and its result, and one error you can explain. Which prompt was visible before you typed each line?
+
+If Python shows `...`, it is waiting for the rest of a block. A blank line finishes an indented block. Use **Interrupt** to leave an incomplete block or stop a running program. Reset clears your practice session.
+
+Next: [Foundations Unit 1](/docs/systemcore/foundations/unit-01-verify-the-system).

@@ -1,0 +1,102 @@
+---
+title: Unit 3 — Visualize Pose and Mechanisms
+description: Choose the right spatial view and validate coordinate, pose, and mechanism evidence.
+---
+
+<Callout type="success" title="Viewers, typed pose, and simulated mechanism verified">
+  The 2D Field, 3D Field, and Mechanism empty states were captured from AdvantageScope Lite 27.0.0-alpha-6 on SystemCore Beta 15 using the Raspberry Pi CM5 Development Kit. A separate disposable session received a typed WPILib `Pose2d` and a changing one-segment `Mechanism2d` from the repository's display-only publisher. No physical mechanism was connected or moved.
+</Callout>
+
+## Objectives
+
+The learner can select an appropriate spatial view, identify the required data type, check coordinate assumptions, and distinguish a viewer configuration problem from missing telemetry.
+
+## Prerequisites
+
+- Complete Units 1 and 2.
+- Use only a mentor-approved simulator or read-only telemetry publisher.
+- Keep motors, actuators, CAN outputs, PWM outputs, and mechanisms disabled or disconnected.
+- Know the publisher's coordinate convention and field origin before interpreting a pose.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Pose | Position and orientation represented together. |
+| Field-relative | Expressed in the field coordinate system rather than relative to the robot. |
+| Struct | Typed binary representation used by modern WPILib data such as `Pose2d`. |
+| Ghost | A comparison pose rendered separately from the primary robot pose. |
+| Mechanism2d | WPILib structure describing roots and connected mechanism ligaments. |
+| Coordinate convention | The origin, axis directions, and positive rotation used by a data source. |
+
+## Guided activity
+
+1. Open **2D Field** and identify the timeline, field view, **Poses** control pane, field selector, orientation controls, and robot-size choices.
+2. Confirm that the selected field and coordinate convention match the publisher.
+3. With an approved source, drag a supported pose field into **Poses**. Record the exact field path and data type.
+4. Compare the displayed pose with a known software-only reference pose. Do not move hardware merely to create a visual.
+5. Open **3D Field** and add the same pose. Compare what the 3D view adds and whether the device renders it smoothly.
+6. Open **Mechanism** and add a published `Mechanism2d` field if one is available.
+7. Select one timestamp and compare all three views at that same time.
+
+![AdvantageScope Lite 2D Field showing the bundled 2026 field with no pose source connected](/systemcore-media/screenshots/advantagescope-lite/unit-03/2d-field-empty-27-alpha6.png)
+
+![AdvantageScope Lite 3D Field empty state with no pose source connected](/systemcore-media/screenshots/advantagescope-lite/unit-03/3d-field-empty-27-alpha6.png)
+
+![AdvantageScope Lite Mechanism view with no source connected](/systemcore-media/screenshots/advantagescope-lite/unit-03/mechanism-empty-27-alpha6.png)
+
+These screenshots verify the controls and bundled field assets only. They do not prove pose accuracy, mechanism motion, or production SystemCore graphics performance.
+
+![AdvantageScope Lite 2D Field rendering the software-only WPILib Pose2d source](/systemcore-media/screenshots/advantagescope-lite/unit-03/software-telemetry-pose-27-alpha6.png)
+
+The viewer identifies the source as `NT:/Training/Structured/Pose2d` and displays its X, Y, and rotation. The capture workflow required visible changes in the robot-pose region across multiple fixture samples.
+
+![AdvantageScope Lite Mechanism rendering a changing software-only arm segment](/systemcore-media/screenshots/advantagescope-lite/unit-03/software-telemetry-mechanism-27-alpha6.png)
+
+The mechanism source is `NT:/Training/Structured/Mechanism2d`. Its one segment follows the simulated arm angle; it is a visualization fixture, not evidence of a physical arm or motor.
+
+## Lab: coordinate sanity sheet
+
+Using simulator-generated or otherwise approved telemetry, test three known poses: origin, positive X translation, and a positive rotation. For each one record:
+
+| Test pose | Published value | Expected screen location | Observed location | Pass or investigate |
+| --- | --- | --- | --- | --- |
+| Origin |  |  |  |  |
+| +X |  |  |  |  |
+| +rotation |  |  |  |  |
+
+If a `Mechanism2d` source exists, add a fourth row for one known software-only mechanism angle.
+
+## Checkpoint
+
+Explain which evidence would reveal a wrong field selection, wrong origin, degree/radian mismatch, robot-relative pose interpreted as field-relative, or unsupported data type.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Field appears but no robot is visible | No supported pose field is assigned | Confirm the field type and drag it into **Poses**. |
+| Robot appears mirrored or rotated | Coordinate convention or field orientation differs | Verify the publisher convention before changing the view. |
+| Pose is frozen | The field is stale, the view is historical, or publishing stopped | Compare timestamps and return to live lock. |
+| 3D view is slow | Rendering mode or model detail exceeds the client capability | Use 2D Field or a lower-power 3D mode; record the environment. |
+| Mechanism list is empty | No `Mechanism2d` source is published | Verify the data contract; do not substitute unrelated numbers. |
+| Mechanism geometry is distorted | Root, ligament length, or angle units are wrong | Inspect the publisher definition and a known reference state. |
+
+## Evidence of completion
+
+Submit the coordinate sanity sheet, screenshots for every tested view, field paths and types, selected field asset, package/SystemCore versions, and the source status. Mark any unavailable pose or mechanism test **pending** rather than inferring success from the empty viewer.
+
+## Extend
+
+Add a reference or ghost pose and explain whether the difference represents estimator error, a planned path, or another explicitly documented comparison.
+
+## Competency check
+
+Given a misplaced robot icon, determine whether the strongest next check is the field selection, coordinate convention, pose data type, selected timestamp, or publisher itself.
+
+## Primary references
+
+- [AdvantageScope 2D Field](https://docs.advantagescope.org/tab-reference/2d-field/)
+- [AdvantageScope 3D Field](https://docs.advantagescope.org/tab-reference/3d-field/)
+- [AdvantageScope Mechanism](https://docs.advantagescope.org/tab-reference/mechanism/)
+- [AdvantageScope coordinate systems](https://docs.advantagescope.org/more-features/coordinate-systems/)

@@ -1,0 +1,76 @@
+---
+title: Unit 1 — Verify the Learning System
+description: Confirm normal boot, network identity, and the live SystemCore dashboard.
+---
+
+<Callout type="success" title="CM5 verified">
+  Tested with SystemCore Beta 15 on the Raspberry Pi CM5 Development Kit. Estimated time: 20 minutes.
+</Callout>
+
+## Objectives
+
+The learner can identify normal boot, find the CM5 on the wired network, and confirm that the SystemCore dashboard is actually being served by the device.
+
+## Prerequisites
+
+- CM5 powered normally with J2 `nRPI_BOOT` removed.
+- RJ45 connected to the same router as the Windows workstation.
+- Do not fit or remove J2 while the board is powered.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Normal boot | Starting SystemCore from its installed image with J2 `nRPI_BOOT` removed. |
+| Provisioning mode | CM5 USB boot/recovery mode entered with J2 fitted before power-up. |
+| Dashboard | Built-in SystemCore web interface served by the device. |
+| CM5IO | Raspberry Pi CM5 IO Board used by this learning system; it is not the production SystemCore carrier. |
+
+<Callout type="warn" title="Physical checkpoint">
+  Power must be removed before fitting or removing J2. Keep robot outputs disconnected or disabled during identification and network checks.
+</Callout>
+
+## Guided walkthrough
+
+1. Open `http://robot.local` in a browser.
+2. If that fails, find the CM5 address in the router's client list and open `http://<address>`.
+3. Confirm that the browser title or page branding says Limelight.
+4. Record the current address, SystemCore image, and visible warnings.
+5. Separate connectivity failures from expected missing-carrier-hardware warnings.
+
+![SystemCore Beta 15 home page showing Blocks, AdvantageScope Lite, Elastic, and Add Package](/systemcore-media/screenshots/foundations/dashboard-home-beta15.png)
+
+The header exposes CPU load, memory use, storage use, temperature, and a warning indicator. Battery voltage reads `0.0V` because this development-kit setup does not reproduce the production SystemCore power-monitoring hardware.
+
+## Lab
+
+Prove access two ways: first with the browser, then with `ping robot.local` or a ping to the assigned IPv4 address.
+
+## Checkpoint
+
+Capture the dashboard home page and a terminal showing the resolved address. Explain why the IPv4 address may change while `robot.local` usually does not.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| `robot.local` does not open | mDNS or browser resolution issue | Use the router-assigned IPv4 address |
+| No ping and no dashboard | Boot incomplete, cable, router, or power issue | Check link LEDs, power, router clients, and wait for first boot |
+| Device returns to provisioning mode | J2 is still installed | Power off, remove J2, and boot again |
+
+## Evidence of completion
+
+Submit the SystemCore image, source hardware, current access address, dashboard screenshot, ping result, visible warnings, and a statement confirming J2 was removed for normal boot.
+
+## Extend
+
+Ask a partner to identify whether a provided photo/checklist describes normal boot or provisioning mode. Require them to name the power-off step before changing J2.
+
+## Competency check
+
+Starting from a powered-off learning system, describe how to choose normal boot, verify network presence, and prove the dashboard came from the intended device without changing configuration.
+
+## Primary references
+
+- [SystemcoreTesting quick start](https://github.com/wpilibsuite/SystemcoreTesting)
+- [WPILib SystemCore network troubleshooting](https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html)

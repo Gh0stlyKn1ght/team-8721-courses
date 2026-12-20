@@ -1,0 +1,32 @@
+---
+title: Simulated CAN Bus Lab
+description: Diagnose unique IDs, termination resistance, utilization, and missing devices on a virtual bus.
+full: true
+---
+
+import {SimulationLab} from '@/components/systemcore/simulation-lab';
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+## Learning objective
+
+Inventory nodes, interpret the expected two-terminator resistance, recognize duplicate identifiers, and separate an offline node from a bus-wide failure.
+
+<Callout type="warn" title="No physical bus control">
+  The Pico 2 and CM5 names in this lab are fictional training nodes. This page does not access USB, GPIO, CAN adapters, or network hardware.
+</Callout>
+
+## Terminal task: Tell duplicates from reused IDs
+
+Enter `cat inventory.csv` and look for repeated IDs. Enter `python`, then run `import csv` and `rows = list(csv.DictReader(open('inventory.csv')))`. Try `[(row['bus'], row['id']) for row in rows]`. Which pair occurs twice, and which device uses the same numeric ID on a different bus? The table is a simplified training inventory.
+
+<PracticeTerminal profile="can" />
+
+## Visual practice
+
+Use the model below to compare with your terminal exercise. Its controls do not change the sample files.
+
+<SimulationLab initialLab="can" />
+
+## Checkpoint
+
+For each fault, name the evidence that supports the diagnosis and the measurement you would take before replacing or reconfiguring a real device.

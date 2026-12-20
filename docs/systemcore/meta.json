@@ -1,0 +1,16 @@
+{
+  "title": "SystemCore Learning Lab",
+  "pages": [
+    "index",
+    "architecture",
+    "foundations",
+    "systemcore-dashboard",
+    "simulation-center",
+    "blocks",
+    "advantagescope-lite",
+    "elastic",
+    "knowledge-base",
+    "reference",
+    "tools"
+  ]
+}

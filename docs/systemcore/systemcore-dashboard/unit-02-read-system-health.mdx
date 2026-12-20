@@ -1,0 +1,72 @@
+---
+title: Unit 2 — Read System Health
+description: Turn header indicators and warnings into an evidence-based health snapshot.
+---
+
+<Callout type="success" title="CM5 verified">
+  Header indicators were observed on SystemCore Beta 15 running on the Raspberry Pi CM5 Development Kit. This Unit teaches observation only; it does not restart or stop services.
+</Callout>
+
+## Objectives
+
+The learner can capture a repeatable health snapshot, recognize development-kit-specific readings, and avoid diagnosing a system from one isolated number.
+
+## Prerequisites
+
+- Complete Dashboard Unit 1.
+- Keep the SystemCore home page open with no package installation or update in progress.
+- Record which applications and robot services are active during the sample.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Snapshot | A dated set of values captured at one moment. |
+| Baseline | A known context used for later comparison. |
+| Sustained load | A condition that persists across repeated samples rather than one brief spike. |
+| Hardware boundary | A difference caused by using the CM5 Development Kit instead of production SystemCore hardware. |
+
+## Guided activity
+
+1. Record the date, time, SystemCore image, hardware, and active applications.
+2. Read CPU, RAM used/total, storage used/total, temperature, battery, and the warning indicator.
+3. Wait long enough to take two more samples without launching or closing applications.
+4. Mark which values changed and which stayed stable.
+5. Open the warning details if the dashboard offers a read-only view. Record the text before considering any action.
+6. Label `0.0V` as a CM5 Development Kit limitation in this setup, not a production voltage measurement.
+
+![SystemCore header exposing CPU, memory, storage, temperature, battery, and warning state](/systemcore-media/screenshots/systemcore-dashboard/unit-01/dashboard-home-beta15.png)
+
+## Lab
+
+Create a three-sample health table. Add a context column describing what was running. Write one supported observation and one conclusion that the data does not yet support.
+
+## Checkpoint
+
+Show all three samples and explain why a single CPU or temperature reading cannot establish a trend.
+
+## Troubleshooting
+
+| Symptom | Interpretation risk | Recovery |
+| --- | --- | --- |
+| CPU briefly jumps | Treating a transient sample as sustained overload | Repeat the sample with context and compare duration. |
+| Storage is higher than old notes | Assuming a leak without identifying new logs/packages | Record current inventory and growth over time before cleanup. |
+| Warning icon is present | Guessing from the icon alone | Open the details and capture the exact current message. |
+| Battery is `0.0V` on this lab | Applying production-hardware expectations to CM5IO | Label the carrier boundary in the evidence. |
+
+## Evidence of completion
+
+Submit the three-sample table, a cropped header screenshot, the current image version, active-workload context, and any warning text.
+
+## Extend
+
+Repeat the same sampling method with one package open. Compare observations without claiming causation from one comparison.
+
+## Competency check
+
+Review a health snapshot and separate facts, reasonable follow-up checks, and unsupported diagnoses. Identify at least one hardware-boundary reading.
+
+## Primary references
+
+- [SystemCore OS release notes](https://github.com/LimelightVision/systemcore-os-public)
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)

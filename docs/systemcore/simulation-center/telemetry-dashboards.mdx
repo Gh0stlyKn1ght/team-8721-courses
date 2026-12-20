@@ -1,0 +1,28 @@
+---
+title: Simulated Telemetry Dashboards
+description: Explore AdvantageScope-style graphs and Elastic-style operator widgets with deterministic data.
+full: true
+---
+
+import {SimulationLab} from '@/components/systemcore/simulation-lab';
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+## Learning objective
+
+Trace one signal through a graph and operator widget, then identify the difference between a training fault, stale data, and a disconnected source.
+
+## Terminal task: Find a gap in the data
+
+Enter `cat telemetry.csv` to see the sample times. Enter `python` and run `6 - 2` to measure the largest gap. Decide which part of the record shows an unchanged value and which part has no sample at all.
+
+<PracticeTerminal profile="telemetry" />
+
+## Visual practice
+
+Use the model below to compare with your terminal exercise. Its controls do not change the sample files.
+
+<SimulationLab initialLab="telemetry" />
+
+## Checkpoint
+
+Capture nominal, fault, disconnected, and recovered states. State which evidence proves receipt resumed and which information remains unknown without real hardware.

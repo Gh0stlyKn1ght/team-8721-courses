@@ -1,0 +1,24 @@
+---
+title: Documentation Gap and Source Audit
+description: What upstream documentation covers and what this course collection adds.
+---
+
+Reviewed on 2026-10-02.
+
+## Finding
+
+The official sources are useful references, but they do not provide a complete course for the SystemCore dashboard or its installed packages.
+
+| Area | Best primary source | Coverage | Course need |
+| --- | --- | --- | --- |
+| SystemCore setup | [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting) | Strong quick start and compatibility notes | Add explanations, CM5 distinctions, labs, and troubleshooting |
+| Imaging and OTA | [WPILib imaging guide](https://docs.wpilib.org/en/latest/docs/zero-to-robot/step-3/imaging-your-systemcore.html) | Illustrated update procedure | Link to it; add recovery and CM5 provisioning context |
+| Web dashboard | [WPILib dashboard page](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-web-dashboard.html) | Placeholder/TODO | Build a complete illustrated course |
+| Blocks | [systemcore-blocks-interface](https://github.com/wpilibsuite/systemcore-blocks-interface) | Source repository and project notes | Build beginner-to-capstone instruction |
+| AdvantageScope Lite | [AdvantageScope documentation](https://docs.advantagescope.org/more-features/advantagescope-lite/) | Strong feature reference | Add SystemCore-specific guided telemetry labs |
+| Elastic | [Elastic documentation](https://frc-elastic.gitbook.io/docs) | Strong product reference | Add SystemCore-specific guided dashboard labs |
+| OS releases | [systemcore-os-public](https://github.com/LimelightVision/systemcore-os-public) | Images, SDK, and change log | Use for version tracking, not as the curriculum |
+
+## Decision
+
+Create original courses for all three installed packages. AdvantageScope and Elastic already have substantial documentation, so their courses emphasize practice, interpretation, and SystemCore integration instead of restating their manuals. Blocks needs the most foundational instructional material.

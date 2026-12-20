@@ -1,0 +1,46 @@
+---
+title: Troubleshooting by Symptom
+description: Isolate access, dashboard, package, telemetry, and evidence problems from the least disruptive check outward.
+---
+
+## Start with the layer that failed
+
+| Symptom | First evidence | Next safe check | Do not assume |
+| --- | --- | --- | --- |
+| `robot.local` does not open | `ping robot.local` result | Test the current router-reported IPv4 address | The device is powered off |
+| Direct IP does not open | Link lights, router client list, ping | Confirm boot completion and address | The old address is still current |
+| Ping succeeds but page fails | Exact URL and HTTP/browser result | Try `http://`, a private window, then another browser | A reboot is required |
+| Dashboard loads with `0.0V` | Hardware identity | Confirm this is the CM5 Development Kit | The robot battery is dead |
+| Warning icon is present | Exact warning text | Capture related status/log context | The icon alone identifies the cause |
+| Package card is missing | Current package API result | Compare installed inventory and image version | Old course inventory is current |
+| Package page will not load | URL, port, HTTP response | Verify current endpoint and service evidence | Reinstalling is the first recovery |
+| Elastic/AdvantageScope says disconnected | Connection label and data-source settings | Verify a current NetworkTables publisher | The web package failed to launch |
+| AdvantageScope Statistics summary is populated but histogram is empty | Measurement values and Data Range controls | Expand the range to contain the observed minimum and maximum | Statistics failed to receive samples |
+| AdvantageScope Metadata is empty | Current source and `/Metadata` topic tree | Confirm the approved publisher supplies string values | Lite automatically discovers run identity |
+| AdvantageScope Console has no messages | Selected string field and filter text | Clear the filter and verify `/Training/Events/Console` is updating | No event occurred |
+| Blocks screen differs from the course | Help/About version | Compare against the 0.6.0 course baseline | Controls from a newer branch exist locally |
+| Search cannot find a term | Exact spelling and visible label | Search the application name plus symptom | No related course page exists |
+
+## Recovery order
+
+1. Capture the visible symptom and version.
+2. Identify the failing layer: name, IP, HTTP, application, data source, service, or hardware.
+3. Choose the least disruptive read-only check.
+4. Preserve logs or screenshots before restart, reinstall, update, or configuration changes.
+5. Re-run the original check and record whether the result changed.
+
+<Callout type="warn" title="State-changing boundary">
+  Restarting services, changing team/network settings, installing packages, uploading updates, deploying robot code, and enabling outputs require procedure-specific authorization and evidence. A troubleshooting article is not authorization by itself.
+</Callout>
+
+## Escalation record
+
+When the safe checks do not resolve the issue, record:
+
+- SystemCore image and hardware type;
+- package name/version when relevant;
+- connection path and current address;
+- exact URL and timestamp;
+- visible warning/error text;
+- steps already attempted and their results; and
+- whether any state-changing action occurred.

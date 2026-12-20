@@ -1,0 +1,124 @@
+---
+title: Unit 4 — Mechanisms and Safe Outputs
+description: Model robot hardware with components and mechanisms, then cross a deliberate safety gate before commanding an output.
+---
+
+<Callout type="warn" title="Mentor-controlled hardware Unit">
+  Do the design and code-review sections first. Do not power or enable an actuator until a qualified mentor approves the wiring, port map, mechanical setup, current limits, direction, and emergency-stop plan.
+</Callout>
+
+## Outcomes
+
+The learner can explain the Robot–Mechanism–OpMode structure, assign a component to one port, create bounded output logic, and prove that every active path has an explicit stop path.
+
+<Callout type="info" title="Need to know">
+  Components are supplied by FIRST or a compatible vendor library; students assemble them into a Robot or Mechanism. If the required component class is missing, inventing a look-alike block is not a safe substitute.
+</Callout>
+
+## Tips
+
+- Put a physical label on the device that matches its Blocks name and port record.
+- Start with one component and one method before combining mechanisms.
+- Use the sample browser to study structure, never to assume wiring or port assignments.
+- Keep the stop block visually adjacent to the run decision so reviewers can find it quickly.
+- Read every yellow or red warning before deployment; screenshots of warnings are useful diagnostic evidence.
+
+## The Blocks hardware model
+
+| Layer | Responsibility | Example |
+| --- | --- | --- |
+| Robot | Owns the assembled robot and shared hardware | Adds a named drive mechanism |
+| Mechanism | Groups components and reusable behavior | Intake with motor and stop method |
+| Component | Represents a hardware object and its port | Motor controller on a verified port |
+| OpMode | Chooses when and how behavior runs | Teleop reads a gamepad and calls the mechanism |
+
+The toolbox changes with the selected tab. Hardware added to the Robot or a Mechanism becomes available to OpModes through generated categories. This is why component creation and behavior should not be mixed casually in one giant periodic stack.
+
+## Explore before building
+
+1. Open **Samples**.
+2. Preview the built-in mecanum sample without creating or deploying it.
+3. Identify its Robot, Mechanism, and OpMode modules.
+4. Find where ports are assigned and where gamepad values become drive arguments.
+5. Return to your own project.
+
+The sample is a structure reference, not proof that its port numbers or hardware match your robot.
+
+![The live Blocks sample browser with the mecanum drivetrain example and its tags](/systemcore-media/screenshots/blocks/ui/07-samples-browser.png)
+
+![Read-only preview of the sample's Robot, Mechanism, and OpMode modules](/systemcore-media/screenshots/blocks/ui/08-sample-preview.png)
+
+## Guided design: one safe mechanism
+
+Create a new Mechanism named `PracticeWheel` and document the planned component before adding it.
+
+| Field | Required record |
+| --- | --- |
+| Device/controller model | Exact model |
+| Physical connection | CAN, hub, PWM, or other supported path |
+| Port/device ID | Verified unique assignment |
+| Allowed command range | Conservative minimum and maximum |
+| Positive direction | What the mechanism physically does |
+| Stop command | Exact neutral/stop behavior |
+| Test restraint | Supports, removed chain/belt, or other isolation |
+
+Add the matching component only if its class is present in **Hardware → Components → + Component**. If the class is absent, stop: the required vendor/library package is not available in the current Blocks toolbox.
+
+## Build the behavior contract
+
+Create mechanism methods with intent-revealing names:
+
+- `run_slow`: commands a conservative fixed magnitude;
+- `run_variable(speed)`: constrains `speed` to an approved range before sending it to the component;
+- `stop`: sends the component's documented neutral command.
+
+Then create Teleop logic with this invariant:
+
+> If the run condition is false, the stop method runs during that same periodic cycle.
+
+An acceptable pattern is `if button is down → run_slow; else → stop`. Avoid a one-time “start” command with no repeated stop branch.
+
+## Generated-code inspection
+
+Before Deploy, locate and explain:
+
+1. the component construction and assigned port;
+2. the mechanism instance owned by the Robot;
+3. the bounded argument in `run_variable`;
+4. the call from the OpMode to the mechanism;
+5. the `else` path that calls `stop`.
+
+Resolve every warning shown by Blocks. A missing component class can mean a required library is not installed; a port conflict means multiple components claim the same hardware address. Neither is safe to bypass casually.
+
+## Hardware test gate
+
+Every checklist item must be confirmed aloud before enabling:
+
+- **Confirm:** downloaded project backup exists;
+- **Confirm:** correct robot and mechanism are physically identified;
+- **Confirm:** unique port/device ID is verified against the wiring map;
+- **Confirm:** mechanism is restrained or unloaded;
+- **Confirm:** people, hair, clothing, and tools are outside the hazard area;
+- **Confirm:** Driver Station starts disabled;
+- **Confirm:** one person controls enable/disable and can stop immediately;
+- **Confirm:** first command uses the conservative fixed magnitude;
+- **Confirm:** observed direction is recorded before any increase.
+
+## Troubleshooting
+
+| Symptom | Safe response |
+| --- | --- |
+| Wrong direction | Disable first; change inversion/direction only after the mechanism stops |
+| Output continues after release | Disable immediately; inspect the false/stop branch |
+| Port-conflict warning | Do not deploy; correct the hardware ownership map |
+| Component class missing | Install/enable the correct compatible library or choose supported hardware |
+| Unexpected full output | Disable, isolate power, and inspect constraint placement and generated Python |
+
+## Checkpoint
+
+Submit the completed hardware record, workspace and generated-code evidence, and a signed safety-gate checklist. Hardware motion is optional; a reviewed software-only model can satisfy the Unit until approved hardware is available.
+
+## Primary references
+
+- [Blocks v0.6.0 hardware toolbox source](https://github.com/wpilibsuite/systemcore-blocks-interface/blob/v0.6.0/frontend/toolbox/hardware_category.ts)
+- [SystemCore third-party compatibility notes](https://github.com/wpilibsuite/SystemcoreTesting)

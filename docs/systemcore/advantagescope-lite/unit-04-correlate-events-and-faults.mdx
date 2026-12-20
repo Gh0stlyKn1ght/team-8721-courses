@@ -1,0 +1,98 @@
+---
+title: Unit 4 — Correlate Events and Faults
+description: Combine graphs, exact-value tables, messages, and statistics without overstating causation.
+---
+
+<Callout type="success" title="Populated diagnostic path verified">
+  AdvantageScope Lite 27.0.0-alpha-6 displayed the approved software-only fixture in Table, Console, and Statistics while the unmodified app was served by SystemCore Beta 15 on the Raspberry Pi CM5 Development Kit. The fixture is workstation-generated training data, not production robot evidence.
+</Callout>
+
+## Objectives
+
+The learner can construct an event timeline, synchronize evidence across tabs, separate a symptom from a cause, and write a diagnosis with confidence and uncertainty stated explicitly.
+
+## Prerequisites
+
+- Complete Units 1–3.
+- Use a mentor-approved read-only source containing numeric, state, and message fields.
+- Keep tuning, NetworkTables publishing, and all hardware outputs disabled.
+- Define the event to investigate before adding fields.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Event window | Bounded time range surrounding the behavior under investigation. |
+| Correlation | Two observations changing near the same time. |
+| Causation | Evidence that one condition produced another; timing alone is insufficient. |
+| Exact-change row | Table row created when one of the selected fields changes. |
+| Console filter | Text filter used to include or exclude matching messages. |
+| Distribution | How numeric samples are spread across values in a chosen range. |
+
+## Guided activity
+
+1. State one diagnostic question, such as “What changed immediately before the software entered the fault state?”
+2. In **Line Graph**, add the smallest useful set of numeric and discrete fields.
+3. Select the first timestamp where the symptom appears.
+4. Open **Table**, add the same state fields, and inspect the exact rows around that timestamp.
+5. Open **Console**, add the approved message field, and filter for a relevant subsystem or severity word.
+6. Open **Statistics**, add one numeric measurement and choose an intentional time range.
+7. Compare all evidence at the synchronized selected time.
+8. Write a finding as: observation, interpretation, confidence, and next test.
+
+![AdvantageScope Lite Table showing exact changing arm-angle samples from the software-only fixture](/systemcore-media/screenshots/advantagescope-lite/unit-04/software-telemetry-table-27-alpha6.png)
+
+The Table creates an exact-change row for each new arm-angle sample. Use it to read the value at a chosen time; do not infer a physical mechanism position from this simulated field.
+
+![AdvantageScope Lite Console showing repeated information, warning, and recovery messages from the software-only fixture](/systemcore-media/screenshots/advantagescope-lite/unit-04/software-telemetry-console-27-alpha6.png)
+
+The warning is deliberately labeled `training-only`. Its proximity to the loop-time increase supports correlation only; it does not prove what caused that increase.
+
+![AdvantageScope Lite Statistics showing loop-time count, minimum, maximum, mean, spread, and percentiles](/systemcore-media/screenshots/advantagescope-lite/unit-04/software-telemetry-statistics-27-alpha6.png)
+
+This capture verifies populated calculations for `/Training/System/LoopTimeMs`. Its histogram is empty because the visible data-range controls still show 0–10 while the samples span 19.8–34.2 ms—use that mismatch as a range-check exercise before interpreting the distribution.
+
+## Lab: four-source incident brief
+
+Build an incident brief with:
+
+- one numeric trend from Line Graph;
+- one exact transition from Table;
+- one message or an explicit statement that no matching message exists;
+- one statistical measure calculated over a declared range; and
+- one alternative explanation that the evidence does not yet exclude.
+
+Use the repository fixture's software-only event: loop time rises from a roughly 20 ms baseline to 34.2 ms while state is `SIMULATED_LOAD`, the synthetic fault is `SIMULATED_PACKET_DELAY`, and the Console emits a training-only warning. It then returns to baseline. Do not create a fault by moving or loading a mechanism.
+
+## Checkpoint
+
+Defend the selected event window and explain why changing the Statistics time range could change the mean, spread, and resulting conclusion.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Table has too many rows | Too many rapidly changing fields are selected | Reduce the set to fields tied to the diagnostic question. |
+| Console is empty | Wrong string field, filter, or source | Clear the filter and verify the publisher's message field. |
+| Tabs appear to disagree | Different timestamps or ranges are being compared | Select one time and confirm synchronized navigation. |
+| Statistics look implausible | The chosen range includes unrelated operating modes or outliers | Declare and narrow the range; preserve the original result. |
+| A warning appears before the symptom | Timing suggests correlation, not proof of cause | Propose a controlled next test and retain alternative explanations. |
+
+## Evidence of completion
+
+Submit the four-source incident brief, selected timestamp and time range, field paths, screenshots, source/package/SystemCore versions, confidence statement, and alternative explanation. If a required field type is unavailable, mark that evidence channel **missing** rather than replacing it with speculation.
+
+## Extend
+
+Repeat the analysis with a second event window and compare whether the same evidence sequence occurs consistently.
+
+## Competency check
+
+Given a graph spike, state transition, console warning, and changed mean, identify what is observed, what is inferred, and what controlled test would be needed to claim causation.
+
+## Primary references
+
+- [AdvantageScope Table](https://docs.advantagescope.org/tab-reference/table/)
+- [AdvantageScope Console](https://docs.advantagescope.org/tab-reference/console/)
+- [AdvantageScope Statistics](https://docs.advantagescope.org/tab-reference/statistics/)
+- [AdvantageScope app navigation](https://docs.advantagescope.org/overview/navigation/)

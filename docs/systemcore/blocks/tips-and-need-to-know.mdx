@@ -1,0 +1,113 @@
+---
+title: Tips and Need-to-Know Information
+description: Essential habits, shortcuts, warnings, debugging methods, and recovery practices for effective Blocks work.
+---
+
+## Ten things every student must know
+
+1. **Save, deploy, select, and enable are different actions.** Say exactly which one happened.
+2. **Blocks generates Python.** The right-side code panel is a learning and debugging tool.
+3. **The selected tab matters.** Robot, Mechanism, and OpMode workspaces have different responsibilities and toolboxes.
+4. **Autosave is not a backup.** Download the project and prove that it restores.
+5. **Periodic code repeats.** A harmless-looking block can execute many times per second.
+6. **Every actuator needs a stop path.** “The operator will remember” is not program logic.
+7. **Every output needs a bound.** Constrain values near the final command even when inputs should already be safe.
+8. **Ports belong to physical devices.** Verify the wiring map instead of copying sample numbers.
+9. **Warnings require explanations.** Missing classes and port conflicts can invalidate a deployment.
+10. **Version numbers matter.** Projects, vendor libraries, Blocks, SystemCore, RobotPy, and Driver Station must be compatible.
+
+## Fast workflow
+
+Use the same loop for every feature:
+
+1. predict the result;
+2. add the smallest useful block change;
+3. inspect warnings;
+4. trace generated Python;
+5. publish diagnostic values;
+6. test without hardware output;
+7. save evidence and download a backup;
+8. cross the deployment or hardware gate only when required.
+
+## Workspace tips
+
+- Arrange major stacks in execution order from left to right.
+- Keep one temporary “parking area” for blocks not yet connected.
+- Add comments for units, direction conventions, safety limits, and reasons—not for obvious restatements.
+- Use names that can be spoken aloud during a review.
+- Copy a project before a large refactor.
+- Compare the generated Python immediately after moving logic between tabs.
+- Hide unused toolbox categories in Settings when they distract a beginner; re-enable them for exploration.
+- Select a color-vision-friendly theme when category colors are hard to distinguish.
+
+## Debugging ladder
+
+Change only one layer at a time.
+
+| Step | Question | Evidence |
+| ---: | --- | --- |
+| 1 | Is the correct device and version open? | About screen and URL |
+| 2 | Is the correct project and tab selected? | Header and tab screenshot |
+| 3 | Are blocks connected and warning-free? | Workspace inspection |
+| 4 | Does generated Python match the intended order? | Code panel trace |
+| 5 | Does raw input change? | Raw telemetry |
+| 6 | Does processed state change correctly? | Filtered/state telemetry |
+| 7 | Did deployment succeed? | Success message and Driver Station code state |
+| 8 | Is the correct OpMode selected while disabled? | Driver Station evidence |
+| 9 | Is hardware mapping verified? | Wiring/port checklist |
+| 10 | Does the controlled output behave safely? | Mentor-gated observation |
+
+If a lower step fails, do not compensate by changing a higher step.
+
+## Common traps
+
+### “It saved, so the robot is running it”
+
+Saving preserves the Blocks project. Deployment installs generated code. Driver Station selection chooses an OpMode. Enablement permits execution against hardware.
+
+### “The sample uses port 0, so ours should too”
+
+Samples demonstrate architecture. Only the physical wiring map determines the correct port or device ID.
+
+### “The joystick looks centered”
+
+Analog controllers drift. Publish the raw value and apply a documented deadband.
+
+### “The method ran once, so stop is unnecessary”
+
+Many motor controllers retain the last command. An explicit, repeatedly reachable stop path is required.
+
+### “No warning means no bug”
+
+Blocks can prevent some invalid connections and detect some conflicts. It cannot know whether the team intended the wrong direction, threshold, device, or physical behavior.
+
+### “Generated code should be edited here”
+
+Treat the code panel as generated output. Correct the source blocks. If a learner exports generated Python for text-based development, that becomes a separate code project and workflow.
+
+## Team habits
+
+- Assign one deploy operator and one enable/disable operator during hardware tests.
+- Announce project name and version before deploying.
+- Keep a shared port map and update it before code.
+- Use peer review: one student traces the active path, another traces the stop/failure path.
+- End each session with a dated backup and a one-sentence next step.
+
+## What to capture in screenshots
+
+A useful screenshot includes the project name, selected tab, complete relevant block stack, warnings, and enough generated Python to support the claim. Crop out unrelated personal information, but do not crop away the context needed to identify the result.
+
+## Teacher prompts
+
+- “Show me the block that guarantees stop.”
+- “What repeats, and what happens only once?”
+- “Where does this value come from?”
+- “What range can reach the device?”
+- “What evidence proves the controller mapping?”
+- “How would you recover after an erased SystemCore?”
+- “Which part is Blocks behavior and which part comes from a vendor library?”
+
+## Primary references
+
+- [Blocks v0.6.0 design goals](https://github.com/wpilibsuite/systemcore-blocks-interface/blob/v0.6.0/docs/design.md)
+- [SystemCore testing and compatibility information](https://github.com/wpilibsuite/SystemcoreTesting)

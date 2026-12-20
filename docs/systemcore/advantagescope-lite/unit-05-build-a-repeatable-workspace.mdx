@@ -1,0 +1,102 @@
+---
+title: Unit 5 — Build a Repeatable Workspace
+description: Define a diagnostic tab recipe, record run identity, and manage Lite-specific limits safely.
+---
+
+<Callout type="info" title="Lite has a different persistence model">
+  AdvantageScope Lite 27.0.0-alpha-6 omits desktop pop-out windows and JSON layout import/export. This Unit uses a written tab recipe and evidence manifest instead. Metadata receipt is verified with the software-only fixture; asset upload remains untested because no file was uploaded to the live package.
+</Callout>
+
+## Objectives
+
+The learner can create a repeatable tab recipe, preserve run context with metadata, document asset provenance, and avoid promising desktop-only workflows in Lite.
+
+## Prerequisites
+
+- Complete Units 1–4.
+- Know the required field paths, units, source type, and diagnostic question.
+- Have mentor approval before uploading any asset to the SystemCore package.
+- Do not upload private, unlicensed, or unknown-origin files.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Tab recipe | Written sequence for recreating tabs, fields, axes, ranges, and filters. |
+| Metadata | Run identity and context stored separately from changing telemetry. |
+| Asset provenance | Record of where an asset came from, its license, version, and integrity. |
+| Lite boundary | A desktop AdvantageScope feature that is unavailable or different in the browser version. |
+| Evidence manifest | Compact record connecting screenshots and conclusions to source versions and conditions. |
+
+## Guided activity
+
+1. Choose one recurring diagnostic question.
+2. Write a tab recipe containing tab order, tab names, field paths, axis assignments, ranges, filters, field/robot assets, and expected units.
+3. Open **Metadata** and identify how run identity would be displayed when the publisher provides `/Metadata` strings or AdvantageKit metadata.
+4. Record desired metadata keys such as code revision, robot identity, operator, test name, and configuration version.
+5. Review **File → Upload Asset** without selecting it. Identify whether a custom field, robot, or joystick asset is truly required.
+6. Record the asset source URL, license, filename, checksum, and intended AdvantageScope version before any approved upload.
+7. Have another learner recreate the workspace from the recipe and list any ambiguous step.
+
+![AdvantageScope Lite Metadata tab showing fixture identity, version, publisher, safety mode, SystemCore evidence, and AdvantageScope version](/systemcore-media/screenshots/advantagescope-lite/unit-05/software-telemetry-metadata-27-alpha6.png)
+
+The publisher provides six string keys under `/Metadata`: fixture name and version, publisher, safety mode, SystemCore evidence context, and AdvantageScope version. These values identify the prepared training run; they are not automatic hardware discovery and must not be generalized to another device or package version.
+
+## Lite capability record
+
+| Workflow | Lite 27 alpha 6 status | Course response |
+| --- | --- | --- |
+| Multiple synchronized tabs | Available | Describe tab order and fields in the recipe. |
+| Pop-out visualization windows | Omitted | Use one tab at a time and synchronized timestamps. |
+| JSON layout import/export | Omitted | Use the written recipe and screenshots. |
+| Upload packaged assets | Available control; not tested here | Require approval and provenance before upload. |
+| Local offline log workflow | Limited compared with desktop | Record the exact SystemCore/Lite workflow used. |
+| Video tab features | Omitted | Do not include video as required Lite evidence. |
+
+## Lab: handoff-quality analysis kit
+
+Create a compact kit containing:
+
+- the diagnostic question;
+- source and connection mode;
+- package, SystemCore, publisher, and code versions;
+- metadata key plan;
+- tab recipe;
+- field dictionary with units;
+- screenshot naming convention; and
+- asset inventory with provenance or “none required.”
+
+Ask a peer to recreate the empty workspace without verbal help. Revise every ambiguous instruction.
+
+## Checkpoint
+
+The peer must reproduce the intended tab order and explain which steps remain impossible until telemetry or an approved asset is available.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Peer chooses the wrong field | Recipe uses a display name instead of the complete path | Record exact paths and source mode. |
+| Units differ between recreations | Metadata or conversion choice is missing | Add native and displayed units to the field dictionary. |
+| Metadata tab is empty | Publisher did not provide `/Metadata` strings | Confirm the approved fixture mode and source connection; do not fabricate values. |
+| Desktop instructions mention layout import | The procedure ignores the Lite boundary | Replace the JSON workflow with a tab recipe. |
+| Custom model does not appear | Asset was not uploaded, invalid, or incompatible | Stop and validate format/provenance before another approved upload. |
+
+## Evidence of completion
+
+Submit the analysis kit, peer recreation notes, package/SystemCore versions, and the final list of pending items. For any asset, include provenance and approval status; if no upload occurred, say so explicitly.
+
+## Extend
+
+Add a checksum column to the evidence manifest so a future learner can prove that a dataset or asset matches the one used in the original analysis.
+
+## Competency check
+
+Given a desktop AdvantageScope procedure, identify every step that must change for Lite and produce a reproducible replacement without claiming unsupported layout or video features.
+
+## Primary references
+
+- [AdvantageScope Lite](https://docs.advantagescope.org/more-features/advantagescope-lite/)
+- [AdvantageScope Metadata](https://docs.advantagescope.org/tab-reference/metadata/)
+- [AdvantageScope custom assets](https://docs.advantagescope.org/more-features/custom-assets/)
+- [AdvantageScope app navigation](https://docs.advantagescope.org/overview/navigation/)

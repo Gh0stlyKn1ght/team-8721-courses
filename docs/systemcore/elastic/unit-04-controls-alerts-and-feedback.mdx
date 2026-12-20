@@ -1,0 +1,112 @@
+---
+title: Unit 4 — Controls, Alerts, and Feedback
+description: Add operator interaction only when intent, interlocks, feedback, and recovery are explicit.
+---
+
+<Callout type="warn" title="Physical safety checkpoint required">
+  Do not connect a dashboard control to a motor, actuator, CAN device, PWM output, robot-enable path, or mechanism in this Unit. Use a simulator or a software-only test variable. Before any later hardware test, a qualified supervisor must verify disable state, output isolation, clear workspace, emergency-stop access, and the robot-side interlock.
+</Callout>
+
+<Callout type="success" title="Display-only state and notifications verified">
+  Elastic 2027.0.0-alpha9 displayed changing `State` and `Fault` strings as Large Text widgets and received labeled information, warning, and recovery notifications from the software-only publisher. The notification channel flows toward the dashboard only. No request, acknowledgment, writable control, or hardware output was created.
+</Callout>
+
+## Objectives
+
+The learner can distinguish display and command paths, design guarded interactions, communicate alert severity, and prove that feedback represents acknowledged robot state rather than only a dashboard click.
+
+## Prerequisites
+
+- Complete Units 1–3.
+- Use a mentor-approved simulator or isolated software-only NetworkTables server.
+- Document the robot-side consumer and safe default for every writable topic.
+- Keep the physical robot disabled and output power isolated.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| Command | Operator intent published toward robot software. |
+| Acknowledgment | Separate state proving the receiver accepted or acted on the command. |
+| Interlock | Condition that must be true before an action is allowed. |
+| Safe default | State used after startup, invalid input, timeout, or disconnect. |
+| Latching alert | Alert that stays visible until its cause or acknowledgment condition is handled. |
+| Stale command | Old input that must not remain authoritative after reconnect. |
+
+## Guided activity
+
+1. Create a software-only boolean request named for intent, not hardware action.
+2. Create separate simulated status fields for accepted, rejected, and reason.
+3. Choose an interactive widget only after confirming its NetworkTables type and publish behavior.
+4. Add visible text that states the safe default and required interlock.
+5. Test request, acknowledgment, rejection, timeout, and disconnect in simulation.
+6. Add an informational, warning, and error example using approved software-generated feedback.
+7. Verify that color is never the only severity signal.
+8. Confirm that reconnect does not reapply an obsolete request.
+
+## Verified display and alert example
+
+![Elastic showing simulated-load state, synthetic packet-delay text, and a labeled warning notification](/systemcore-media/screenshots/elastic/unit-04/software-telemetry-state-warning-2027-alpha9.png)
+
+The warning frame communicates the condition three ways: the **Training State** text, the **Synthetic Fault** text, and a warning notification with an icon, title, and explicit training-only description. Color supports the message but is not the only signal.
+
+![Elastic showing recovery state, no synthetic fault, and an informational recovery notification](/systemcore-media/screenshots/elastic/unit-04/software-telemetry-state-recovered-2027-alpha9.png)
+
+The recovery frame changes both text fields and adds an informational notification. This is display feedback, not command acknowledgment: the fixture contains no operator request topic and no dashboard-to-software path.
+
+Reproduce the evidence with:
+
+```powershell
+$env:TELEMETRY_HOST = '<workstation-ip>'
+pnpm.cmd capture:elastic:alerts
+```
+
+The workflow first builds the two read-only displays with notifications disabled. It then restarts the same publisher with its explicit `--elastic-notifications` flag so warning and recovery captures align with their exact fixture phases.
+
+## Control contract
+
+| Required field | Question |
+| --- | --- |
+| Request topic | What intent does the operator send? |
+| Valid values | Which inputs are accepted? |
+| Interlocks | What must be true before acceptance? |
+| Acknowledgment topic | How does the receiver prove acceptance? |
+| Timeout | When does the request expire? |
+| Disconnect behavior | What happens when NetworkTables is lost? |
+| Safe default | What state is assumed at startup or failure? |
+
+## Lab: simulated guarded request
+
+Build a simulator-only panel that sends a harmless mode request and displays accepted/rejected status plus reason. Prove rejection when the software interlock is false, acceptance when it is true, and safe reset after disconnect.
+
+## Checkpoint
+
+Trace the complete path from operator input through NetworkTables to the simulator and back through acknowledgment. Explain why the control's visible position alone is not proof of robot state.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Control moves but status does not change | No acknowledgment path or wrong topic | Inspect the receiver contract; do not assume acceptance. |
+| Request survives reconnect | Safe initialization or timeout is missing | Reset to the safe default and add expiration logic. |
+| Slider sends unintended intermediate values | Continuous publish behavior is unsuitable | Use a bounded submit action or discrete choice. |
+| Alert is easy to miss | Severity relies on color or short display time | Add explicit text, icon, placement, and appropriate persistence. |
+| Dashboard can bypass an interlock | Safety exists only in the UI | Enforce the interlock in robot-side software before any hardware test. |
+
+## Evidence of completion
+
+For the display-only pathway, submit the state/fault dictionary, warning and recovery screenshots, notification contract, package/SystemCore versions, and confirmation that no writable or physical output path existed. For an approved writable extension, also submit the control contract, request/acknowledgment screenshots, rejection and timeout evidence, and disconnect result. Never substitute the display-only fixture for proof of a command path.
+
+## Extend
+
+Have another learner attempt invalid, repeated, stale, and out-of-order requests and record whether the simulator remains in its safe state.
+
+## Competency check
+
+Given a writable widget and a robot-side consumer, identify missing interlocks, acknowledgment, timeout, and disconnect handling before authorizing any supervised hardware test.
+
+## Primary references
+
+- [Elastic widget properties reference](https://frc-elastic.gitbook.io/docs/additional-features-and-references/widgets-list-and-properties-reference)
+- [ElasticLib and robot notifications](https://frc-elastic.gitbook.io/docs/additional-features-and-references/robot-notifications-with-elasticlib)
+- [Connecting Elastic to NetworkTables](https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot)

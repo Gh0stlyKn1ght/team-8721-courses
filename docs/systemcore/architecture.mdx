@@ -1,0 +1,38 @@
+---
+title: How SystemCore Fits Together
+description: Trace commands, sensor readings, and dashboard data through the robot and your computer.
+---
+
+SystemCore is the computer on the robot. The Driver Station tells it what the operator wants. Robot code decides what to do. Sensors and motor controllers report what actually happened. These are separate jobs.
+
+## Follow a command
+
+1. **Driver Station computer.** The driver moves a joystick. The Driver Station sends control data and the robot mode over the network.
+2. **SystemCore host.** The Raspberry Pi Compute Module 5 (CM5) is the main computer. It runs the system software and robot program. Your program checks the input and decides what command to request.
+3. **Robot interfaces.** The RP2350 handles reconfigurable I/O. CAN, Ethernet, and other interfaces are separate routes with different jobs. A CAN motor controller receives a command over its bus and switches power to the motor. The CM5 itself does not supply motor power.
+
+## Follow a reading back
+
+A sensor or motor controller reports a value through its interface. Robot code reads it, uses it for decisions, and can publish a copy through NetworkTables. Elastic can show a value to the operator. AdvantageScope can plot values or help you inspect a recording. A dashboard can be stale, and a command is not proof that a motor moved.
+
+<Callout title="Try this diagnosis">
+  The dashboard shows a drive request, but the wheels do not respond. A request shows what the program asked for. Compare it with a device status and a measured motion value before you decide where the fault is.
+</Callout>
+
+## Where each tool runs
+
+| Tool | Where it runs | Question it helps answer |
+| --- | --- | --- |
+| Driver Station | Driver computer | What mode is the robot in? |
+| SystemCore web dashboard | Served by the controller, viewed in a browser | Is the controller healthy? |
+| Blocks | Editor used from a browser | What logic did I build? |
+| AdvantageScope Lite and Elastic | Display tools | What data did I receive, and what does it show? |
+| Learning Lab terminal | In this browser | Can I explain the output of this practice command or Python expression? |
+
+The lesson screenshots use a CM5 development kit. The browser terminal is not that kit, a production SystemCore, a remote shell, or a WPILib runtime.
+
+## Next step
+
+Use [Terminal basics](/docs/systemcore/simulation-center/terminal-basics) to practice reading command output. Then begin [Foundations Unit 1](/docs/systemcore/foundations/unit-01-verify-the-system).
+
+Source: [WPILib Systemcore introduction](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html).

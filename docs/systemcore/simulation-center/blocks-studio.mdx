@@ -1,0 +1,28 @@
+---
+title: Simulated Blocks Studio
+description: Build safe visual logic, read generated Python, and practice the difference between editing, running, and deploying.
+full: true
+---
+
+import {SimulationLab} from '@/components/systemcore/simulation-lab';
+import {PracticeTerminal} from '@/components/systemcore/practice-terminal';
+
+## Learning objective
+
+Construct a condition-driven behavior and explain the corresponding generated Python. The simulated run never installs or executes robot code.
+
+## Terminal task: Test a threshold
+
+Enter `cat samples.txt` to see the practice inputs. Enter `python` and try `abs(0.14) > 0.15`, `abs(0.15) > 0.15`, and `abs(-0.30) > 0.15`. Predict each result before you press Enter. Then match your prediction to the condition in the visual studio below.
+
+<PracticeTerminal profile="blocks" />
+
+## Visual practice
+
+Use the model below to compare with your terminal exercise. Its controls do not change the sample files.
+
+<SimulationLab initialLab="blocks" />
+
+## Checkpoint
+
+Create one telemetry program and one warning program. Explain why a simulated drive request is not evidence that a motor, controller, or robot can safely move.

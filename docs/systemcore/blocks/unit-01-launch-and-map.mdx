@@ -1,0 +1,51 @@
+---
+title: Unit 1 — Launch and Map the Blocks Workspace
+description: Open Blocks, understand its major regions, and preserve a first safe project.
+---
+
+<Callout type="warn" title="Pending full lab verification">
+  The launch screen is verified on Beta 15 with Blocks 0.6.0. Project save and deployment steps remain pending hands-on verification.
+</Callout>
+
+## Outcomes
+
+The learner can launch Blocks from SystemCore, identify the toolbox, workspace, and generated-code areas, and preserve a first project without commanding physical hardware.
+
+## Guided walkthrough
+
+1. Open the SystemCore home page.
+2. Select the Blocks launch card.
+3. Complete the first-run guided tour.
+4. Identify the block toolbox, workspace, project controls, generated Python panel, and Deploy control.
+5. Create a minimal project that publishes or displays a harmless constant.
+6. Save, close, reopen, and confirm that the artifact persists.
+
+![Unobstructed Blocks 0.6.0 main workspace showing the Robot and Teleop tabs, toolbox, canvas, generated Python panel, and Deploy button](/systemcore-media/screenshots/blocks/ui/01-main-workspace.png)
+
+The verified first screen opens a default `MyRobot` project with Robot and Teleop tabs, a block toolbox, generated Python code, and a guided tour.
+
+![The first step of the built-in Blocks guided tour](/systemcore-media/screenshots/blocks/ui/11-guided-tour.png)
+
+<Callout type="info" title="Need to know">
+  Blocks saves projects on the SystemCore, while the generated-code panel shows Python derived from the workspace. Neither the visible blocks nor autosave alone is an off-device backup.
+</Callout>
+
+## Tips
+
+- Finish the built-in tour once, then reopen it from **Help → Tour** whenever you need a refresher.
+- Resize the Python panel instead of hiding it; learning to connect blocks with code is a core course skill.
+- Use a descriptive project name immediately. `MyRobot` is easy to confuse with another learner's work.
+- Pause after edits so autosave can complete, then download a project backup before risky changes.
+- Treat the **Deploy** button as a real robot-system action, not a normal save button.
+
+## Lab
+
+Create a project named `first-systemcore-blocks-lab` that exposes one changing value without using motors, PWM, CAN, or GPIO.
+
+## Checkpoint
+
+Show the saved project after reopening it and explain the difference between editing a project and running robot code.
+
+## Primary reference
+
+- [WPILib SystemCore Blocks source repository](https://github.com/wpilibsuite/systemcore-blocks-interface)

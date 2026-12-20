@@ -1,0 +1,48 @@
+---
+title: SystemCore Dashboard
+description: Learn the built-in web interface as an operator, maintainer, and evidence-driven troubleshooter.
+icon: LayoutDashboard
+---
+
+Learn to read the controller before you change it. End with a handoff that shows what you observed, what you could not verify, and what you would check next.
+
+[Start Unit 1](/docs/systemcore/systemcore-dashboard/unit-01-home-and-launcher) · [Practice first: Operations terminal lab](/docs/systemcore/simulation-center/systemcore-operations)
+
+<Callout type="warn" title="Development kit boundary">
+  Course evidence comes from a Raspberry Pi CM5 Development Kit running SystemCore Beta 15. Production Limelight SystemCore hardware includes carrier-board monitoring and interfaces the development kit does not reproduce.
+</Callout>
+
+All six Units are available. Interface observations are verified against the live development kit; package installation, configuration submission, OTA flashing, support-bundle generation, and service-changing behavior remain explicitly untested.
+
+## Units
+
+<Cards>
+  <Card title="Unit 1 — Home and launcher" href="/docs/systemcore/systemcore-dashboard/unit-01-home-and-launcher" description="Read the home screen and open installed apps without changing robot state." />
+  <Card title="Unit 2 — Read system health" href="/docs/systemcore/systemcore-dashboard/unit-02-read-system-health" description="Turn header indicators and warnings into a dated health snapshot." />
+  <Card title="Unit 3 — Processes, services, and logs" href="/docs/systemcore/systemcore-dashboard/unit-03-inspect-processes-and-logs" description="Correlate transient resource use, service state, and boot-scoped logs." />
+  <Card title="Unit 4 — Network and configuration" href="/docs/systemcore/systemcore-dashboard/unit-04-record-network-and-configuration" description="Build a redacted configuration record before proposing a change." />
+  <Card title="Unit 5 — Packages, updates, and recovery" href="/docs/systemcore/systemcore-dashboard/unit-05-plan-packages-updates-and-recovery" description="Plan the least disruptive maintenance path and its rollback evidence." />
+  <Card title="Unit 6 — Operator baseline capstone" href="/docs/systemcore/systemcore-dashboard/unit-06-operator-baseline-capstone" description="Produce a concise, repeatable handoff without changing device state." />
+</Cards>
+
+## Guides and help
+
+<Cards>
+  <Card title="Dashboard field guide" href="/docs/systemcore/systemcore-dashboard/app-field-guide" description="Map the header, navigation rail, launcher, and evidence boundaries." />
+  <Card title="Search the Knowledge Base" href="/docs/systemcore/knowledge-base" description="Find FAQs, terms, and symptom-first recovery guidance." />
+</Cards>
+
+## Verification map
+
+| Evidence | Verified here | Still conditional |
+| --- | --- | --- |
+| Home, health, processes, services, logs | Live read-only views | Service changes and log interpretation for a real incident |
+| Configure & Update | Current values and controls viewed with editable values redacted | Submitting team, Wi-Fi, Ethernet, vision, or OS changes |
+| Package Manager | Installed package names and versions viewed | Install, refresh, details, or removal behavior |
+| Support Bundle | Workflow and privacy notice viewed | Bundle generation, contents, upload, or support analysis |
+
+## Primary references
+
+- [WPILib Systemcore documentation](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/index.html)
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)
+- [SystemCore OS releases and change log](https://github.com/LimelightVision/systemcore-os-public)

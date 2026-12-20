@@ -1,0 +1,84 @@
+---
+title: Unit 3 — Inspect Processes, Services, and Logs
+description: Correlate transient resource use, service state, and boot-scoped logs without changing runtime state.
+---
+
+<Callout type="success" title="Read-only views verified">
+  Processes, Services, and System Logs were observed on SystemCore Beta 15 running on the Raspberry Pi CM5 Development Kit. No service action, log view, log download, refresh, or process control was used.
+</Callout>
+
+## Objectives
+
+The learner can read a process snapshot, distinguish loaded/active/failed/inactive service states, connect a symptom to the correct log scope, and avoid treating one sample as a diagnosis.
+
+## Prerequisites
+
+- Complete Dashboard Units 1–2.
+- Record the time, SystemCore image, hardware, and current workload.
+- Keep the robot disabled and do not start, stop, restart, or reconfigure services during this Unit.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Process | A running program or kernel task represented by a PID. |
+| PSS | Proportional Set Size, a memory estimate that divides shared pages among processes. |
+| Service | A managed system function with loaded, active, and substate fields. |
+| Inactive | Not currently running; this is not automatically a fault. |
+| Boot ID | Identifier that keeps system logs associated with a particular boot. |
+| Scheduler fields | `Sched`, `RT Pri`, `Nice`, and CPU affinity information that describe how work may be scheduled. |
+
+## Browser practice
+
+Read a sample service failure, then use Python to pull the relevant line from the log. [Open the terminal exercise](/docs/systemcore/simulation-center/systemcore-operations).
+
+## Guided activity
+
+1. Open **System → Processes** and record the sample time and workload.
+2. Identify the columns for PID, CPU, memory, read/write rate, threads, scheduler, RT priority, nice value, CPU affinity, and command.
+3. Choose one application process and one kernel task. Record evidence without assuming that the highest instantaneous CPU value is the root cause of a problem.
+4. Open **System → Services** and record the total, active, failed, and inactive counts.
+5. Locate the installed package services. Compare `loaded`, `active`, `running`, `inactive`, and `dead` as separate fields.
+6. Open **System → System Logs** and record the current boot label, Boot ID, and most recent log time.
+7. Write a read-first investigation order: reproduce the symptom, note the time, check process evidence, check service state, then inspect the relevant boot or service log under supervision.
+
+![SystemCore process table with resource and scheduler fields](/systemcore-media/screenshots/systemcore-dashboard/unit-03/processes-beta15.png)
+
+![SystemCore service summary and per-service state](/systemcore-media/screenshots/systemcore-dashboard/unit-03/services-beta15.png)
+
+![SystemCore boot-scoped system log inventory](/systemcore-media/screenshots/systemcore-dashboard/unit-03/system-logs-beta15.png)
+
+## Lab: explain a service without restarting it
+
+Select one installed package service. Produce a five-line evidence note containing the service name, loaded state, active state, substate, and matching process evidence. Add one log you would inspect next and why. Do not use View Log or Download Log unless an instructor has approved handling the resulting data.
+
+## Checkpoint
+
+Explain why `inactive` and `failed` are not synonyms, why CPU and I/O readings need repeated samples, and how the Boot ID prevents mixing evidence from different boots.
+
+## Troubleshooting
+
+| Symptom | Interpretation risk | Safe next step |
+| --- | --- | --- |
+| A process briefly ranks first in CPU | Treating a transient sample as sustained load | Repeat timed samples under the same workload. |
+| A service is inactive/dead | Calling every intentionally idle service broken | Check whether that service is expected for the current hardware and task. |
+| A package has no obvious process row | Assuming it is uninstalled | Check its service state, filters, and package inventory. |
+| The latest log time predates the symptom | Reading the wrong boot or scope | Record the Boot ID and symptom time before opening logs. |
+| Downloaded logs contain sensitive data | Sharing the archive without review | Store locally, review scope, redact where appropriate, and follow team policy. |
+
+## Evidence of completion
+
+Submit the dated process/service note, two repeated samples, current Boot ID, expected-versus-observed statement, proposed next log, SystemCore version, and CM5 Development Kit label. State that no runtime action occurred.
+
+## Extend
+
+Create a comparison table for idle and approved software-only workload states. Treat differences as observations until repeated evidence supports an explanation.
+
+## Competency check
+
+Given a high process reading, an inactive service, and a boot log timestamp, rank the next three read-only checks and reject any unsupported diagnosis.
+
+## Primary references
+
+- [SystemCore OS release notes](https://github.com/LimelightVision/systemcore-os-public)
+- [SystemcoreTesting](https://github.com/wpilibsuite/SystemcoreTesting)

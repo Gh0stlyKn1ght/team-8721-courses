@@ -1,0 +1,64 @@
+---
+title: Unit 1 — Launch Elastic and Prove Live Data
+description: Identify the initial connection state and build a small System Health layout.
+---
+
+<Callout type="success" title="Connection and software-only updates verified">
+  The initial interface and a software-only NT4 connection are verified on Beta 15 with Elastic 2027.0.0-alpha9. Elastic connected to an isolated workstation publisher, exposed its `/Training` topic tree, and visibly updated a Boolean Box and non-editable Number Bar across fixture samples. Disconnect behavior and robot-code/team-number workflows remain pending.
+</Callout>
+
+## Objectives
+
+The learner can launch Elastic from SystemCore, identify the connection state, add a topic as a widget, and distinguish a live value from cached or stale data.
+
+## Prerequisites
+
+- Complete SystemCore Foundations Units 1 and 2.
+- Keep robot outputs disabled or disconnected.
+- Use a mentor-approved NetworkTables publisher or simulator.
+- Record the expected connection method before changing any setting.
+
+## Guided activity
+
+1. Launch Elastic from the SystemCore home page.
+2. Identify the active robot or NetworkTables connection.
+3. Find a harmless numeric or boolean topic.
+4. Add the topic to a new layout and choose a suitable widget.
+5. Change the source value and confirm that the widget updates.
+6. Disconnect briefly and record how Elastic represents lost or stale data.
+
+![Elastic 2027 alpha 9 with Teleoperated and Autonomous layouts and NetworkTables disconnected](/systemcore-media/screenshots/elastic/elastic-home-2027-alpha9.png)
+
+The verified initial screen already contains Teleoperated and Autonomous layouts. With no team number or robot program configured, the footer reports `Network Tables: Disconnected` and `Team Unknown`; this is the correct starting point for the connection lab, not evidence that Elastic failed to launch.
+
+![Elastic connected to the isolated software-only NT4 publisher](/systemcore-media/screenshots/elastic/unit-02/software-telemetry-connected-2027-alpha9.png)
+
+The second capture proves that Elastic reached the approved workstation publisher at the address shown in the footer. It does not prove that a widget rendered values, that disconnect behavior was tested, or that production robot networking is configured.
+
+## Lab
+
+Build a `System Health` layout with a connection indicator, one changing numeric value, and one boolean state. Arrange the most urgent information so it is visible first.
+
+## Checkpoint
+
+Demonstrate live update and disconnection behavior. Explain why a dashboard that looks attractive but hides stale data is unsafe.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Recovery |
+| --- | --- | --- |
+| Footer reports `Network Tables: Disconnected` | No server is reachable at the selected connection target | Verify the approved target and network path before changing widgets. |
+| Footer reports `Team Unknown` | No team number or equivalent identity is available | Record the current state; enter configuration only in the supervised lab. |
+| Add Widget contains no topics | Elastic is disconnected or the publisher has not created topics | Confirm the source first; an empty browser is not a widget failure. |
+| Widget stops updating | Source disconnected or topic stopped publishing | Compare footer state, latency, and a known changing heartbeat. |
+| Simulator cannot connect through a team-number address | Team-number and roboRIO mDNS modes are intended for robot networks | Use the approved localhost simulator mode. |
+
+## Evidence of completion
+
+Submit the package and SystemCore versions, connection method, footer state, source identity, one harmless changing topic, a disconnection screenshot, and an explanation of how the display revealed stale data. If no approved publisher was available, submit the interface evidence and mark the live-update checkpoint **pending**.
+
+## Primary references
+
+- [Elastic documentation](https://frc-elastic.gitbook.io/docs)
+- [Connecting Elastic to a robot or simulator](https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot)
+- [WPILib dashboard documentation](https://docs.wpilib.org/en/2027/docs/software/dashboards/index.html)

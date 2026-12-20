@@ -1,0 +1,134 @@
+---
+title: Blocks App Field Guide
+description: Learn every major screen, control, menu, workspace type, and toolbox area in Blocks 0.6.0.
+---
+
+This page is the visual map of Blocks. Use it before the Units and return whenever a control or category is unfamiliar.
+
+<Callout type="info" title="Need to know">
+  The course targets Blocks 0.6.0 on SystemCore Beta 15. A future package update can add, remove, or rename controls. Check **Help → About** before assuming the screen matches these lessons.
+</Callout>
+
+## The main screen
+
+| Region | What it does | Student habit |
+| --- | --- | --- |
+| Header | Shows the current project and Deploy action | Confirm the project name before every deploy |
+| Left menu | Opens Manage, Settings, Samples, and Help | Use Manage for project lifecycle, not browser downloads alone |
+| Tab row | Switches among Robot, Mechanism, and OpMode workspaces | Read the selected tab before dragging a block |
+| Toolbox | Offers blocks valid for the selected workspace | Expect categories to change between tabs |
+| Workspace | Holds connected visual program structures | Separate finished logic from experiments |
+| Generated Python panel | Shows Python created from the active workspace | Use it to trace, review, and learn text code |
+| Panel divider | Resizes the block/code split | Keep both views visible during instruction |
+
+![Blocks 0.6.0 workspace with its first-run guided tour](/systemcore-media/screenshots/blocks/blocks-home-0.6.0.png)
+
+<Cards>
+  <Card title="Open the complete visual tour" href="/docs/systemcore/blocks/visual-tour" description="Study 11 labeled screenshots captured from the live CM5." />
+</Cards>
+
+## Header controls
+
+### Project name
+
+The current project name identifies the entire collection of Robot, Mechanism, and OpMode modules. Select it to rename the project when needed. Use names that describe the goal and version, such as `IntakeDiagnosticV1`.
+
+### Deploy
+
+Deploy generates Python files for the whole project, sends them to the Blocks backend, and invokes the RobotPy deployment process on SystemCore. It is not Save, Run, or Enable.
+
+<Callout type="warn" title="Four different states">
+  **Saved** means the Blocks project was preserved. **Deployed** means generated robot code was installed. **Selected** means the Driver Station chose an OpMode. **Enabled** means robot code may command hardware. Always say which state you proved.
+</Callout>
+
+## Left menu
+
+### Manage
+
+Manage covers project, Mechanism, and OpMode lifecycle operations. Depending on the selected view it can create, rename, copy, import, download, upload, or delete items.
+
+Tips:
+
+- Download the current project before replacing, merging, or deleting anything.
+- Use Copy before a major experiment.
+- Give restored projects a temporary name until their contents are verified.
+- Deletion is not a classroom cleanup tool unless the backup is already tested.
+
+![The expanded Manage menu in Blocks 0.6.0](/systemcore-media/screenshots/blocks/ui/02-manage-menu.png)
+
+### Settings
+
+Settings controls language, visual theme, block renderer, shorter class names, and visible WPILib toolbox categories.
+
+The available visual themes include light, dark, and color-vision-oriented choices. The block renderer changes block appearance, not program meaning. Hiding a toolbox category does not delete blocks already used in a project.
+
+![The expanded Settings menu in Blocks 0.6.0](/systemcore-media/screenshots/blocks/ui/04-settings-menu.png)
+
+### Samples
+
+Samples can be previewed read-only, searched, filtered by tags, copied from, or used to create a new project. Review every module in a sample before using it. Sample ports and hardware assumptions are examples, not wiring instructions.
+
+![The Blocks sample browser showing the built-in mecanum project](/systemcore-media/screenshots/blocks/ui/07-samples-browser.png)
+
+### Help
+
+Use **Tour** to replay the guided interface walkthrough. Use **About** to record the installed version, application identity, dependencies, and open-source attribution.
+
+![The About dialog verifying SystemCore Blocks version 0.6.0](/systemcore-media/screenshots/blocks/ui/09-about-blocks.png)
+
+## Tabs and module types
+
+### Robot
+
+There is one shared Robot class. It owns robot-wide components and zero or more Mechanism instances. All OpModes access the same Robot instance.
+
+### Mechanism
+
+A Mechanism groups related components and reusable behavior—for example, an intake motor plus a sensor. Mechanisms cannot contain submechanisms in the Blocks design.
+
+### OpMode
+
+An OpMode describes an operator-selectable behavior. It can be Teleop, Autonomous, or Utility and can be marked enabled or disabled. Its details control the name, group, and description shown in the Driver Station.
+
+## Toolbox tour
+
+| Category | Purpose | Common mistake |
+| --- | --- | --- |
+| Display / Driver Station | Publish values and lines | Showing only processed data and hiding the raw clue |
+| Hardware | Add/use mechanisms and components | Assigning a copied sample port without verification |
+| Test | Development/testing helpers when available | Leaving test-only behavior in a final project |
+| Logic | Conditions, comparisons, Boolean operations | Reversing a comparison or omitting `else` |
+| Loops | Repeat, while/until, counted and list loops | Blocking periodic execution with an unbounded loop |
+| Math | Arithmetic, bounds, rounding, random values | Sending an unconstrained value to hardware |
+| Text | Labels, joining, searching, printing | Building unreadable telemetry without captions |
+| Lists | Collections and indexed access | Reading an item outside the valid index range |
+| Miscellaneous | Comments and utility behavior | Treating a comment as executable logic |
+| Variables | Named changing state | Reading before initialization |
+| Methods | Reusable class behavior | Creating vague methods with hidden side effects |
+| Events | Define/fire meaningful notifications | Firing continuously when one transition was intended |
+
+## Workspace reading rules
+
+1. Statement stacks execute from top to bottom.
+2. Value blocks feed sockets and are evaluated where they are used.
+3. Nested blocks should be read from the innermost value outward.
+4. A disconnected stack may generate separate code or may be an abandoned experiment; inspect it.
+5. Warning markers are part of the program review, not decoration.
+6. The active tab controls which generated Python module appears.
+
+## Practice: five-minute interface defense
+
+Without clicking Deploy, point to and explain:
+
+1. the active project;
+2. the active module type;
+3. the toolbox category used for a condition;
+4. where a new Mechanism is created;
+5. where gamepads are configured;
+6. where generated Python appears;
+7. how to download a backup;
+8. how to find the installed Blocks version.
+
+## Primary reference
+
+- [Blocks v0.6.0 application source](https://github.com/wpilibsuite/systemcore-blocks-interface/tree/v0.6.0/frontend)

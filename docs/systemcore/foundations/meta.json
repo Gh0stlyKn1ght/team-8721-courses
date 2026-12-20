@@ -1,0 +1,13 @@
+{
+  "title": "SystemCore Foundations",
+  "icon": "ShieldCheck",
+  "pages": [
+    "index",
+    "unit-01-verify-the-system",
+    "unit-02-prove-network-access",
+    "unit-03-tour-the-dashboard",
+    "unit-04-record-configuration-safely",
+    "unit-05-plan-updates-and-recovery",
+    "unit-06-operations-capstone"
+  ]
+}

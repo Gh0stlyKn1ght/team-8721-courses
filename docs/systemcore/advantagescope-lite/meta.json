@@ -1,0 +1,13 @@
+{
+  "title": "AdvantageScope Lite",
+  "icon": "Activity",
+  "pages": [
+    "index",
+    "unit-01-open-and-connect",
+    "unit-02-read-signals-over-time",
+    "unit-03-visualize-pose-and-mechanisms",
+    "unit-04-correlate-events-and-faults",
+    "unit-05-build-a-repeatable-workspace",
+    "unit-06-diagnostic-capstone"
+  ]
+}

@@ -1,0 +1,95 @@
+---
+title: Unit 5 — Plan Updates and Recovery
+description: Choose between web OTA, support evidence, and full-image recovery without starting an update.
+---
+
+<Callout type="warn" title="Inspection verified; update execution pending">
+  Beta 15 update and support pages were inspected on the live CM5 Development Kit. No update file was selected, no Flash Update was started, no support bundle was generated, and no reset control was used.
+</Callout>
+
+## Objectives
+
+The learner can identify the current image precisely, choose an appropriate recovery class, explain retention choices, and prepare evidence before a disruptive maintenance action.
+
+## Prerequisites
+
+- Complete Units 1–4.
+- Obtain the official image/update file for the exact hardware type from a primary source.
+- Use stable power and networking with no active robot operation.
+- Back up required robot code, configuration, vision work, and course evidence outside the device.
+- Assign one operator and a second person to verify hardware target, file, power, and recovery path.
+
+## Vocabulary
+
+| Term | Meaning in this Unit |
+| --- | --- |
+| `.llupdate` | SystemCore web-update package used by supported images. |
+| OTA | Over-the-air update performed through the web interface. |
+| Full-image recovery | Rewriting the device image through the hardware recovery/provisioning path. |
+| Active slot | OS slot currently reported as running. |
+| OS hash | Specific build identifier used to distinguish images with similar names. |
+| Support bundle | Diagnostic archive containing system evidence; the Beta 15 page states Wi-Fi names and passwords are scrubbed. |
+
+## Guided activity
+
+1. Open **Configure & Update** and record hardware type, release, hash, and active slot.
+2. Confirm the verified values: `systemcorebeta`, `limelightosr-2027.0.0-beta15`, hash `46b8ed5244b350cceb573a44896c763b69541407`, slot `A`.
+3. Identify **Select File** and **Flash Update** as separate boundaries. Do not select a file.
+4. Read the retention choices for network settings, global settings, robot code, vision pipelines, vision calibrations/snapshots, and vision settings.
+5. For each retention item, identify where an independent backup would live and how it would be checked.
+6. Open **Support Bundle**. Record the description, incident-time choice, bundle action, and analysis/support destination without entering or downloading anything.
+7. Choose a recovery class for each scenario below; do not perform it.
+
+![Beta 15 OTA controls, retention choices, image identity, and redacted network fields](/systemcore-media/screenshots/foundations/unit-05/ota-update-controls-beta15-redacted.png)
+
+![Beta 15 Support Bundle page opened without generating or downloading a bundle](/systemcore-media/screenshots/foundations/unit-05/support-bundle-beta15.png)
+
+## Recovery decision table
+
+| Scenario | First choice | Reason |
+| --- | --- | --- |
+| Healthy supported image with an official `.llupdate` | Planned web OTA | Uses the image's update workflow while preserving selected data. |
+| Dashboard unreachable but hardware can enter recovery/provisioning mode | Full-image recovery plan | Web OTA is unavailable; device identity and target storage must be re-established. |
+| Intermittent fault with the dashboard still reachable | Evidence/support bundle first | Preserve diagnostic context before reboot or rewrite. |
+| Unknown file or mismatched hardware label | Stop | Image identity is not proven. |
+| Unstable power or network | Stop | Interruption can leave the system unavailable. |
+
+<Callout type="danger" title="Physical checkpoint before any real update">
+  Confirm the exact target device and hardware type, official file and checksum when available, backups, stable power, alternate recovery method, and a no-motion robot state. This lesson does not authorize an update.
+</Callout>
+
+## Lab
+
+Write a maintenance runbook for one scenario. Include preflight, backups, selected retention behavior, go/no-go checks, success evidence, failure symptoms, and the full-image recovery escalation point.
+
+## Checkpoint
+
+Present the runbook to a reviewer. The reviewer must be able to identify the target hardware, current image, chosen file class, preserved data, abort conditions, and recovery path without asking for missing assumptions.
+
+## Troubleshooting
+
+| Symptom | Meaning | Recovery |
+| --- | --- | --- |
+| Hardware type and downloaded file disagree | Wrong-target risk | Stop and obtain the correct official artifact. |
+| Backup exists but has not been opened | Recovery evidence incomplete | Validate the backup before maintenance. |
+| Dashboard is cached while device is offline | False readiness | Recheck live connectivity and current status. |
+| Support evidence disappears after reboot | Incident context was not preserved | Capture it before disruptive actions when safe. |
+| Update instructions describe production buttons not present on CM5IO | Hardware-path mismatch | Use the board-specific recovery plan and label it separately. |
+
+## Evidence of completion
+
+Submit the runbook, dated image identity, backup checklist, retention plan, go/no-go table, and explicit statement that no update was executed during this Unit.
+
+## Extend
+
+Compare web OTA and full-image recovery by prerequisites, retained data, failure modes, and proof of success. Identify which steps require production SystemCore hardware versus the CM5 Development Kit.
+
+## Competency check
+
+Given an incident and a proposed update file, choose support capture, web OTA, full-image recovery, or stop. Defend the choice using current device evidence and the safety checkpoint.
+
+## Primary references
+
+- [SystemcoreTesting update guidance](https://github.com/wpilibsuite/SystemcoreTesting)
+- [WPILib imaging guide](https://docs.wpilib.org/en/latest/docs/zero-to-robot/step-3/imaging-your-systemcore.html)
+- [Official SystemCore OS releases](https://github.com/LimelightVision/systemcore-os-public/releases)

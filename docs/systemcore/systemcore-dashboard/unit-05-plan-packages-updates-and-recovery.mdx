@@ -1,0 +1,86 @@
+---
+title: Unit 5 — Plan Packages, Updates, and Recovery
+description: Inventory versions and choose the least disruptive maintenance path with rollback evidence.
+---
+
+<Callout type="warn" title="Controls observed; maintenance actions not tested">
+  Package Manager, OTA controls, active OS identity, and the Support Bundle page were observed on SystemCore Beta 15 running on the Raspberry Pi CM5 Development Kit. No IPK was selected, installed, refreshed, inspected, or removed; no update was flashed; and no support bundle was generated.
+</Callout>
+
+## Objectives
+
+The learner can record the installed package inventory, separate package maintenance from OS maintenance, explain OTA interruption risk, preserve a rollback baseline, and select an evidence-gathering path before changing state.
+
+## Prerequisites
+
+- Complete Dashboard Units 1–4.
+- Schedule a supervised maintenance window for any future execution.
+- Keep the robot disabled, remove stored mechanical energy, and de-energize motors, actuators, CAN-controlled mechanisms, and other outputs.
+- Obtain the exact approved package or `.llupdate` artifact and its checksum from the system owner.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| IPK | Package archive accepted by the package manager. |
+| OTA update | Operating-system update applied through the web interface. |
+| Active OS slot | The currently running system image slot shown by the dashboard. |
+| Retention option | Data category requested to remain across an OS update. |
+| Support bundle | Diagnostic archive containing logs and critical system information with sensitive wireless values scrubbed by the dashboard. |
+| Rollback trigger | Predefined observation that stops the change and begins recovery. |
+
+## Physical safety checkpoint
+
+Before any future install, removal, update, restart, or recovery action, verify that the robot is disabled, mechanisms cannot move, outputs are de-energized, and all nearby people understand that services or robot code may stop and restart. This lesson performs planning only.
+
+## Guided activity
+
+1. Open **System → Package Manager** and record each installed package and version without using its action controls.
+2. Compare that inventory with the course screenshot/version manifest and the approved maintenance target.
+3. Open **Configure & Update** and record Hardware Type, Active OS Release, OS Hash, Active OS Slot, and the checked retention categories.
+4. Treat an OTA update as an interruption: official Beta 15 notes state that robot code is stopped during OTA and restarted after success, while Motioncore communication is halted during the update.
+5. Open **Support Bundle** and inventory the description, incident-time selector, privacy notice, generation control, and stated analysis/support destination. Do not generate or upload a bundle.
+6. Choose the least disruptive next step: collect read-only evidence, inspect an approved log, generate a bundle under policy, maintain one package, or schedule an OS update. Do not combine changes unless the recovery plan requires it.
+7. Write prechecks, owner, artifact checksum, backup/evidence locations, expected interruption, verification tests, rollback trigger, and handoff message.
+
+![SystemCore Package Manager showing the installed package inventory](/systemcore-media/screenshots/systemcore-dashboard/unit-05/package-manager-beta15.png)
+
+![SystemCore OTA controls, retention options, and active OS identity](/systemcore-media/screenshots/systemcore-dashboard/unit-05/ota-update-controls-beta15-redacted.png)
+
+![SystemCore Support Bundle workflow and privacy notice](/systemcore-media/screenshots/systemcore-dashboard/unit-05/support-bundle-beta15.png)
+
+## Lab: maintenance decision record
+
+Given a package problem and a healthy OS, write a decision record that rejects an OS update unless evidence connects the issue to the image. Then prepare a separate OTA plan for a security update, including a no-motion checkpoint, retention review, power/network requirements, post-update identity check, package verification, and rollback escalation.
+
+## Checkpoint
+
+Explain the difference between installing an IPK, flashing an OS update, reading a log, and generating a support bundle. Name the evidence required before and after each state-changing action.
+
+## Troubleshooting
+
+| Symptom | Unsafe assumption | Evidence-first response |
+| --- | --- | --- |
+| One package fails to open | The whole OS must be reflashed | Check service, process, log, and package-version evidence first. |
+| Update artifact has the expected filename | The file is authentic and compatible | Verify source, target hardware, release notes, and checksum. |
+| Retention boxes are checked | Every local change is guaranteed preserved | Inventory critical data and maintain independent backups. |
+| Dashboard disappears during update | Immediate power cycle is required | Follow the approved update window and documented timeout; avoid interrupting a write. |
+| Support bundle exists | It is safe to publish | Review handling policy and sensitive contents before transfer. |
+
+## Evidence of completion
+
+Submit the installed package table, active image/hash/slot record, maintenance decision, artifact verification plan, safety checkpoint, expected interruption, success tests, rollback trigger, and a list of actions still marked **not tested**.
+
+## Extend
+
+Create a maintenance-history template that records requester, reason, before/after versions, checksums, timestamps, verification results, recovery outcome, and evidence location.
+
+## Competency check
+
+Given a package-only symptom, an available OS update, and incomplete backups, choose the next action and defend it using scope, disruption, evidence quality, and recovery readiness.
+
+## Primary references
+
+- [SystemCore OS releases and Beta 15 behavior](https://github.com/LimelightVision/systemcore-os-public)
+- [SystemcoreTesting package workflow](https://github.com/wpilibsuite/SystemcoreTesting)
+- [WPILib Systemcore documentation](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/index.html)
